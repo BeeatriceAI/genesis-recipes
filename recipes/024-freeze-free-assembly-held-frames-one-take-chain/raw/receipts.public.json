@@ -1,0 +1,79 @@
+{
+ "schema": "recipe-receipts.v1",
+ "times": "ET",
+ "basis_values": [
+  "measured",
+  "derived",
+  "observed-config",
+  "historical",
+  "publisher",
+  "inference",
+  "not-run"
+ ],
+ "run_state_values": [
+  "governed",
+  "harness-paced",
+  "ungoverned",
+  "cooling-limited",
+  "n/a"
+ ],
+ "note": "Every entry is a transcription made by the studio. Entries labelled MEASURED in the recipe are computed from the data file in this folder; every other entry is REPORTED, whatever its basis says.",
+ "recipe": "Freeze-free assembly",
+ "version": "2026-1129",
+ "receipts": [
+  {
+   "id": "F-01",
+   "claim": "Held last frames",
+   "value": "11 of 24 shots had a 5.88 s clip in a longer slot; 33.5 s held on the last frame in a 195.0 s song (17.2 percent). Per shot in held-last-frame.csv",
+   "basis": "measured",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "From the assembler's own receipt for one cut."
+  },
+  {
+   "id": "F-02",
+   "claim": "Motion curves",
+   "value": "19 of 24 shots: head below mid; median head/mid 0.62; median head 1.21, mid 2.59, tail 1.94; 7 of 24 below 1.0 in the middle. Per shot in motion-curves.csv",
+   "basis": "measured",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Frame-difference proxy; head/mid/tail are the curve tool's segments."
+  },
+  {
+   "id": "F-03",
+   "claim": "Cloud full-video watch",
+   "value": "A Gemini full-video watch listed 11 freeze-frame tail holds, about 43 s of dead video, and recycled clips across choruses",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "One AI reader; the reader's estimate, not a frame count; notes not published."
+  },
+  {
+   "id": "F-04",
+   "claim": "One-take chain",
+   "value": "Chained takes (last frame of clip k = first frame of clip k+1), trimmed heads and tails, no holds, 30-60 s continuous sections: planned next render",
+   "basis": "not-run",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Not rendered or measured yet."
+  },
+  {
+   "id": "F-05",
+   "claim": "Owner note",
+   "value": "The studio owner judged the cut as too many short bursts with pauses between them",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Paraphrase of the owner's note."
+  },
+  {
+   "id": "F-06",
+   "claim": "Pipeline",
+   "value": "MiniMax H3 image-to-video, 544x992, 141 frames per clip; ffmpeg assembly with beat-length sub-cuts; Lanczos upscale",
+   "basis": "observed-config",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Transcribed from the assembly receipt."
+  }
+ ]
+}
