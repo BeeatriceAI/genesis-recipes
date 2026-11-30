@@ -1,0 +1,70 @@
+{
+ "schema": "recipe-receipts.v1",
+ "times": "ET",
+ "basis_values": [
+  "measured",
+  "derived",
+  "observed-config",
+  "historical",
+  "publisher",
+  "inference",
+  "not-run"
+ ],
+ "run_state_values": [
+  "governed",
+  "harness-paced",
+  "ungoverned",
+  "cooling-limited",
+  "n/a"
+ ],
+ "note": "Every entry is a transcription made by the studio. Entries labelled MEASURED in the recipe are computed from the data file in this folder; every other entry is REPORTED, whatever its basis says.",
+ "recipe": "Kinetic music-video shots on a local MiniMax H3",
+ "version": "2026-1129",
+ "receipts": [
+  {
+   "id": "K-01",
+   "claim": "Motion per variant",
+   "value": "Mean absolute luma frame difference, a/e/b/c: whale 11.9/17.5/15.7/20.2; character 1.4/2.5/10.1/13.5; wide 6.7/10.3/18.4/17.7; performance 2.6/4.8/19.3/22.5. Full values in kinetic-ab-metrics.csv",
+   "basis": "measured",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "One seed per variant, 4 shots of one song; a frame-difference proxy, not a quality score."
+  },
+  {
+   "id": "K-02",
+   "claim": "Planner fault and model limits",
+   "value": "The planner sent only the camera label as the motion prompt. H3 refused clips under 5.0 s (a 60-80 frame test raised an error on all 4 jobs). Reference-to-video ran out of memory in 7 of 8 jobs; the one clip re-composed the scene",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "From the studio's A/B verdict note; the logs are not published."
+  },
+  {
+   "id": "K-03",
+   "claim": "Reading of the A/B",
+   "value": "First+last frame scored highest in 3 of 4 shots; retime plus interpolation raised the number 1.5-1.9x with no new events; the workflow changes in section 5 are not yet re-measured",
+   "basis": "inference",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Our reading of one round."
+  },
+  {
+   "id": "K-04",
+   "claim": "Run settings",
+   "value": "Official MiniMax H3 FL2VA weights, revision 12253298, 8 steps, 24 fps, one local GPU",
+   "basis": "observed-config",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Transcribed from run receipts not published here."
+  },
+  {
+   "id": "K-05",
+   "claim": "Licence",
+   "value": "MiniMax H3 Community License; used under a written grant from MiniMax of 2026-11-27",
+   "basis": "publisher",
+   "run_state": "n/a",
+   "date_utc": "2026-11-27",
+   "caveat": "Read the licence yourself before use."
+  }
+ ]
+}
