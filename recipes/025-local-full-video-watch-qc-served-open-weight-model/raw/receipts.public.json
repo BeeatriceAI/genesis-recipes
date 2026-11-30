@@ -1,0 +1,52 @@
+{
+ "schema": "recipe-receipts.v1",
+ "times": "ET",
+ "basis_values": [
+  "measured",
+  "derived",
+  "observed-config",
+  "historical",
+  "publisher",
+  "inference",
+  "not-run"
+ ],
+ "run_state_values": [
+  "governed",
+  "harness-paced",
+  "ungoverned",
+  "cooling-limited",
+  "n/a"
+ ],
+ "note": "Every entry is a transcription made by the studio. Entries labelled MEASURED in the recipe are computed from the data file in this folder; every other entry is REPORTED, whatever its basis says.",
+ "recipe": "Local full-video watch QC with a served open-weight model",
+ "version": "2026-1129",
+ "receipts": [
+  {
+   "id": "W-01",
+   "claim": "Baseline watch",
+   "value": "12 windows of 20 s (last 19 s), 16 s stride; 313.1 s wall time; 2,974-3,600 tokens per window; 11 of 12 windows fluid=false; 100 notes: identity 15, continuity 28, fluidity 9, beat 10, pause 7, other 31. Per window in watch-windows.csv",
+   "basis": "measured",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "One video, one run; note text not published."
+  },
+  {
+   "id": "W-02",
+   "claim": "Setup",
+   "value": "An open-weight vision-language model served on the studio's local workstation, called by an unpublished watch script that asks for JSON notes, kinds and a fluid verdict per window; the model identity is not recorded in the receipt",
+   "basis": "observed-config",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Script not published."
+  },
+  {
+   "id": "W-03",
+   "claim": "Agreement with the cloud watch",
+   "value": "Both the local watch and a Gemini full-video watch found the cut not fluid; the cloud watch estimated about 43 s of dead video",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Not compared note by note."
+  }
+ ]
+}
