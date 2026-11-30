@@ -1,0 +1,3 @@
+fb5e7a65f0482360a27cce00926d3cc89d77f96ed2d29b96b5db26eae8c41751  README.md
+d121753bee666a5918058da2a87486e07e0f58fde4ebf4ebcbe749c4c4b86d3c  fp8-vs-bf16-suite20.csv
+7055fbb5aba53fdf9fff63ca33c6a3c3bd89069642733c55e742ac9d56c60ce7  receipts.public.json
