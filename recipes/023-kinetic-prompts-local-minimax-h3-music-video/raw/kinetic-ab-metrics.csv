@@ -1,0 +1,17 @@
+shot,variant,fps,frames,mean_abs_luma_diff,p95_abs_luma_diff,diff_per_second
+whale,a_label_only_baseline,24.0,124,11.907,23.151,285.76
+whale,e_2x_retime_interpolated,24.0,62,17.545,29.243,421.08
+whale,b_kinetic_prompt,24.0,124,15.694,35.989,376.66
+whale,c_first_plus_last_frame,24.0,124,20.171,56.929,484.11
+character,a_label_only_baseline,24.0,141,1.367,2.147,32.8
+character,e_2x_retime_interpolated,24.0,70,2.548,3.721,61.15
+character,b_kinetic_prompt,24.0,141,10.105,20.188,242.51
+character,c_first_plus_last_frame,24.0,141,13.487,35.895,323.68
+wide,a_label_only_baseline,24.0,124,6.728,10.718,161.48
+wide,e_2x_retime_interpolated,24.0,62,10.287,16.141,246.89
+wide,b_kinetic_prompt,24.0,124,18.411,43.446,441.86
+wide,c_first_plus_last_frame,24.0,124,17.713,42.203,425.11
+performance,a_label_only_baseline,24.0,124,2.62,6.892,62.88
+performance,e_2x_retime_interpolated,24.0,62,4.781,12.163,114.73
+performance,b_kinetic_prompt,24.0,124,19.245,38.517,461.87
+performance,c_first_plus_last_frame,24.0,124,22.469,87.618,539.26
