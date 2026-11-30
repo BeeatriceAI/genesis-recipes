@@ -1,0 +1,70 @@
+{
+ "schema": "recipe-receipts.v1",
+ "times": "ET",
+ "basis_values": [
+  "measured",
+  "derived",
+  "observed-config",
+  "historical",
+  "publisher",
+  "inference",
+  "not-run"
+ ],
+ "run_state_values": [
+  "governed",
+  "harness-paced",
+  "ungoverned",
+  "cooling-limited",
+  "n/a"
+ ],
+ "note": "Every entry is a transcription made by the studio. Entries labelled MEASURED in the recipe are computed from the data file in this folder; every other entry is REPORTED, whatever its basis says.",
+ "recipe": "The buyer-path checkout probe",
+ "version": "2026-1129",
+ "receipts": [
+  {
+   "id": "C-01",
+   "claim": "Outage seen by the probe",
+   "value": "The shop's checkout call returned HTTP 502 on every try, including a pass meant as phone width that actually ran at desktop width; the hosted checkout opened directly returned HTTP 200 with guest checkout",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Store and host names withheld."
+  },
+  {
+   "id": "C-02",
+   "claim": "Cause",
+   "value": "The backend's checkout-host allow-list held only the old store host; the store's primary domain had changed; the backend returned its own 502 unsafe-checkout error, which the edge network replaced with a generic bad-gateway page. The empty {} request body was by design",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "From the edge service's live log and its deployed code."
+  },
+  {
+   "id": "C-03",
+   "claim": "Fix and re-test",
+   "value": "One config value added the new host; the checkout call then returned HTTP 200 and the payment form showed the right item and price; 5/5 tests of the deployed code against a mocked store; checkout reached 3 times, all abandoned, no order",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": ""
+  },
+  {
+   "id": "C-04",
+   "claim": "Not measured",
+   "value": "How long checkout had been broken before the probe",
+   "basis": "not-run",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": ""
+  },
+  {
+   "id": "C-05",
+   "claim": "Front-end fallback",
+   "value": "A cart-link fallback built from the bag lines; 11/11 tests pass; tested on a preview",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Whether it went live is not recorded here."
+  }
+ ]
+}
