@@ -1,0 +1,79 @@
+{
+ "schema": "recipe-receipts.v1",
+ "times": "ET",
+ "basis_values": [
+  "measured",
+  "derived",
+  "observed-config",
+  "historical",
+  "publisher",
+  "inference",
+  "not-run"
+ ],
+ "run_state_values": [
+  "governed",
+  "harness-paced",
+  "ungoverned",
+  "cooling-limited",
+  "n/a"
+ ],
+ "note": "Every entry is a transcription made by the studio. Entries labelled MEASURED in the recipe are computed from the data file in this folder; every other entry is REPORTED, whatever its basis says.",
+ "recipe": "Our own FP8 build of MiniMax H3",
+ "version": "2026-1129",
+ "receipts": [
+  {
+   "id": "Q-01",
+   "claim": "Disk size",
+   "value": "77 GB for our FP8 build vs 154 GB for the official BF16 weights",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-28",
+   "caveat": "From the build notes; no file listing published."
+  },
+  {
+   "id": "Q-02",
+   "claim": "20-job suite",
+   "value": "20/20 ok on both; PSNR vs BF16 mean 29.8 dB (22.4-36.7); flicker 8.96 BF16 vs 8.84 FP8; generation mean 58.8 s vs 59.4 s. Per job in fp8-vs-bf16-suite20.csv",
+   "basis": "measured",
+   "run_state": "n/a",
+   "date_utc": "2026-11-28",
+   "caveat": "Every 8th frame, grayscale; FP8 dequantised to BF16 at load."
+  },
+  {
+   "id": "Q-03",
+   "claim": "Build",
+   "value": "float8_e4m3fn, 128x128 block scales; 312 transformer and 448 text-encoder matrices; listed layers kept BF16; mean relative matmul error 2.65 percent; CPU build 418 s and 498 s; earlier 4-job batch PSNR 19.6-29.6 dB; a pruned community build failed to load with 139 tensors missing",
+   "basis": "historical",
+   "run_state": "n/a",
+   "date_utc": "2026-11-28",
+   "caveat": "From the build notes and run journal."
+  },
+  {
+   "id": "Q-04",
+   "claim": "Licence",
+   "value": "MiniMax H3 Community License: default territory excludes the EU, UK, Republic of Korea and USA; redistribution only with licence and NOTICE; no use of outputs to improve or distil other models; commercial products display \"MiniMax H3\". The studio uses H3 under a written grant of 2026-11-27",
+   "basis": "publisher",
+   "run_state": "n/a",
+   "date_utc": "2026-11-27",
+   "caveat": "Read the licence on the model card yourself."
+  },
+  {
+   "id": "Q-05",
+   "claim": "Not run",
+   "value": "FP8-in-memory runtime, lip-sync and identity scores, blind A/B",
+   "basis": "not-run",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": ""
+  },
+  {
+   "id": "Q-06",
+   "claim": "Reading of PSNR",
+   "value": "20-30 dB is the expected spread when a diffusion run is perturbed by small weight changes",
+   "basis": "inference",
+   "run_state": "n/a",
+   "date_utc": "2026-11-29",
+   "caveat": "Our reading, supported by a visual side-by-side not published here."
+  }
+ ]
+}
