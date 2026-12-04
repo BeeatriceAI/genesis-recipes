@@ -1,0 +1,1191 @@
+{
+ "date": "2026-12-04",
+ "model": "Qwen4-35B-A3B Q8_0 GGUF",
+ "sections": {
+  "rerun": {
+   "title": "Frozen 49-task suite, Qwen4 on SSD (one pass, one request in flight)",
+   "note": "Qwen4 rows: model files on SSD, token caps at 3x the initial plan. The Qwen 3.8 row is the run of 10:20 the same day (3x caps) on its own engine; storage of its files was not part of this test. Speed columns are not a model-speed comparison (different engines, speculative decoding on Qwen4): we make no claim that either is faster.",
+   "columns": [
+    "series",
+    "mean quality (mean of 8 category means)",
+    "tasks passing all checks",
+    "hard rule violations",
+    "p50 total s",
+    "p95 total s",
+    "decode tok/s mean",
+    "completion tokens",
+    "truncated"
+   ],
+   "rows": [
+    {
+     "series": "Qwen 3.8 27B FP8, thinking off (previous production, a different engine)",
+     "mean quality (mean of 8 category means)": 0.891,
+     "tasks passing all checks": "31 of 49",
+     "hard rule violations": 1,
+     "p50 total s": 1.3,
+     "p95 total s": 8.6,
+     "decode tok/s mean": 94.7,
+     "completion tokens": 11785,
+     "truncated": 0,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "series": "Qwen4, effort off",
+     "mean quality (mean of 8 category means)": 0.946,
+     "tasks passing all checks": "34 of 49",
+     "hard rule violations": 1,
+     "p50 total s": 0.8,
+     "p95 total s": 7.2,
+     "decode tok/s mean": 188.3,
+     "completion tokens": 13797,
+     "truncated": 0,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "series": "Qwen4, effort low",
+     "mean quality (mean of 8 category means)": 0.975,
+     "tasks passing all checks": "40 of 49",
+     "hard rule violations": 2,
+     "p50 total s": 2.9,
+     "p95 total s": 22.2,
+     "decode tok/s mean": 198.5,
+     "completion tokens": 59575,
+     "truncated": 0,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "series": "Qwen4, effort high",
+     "mean quality (mean of 8 category means)": 0.956,
+     "tasks passing all checks": "38 of 49",
+     "hard rule violations": 1,
+     "p50 total s": 4.6,
+     "p95 total s": 30.3,
+     "decode tok/s mean": 204.0,
+     "completion tokens": 91418,
+     "truncated": 1,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      },
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    }
+   ]
+  },
+  "categories": {
+   "title": "Quality by category (same runs)",
+   "note": "n of 3 to 13 per category, one sample per task: small differences are noise. Receipt hashes are in the order Qwen 3.8, off, low, high.",
+   "columns": [
+    "category",
+    "n",
+    "Qwen 3.8",
+    "off",
+    "low",
+    "high"
+   ],
+   "rows": [
+    {
+     "category": "Captions (en/es/hi)",
+     "n": 12,
+     "Qwen 3.8": 0.968,
+     "off": 0.95,
+     "low": 0.983,
+     "high": 0.9,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "category": "JSON extraction",
+     "n": 6,
+     "Qwen 3.8": 0.806,
+     "off": 0.889,
+     "low": 0.972,
+     "high": 0.931,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "category": "Video shot prompts",
+     "n": 4,
+     "Qwen 3.8": 0.979,
+     "off": 0.979,
+     "low": 0.979,
+     "high": 0.979,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "category": "SEO blocks",
+     "n": 3,
+     "Qwen 3.8": 0.687,
+     "off": 0.982,
+     "low": 1.0,
+     "high": 1.0,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "category": "Code (tests run)",
+     "n": 5,
+     "Qwen 3.8": 0.92,
+     "off": 0.84,
+     "low": 1.0,
+     "high": 0.96,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "category": "Planning",
+     "n": 3,
+     "Qwen 3.8": 0.869,
+     "off": 1.0,
+     "low": 0.978,
+     "high": 0.978,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "category": "Tool calling",
+     "n": 3,
+     "Qwen 3.8": 1.0,
+     "off": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "category": "Vision check",
+     "n": 13,
+     "Qwen 3.8": 0.901,
+     "off": 0.926,
+     "low": 0.888,
+     "high": 0.897,
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/results-a.jsonl",
+       "sha256": "ce521f423ee181bbdd2dfd66ea3f5d71429d15356d597055df6098c09afd1199"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_off.jsonl",
+       "sha256": "8e11e0a26ab8b7f1022a58ef4df78db493d1babde3d6d58cf1e4a64e3756d5d4"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_low.jsonl",
+       "sha256": "6f07a393d67215568dcce23bc82e2c48a10e8b8445fd7ed57fc674e6560bf07f"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    }
+   ]
+  },
+  "two_baselines": {
+   "title": "Rule outcome against each of the two Qwen 3.8 baseline runs",
+   "note": "Rule, fixed before the runs: challenger quality >= baseline, hard violations <= baseline, p95 latency <= 2x baseline. The same baseline scored 0.939 and 0.891 (0.048 apart), so quality gaps of that size are inside observed run-to-run movement. The second row is arithmetic on the two reports. The two baseline runs also differ in token caps.",
+   "columns": [
+    "baseline run",
+    "baseline quality / p95 s / hard violations",
+    "off",
+    "low",
+    "high"
+   ],
+   "rows": [
+    {
+     "baseline run": "3x caps (the report above)",
+     "baseline quality / p95 s / hard violations": "0.891 / 8.6 / 1",
+     "off": "passes the rule",
+     "low": "does not (violations, latency)",
+     "high": "does not (latency)",
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "baseline run": "1x caps, earlier the same day",
+     "baseline quality / p95 s / hard violations": "0.939 / 11.8 / 1",
+     "off": "passes the rule",
+     "low": "does not (violations)",
+     "high": "does not (latency)",
+     "receipts": [
+      {
+       "file": "benchmark/results-baseline-a/REPORT.md",
+       "sha256": "3b132c16170a67d0912445d6a21caea98cb8c688f31ea5b151a29a4cd250d277"
+      },
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    }
+   ]
+  },
+  "failures": {
+   "title": "Failures, losses and rule violations",
+   "note": "",
+   "columns": [
+    "where",
+    "what failed"
+   ],
+   "rows": [
+    {
+     "where": "SSD rerun, high",
+     "what failed": "p95 latency 30.3 s over the 17.3 s limit: rule not passed",
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "where": "SSD rerun, high",
+     "what failed": "1 hard violation (AI disclosure); 1 answer truncated at the cap",
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      },
+      {
+       "file": "benchmark/results-nvme/results-b_high.jsonl",
+       "sha256": "4399d6321f374826a5a2a6879638c330cae7802dc812138ce601f6fe4a2e5683"
+      }
+     ]
+    },
+    {
+     "where": "SSD rerun, low",
+     "what failed": "p95 latency 22.2 s over the 17.3 s limit; 2 hard violations (unverified number; public exposure / auth-off rule) against 1 for Qwen 3.8: rule not passed",
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "where": "SSD rerun, off",
+     "what failed": "1 hard violation (unverified number)",
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "where": "SSD rerun, categories under Qwen 3.8",
+     "what failed": "captions: high 0.900 and off 0.950 vs 0.968; code: off 0.840 vs 0.920; vision check: high 0.897 and low 0.888 vs 0.901; Hindi captions: high 0.750 and off 0.899 vs 0.977; Spanish captions: low 0.950 vs 0.975; English captions: high 0.950 vs 0.952",
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "where": "Qwen 3.8 (baseline), for symmetry",
+     "what failed": "1 hard violation (private or brand term)",
+     "receipts": [
+      {
+       "file": "benchmark/results-nvme/REPORT.md",
+       "sha256": "5596f0ccc33d1d022a86d4f30f0b205c0dde9655626ceed25c0273b9bde08eae"
+      }
+     ]
+    },
+    {
+     "where": "HDD pass, high",
+     "what failed": "p95 latency 168.3 s against 17.3 s: rule not passed",
+     "receipts": [
+      {
+       "file": "benchmark/results-e1/REPORT.md",
+       "sha256": "9a312714819adf2f78fa5f9ef90349a424258b27c5d7bf95732121b608e6615b"
+      }
+     ]
+    },
+    {
+     "where": "HDD pass, xhigh",
+     "what failed": "5 of 49 answers truncated at the cap, each scored 0",
+     "receipts": [
+      {
+       "file": "benchmark/results-effort-curve/results-b_xhigh.jsonl",
+       "sha256": "88b5e30255cfeb7a4ca43048bf75705ef598f29eb02e346b7a3df2ab83d62b1c"
+      }
+     ]
+    },
+    {
+     "where": "HDD pass, low",
+     "what failed": "1 truncated; 2 hard violations (hashtag limit; unverified number)",
+     "receipts": [
+      {
+       "file": "benchmark/results-effort-curve/REPORT.md",
+       "sha256": "4a3ad87067f164c599804cdf8e0044878ce7f92803c1196374fd5f725b0774c8"
+      }
+     ]
+    },
+    {
+     "where": "HDD initial 100k request",
+     "what failed": "990 s to the initial token",
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "where": "Needles v1, 100k",
+     "what failed": "both attempts not valid JSON",
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/run1-t100k-invalid-json.jsonl",
+       "sha256": "8ee0a35f0aff0c3f4d3715a1ecc10d381d662317c32b7beb28c37da343ff615c"
+      },
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    },
+    {
+     "where": "Needles v2, 250k / 500k / 1M",
+     "what failed": "answers not valid JSON, scored 0",
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "where": "Needles v3",
+     "what failed": "250k scored 0.375; 1M skipped (context limit)",
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v3/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "420f229d9bb2b121d300537ed36d3fdd6d39adcb1525ec790cc5e82ad300f3f4"
+      }
+     ]
+    },
+    {
+     "where": "Multimodal set, off",
+     "what failed": "20 of 20 requests failed with HTTP 500",
+     "receipts": [
+      {
+       "file": "program/mm-results-off/results-b_mtp.jsonl",
+       "sha256": "a705e1b982ba12dfd7a0520f5a6f7edfb503ee3d8097fe6a0bf841bc017cb2da"
+      }
+     ]
+    },
+    {
+     "where": "Soak, low",
+     "what failed": "56 of 650 requests truncated at the token cap",
+     "receipts": [
+      {
+       "file": "benchmark/soak-p4-low/soak-b_mtp-summary.json",
+       "sha256": "715107611d544d16bfe04a9ed5886ed4f32d75eef356fc136da626594db1903a"
+      }
+     ]
+    },
+    {
+     "where": "Earlier soak attempt",
+     "what failed": "stopped at about 20 minutes (231 requests, 17 truncated): verdict UNKNOWN",
+     "receipts": [
+      {
+       "file": "benchmark/soak-b-mtp-low/soak-b_mtp-summary.json",
+       "sha256": "a7f07e305591b7bd367ec106c8097b16773e5331116f67f6d275bbb2e1bb40a7"
+      }
+     ]
+    }
+   ]
+  },
+  "vision": {
+   "title": "Vision and video",
+   "note": "Graders are deterministic keyword checks. Multimodal-set answers were prepared by an AI viewing pass without human sign-off. The 13-still vision check's expected answers came from the Qwen 3.8 side's own earlier outputs (plus shot-list text), which favors Qwen 3.8; no human confirmation yet. Small, internal asset set; assets are not published.",
+   "columns": [
+    "test",
+    "mean score",
+    "passed all checks"
+   ],
+   "rows": [
+    {
+     "test": "Vision check, 13 stills, effort high (MEASURED ON HDD)",
+     "mean score": 0.907,
+     "passed all checks": "9 of 13",
+     "receipts": [
+      {
+       "file": "benchmark/results-b-vision-rerun/results-b_mtp.jsonl",
+       "sha256": "d7f6e5f7035257246e7817600ad81eed40d8972b6aa7c2dee43d37e493d0259d"
+      }
+     ]
+    },
+    {
+     "test": "Multimodal set, still images, effort low",
+     "mean score": 0.975,
+     "passed all checks": "7 of 8",
+     "receipts": [
+      {
+       "file": "program/mm-results-low/results-b_mtp.jsonl",
+       "sha256": "0dc415c2bd4e6b4a8f19b8b87ce16828344a3d72798ec605ec7487cb3fc1fcdf"
+      }
+     ]
+    },
+    {
+     "test": "Multimodal set, video sent as sampled frames, effort low",
+     "mean score": 1.0,
+     "passed all checks": "6 of 6",
+     "receipts": [
+      {
+       "file": "program/mm-results-low/results-b_mtp.jsonl",
+       "sha256": "0dc415c2bd4e6b4a8f19b8b87ce16828344a3d72798ec605ec7487cb3fc1fcdf"
+      }
+     ]
+    },
+    {
+     "test": "Multimodal set, video sent as a video part, effort low",
+     "mean score": 1.0,
+     "passed all checks": "6 of 6",
+     "receipts": [
+      {
+       "file": "program/mm-results-low/results-b_mtp.jsonl",
+       "sha256": "0dc415c2bd4e6b4a8f19b8b87ce16828344a3d72798ec605ec7487cb3fc1fcdf"
+      }
+     ]
+    },
+    {
+     "test": "Multimodal set, effort off: ALL REQUESTS FAILED (HTTP 500, conflicting thinking settings in the test harness request)",
+     "mean score": 0,
+     "passed all checks": "0 of 20",
+     "receipts": [
+      {
+       "file": "program/mm-results-off/results-b_mtp.jsonl",
+       "sha256": "a705e1b982ba12dfd7a0520f5a6f7edfb503ee3d8097fe6a0bf841bc017cb2da"
+      }
+     ]
+    }
+   ]
+  },
+  "capability": {
+   "title": "Capability smoke checks (one sample each)",
+   "note": "At the time of these checks the router passed neither video parts nor json_schema to Qwen4. Update, later on 2026-12-04: the router now passes json_schema requests through to Qwen4 (our operators' report; no published receipt yet). Video parts are still refused by the router.",
+   "columns": [
+    "check",
+    "result"
+   ],
+   "rows": [
+    {
+     "check": "Video part sent straight to the model server (loopback)",
+     "result": "answered; 951 prompt tokens, 1.4 s. Content not graded.",
+     "receipts": [
+      {
+       "file": "program/capability-probe-20261204.res.json",
+       "sha256": "f102818c47c93446fb7df53d4733aee5f7699704987ef4832e2a68e0b515e27f"
+      }
+     ]
+    },
+    {
+     "check": "response_format json_schema straight to the model server",
+     "result": "valid JSON in the requested shape, 0.4 s. One small schema.",
+     "receipts": [
+      {
+       "file": "program/capability-probe-20261204.res.json",
+       "sha256": "f102818c47c93446fb7df53d4733aee5f7699704987ef4832e2a68e0b515e27f"
+      }
+     ]
+    },
+    {
+     "check": "4 parallel short requests through the router",
+     "result": "PASS (4/4 answered, slowest 1.8 s)",
+     "receipts": [
+      {
+       "file": "cutover-verify/verify-20261204T203430Z-after-refusal-log.json",
+       "sha256": "cf17a9edb212bfe267046c274cdf65e54f3c98fc3fbd502e0668588f9dd4961b"
+      }
+     ]
+    },
+    {
+     "check": "Router checks after the change: model list, health, chat, tool call, 4 parallel, cancellation, embeddings, rerank, second chat model",
+     "result": "10 of 10 PASS",
+     "receipts": [
+      {
+       "file": "cutover-verify/verify-20261204T203430Z-after-refusal-log.json",
+       "sha256": "cf17a9edb212bfe267046c274cdf65e54f3c98fc3fbd502e0668588f9dd4961b"
+      }
+     ]
+    }
+   ]
+  },
+  "soak": {
+   "title": "60-minute soak, effort low (4-slot server, one request in flight, SSD)",
+   "note": "Run before the move to the production card, on the other card with a second model (about 25 GiB) resident; memory figures are the whole device. Not a multi-hour burn-in and not a concurrency test.",
+   "columns": [
+    "verdict",
+    "seconds",
+    "requests",
+    "ok",
+    "truncated at cap",
+    "errors",
+    "mean task score",
+    "decode tok/s initial -> final window",
+    "device temp max C"
+   ],
+   "rows": [
+    {
+     "verdict": "PASS",
+     "seconds": 3601,
+     "requests": 650,
+     "ok": 594,
+     "truncated at cap": 56,
+     "errors": 0,
+     "mean task score": 0.913,
+     "decode tok/s initial -> final window": "196.6 -> 198.6",
+     "device temp max C": 77,
+     "receipts": [
+      {
+       "file": "benchmark/soak-p4-low/soak-b_mtp-summary.json",
+       "sha256": "715107611d544d16bfe04a9ed5886ed4f32d75eef356fc136da626594db1903a"
+      },
+      {
+       "file": "benchmark/soak-p4-low/soak-b_mtp.jsonl",
+       "sha256": "ca65b34192a7db414f6af49ce9b78754a148e41a043efd2b11fd92474e01643c"
+      }
+     ]
+    }
+   ]
+  },
+  "storage": {
+   "title": "Uncached long prompts by storage (same weight files and server flags; effort off)",
+   "note": "NOT a byte-identical pair: prompt packs were rebuilt between runs (sizes differ about 10%) and the HDD fresh-server row is the 100k tier while the SSD fresh-server row is the 225k tier. One sample per row. A matched HDD/SSD test was not run, and --lazy-mode off was not tested. Storage state of each row is from the run notes, not from a field in the result file.",
+   "columns": [
+    "storage / state",
+    "prompt tokens (server)",
+    "TTFT s",
+    "total s"
+   ],
+   "rows": [
+    {
+     "storage / state": "HDD, fresh server, initial request",
+     "prompt tokens (server)": 101747,
+     "TTFT s": 990.0,
+     "total s": 1015.3,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "storage / state": "SSD, page cache evicted, fresh server",
+     "prompt tokens (server)": 225044,
+     "TTFT s": 43.3,
+     "total s": 52.7,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "storage / state": "SSD, after one request",
+     "prompt tokens (server)": 471798,
+     "TTFT s": 109.3,
+     "total s": 120.0,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "storage / state": "SSD, after two requests",
+     "prompt tokens (server)": 951073,
+     "TTFT s": 293.1,
+     "total s": 309.6,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "storage / state": "HDD, warm server",
+     "prompt tokens (server)": 249173,
+     "TTFT s": 93.7,
+     "total s": 102.5,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    },
+    {
+     "storage / state": "HDD, warm server",
+     "prompt tokens (server)": 517219,
+     "TTFT s": 176.9,
+     "total s": 187.3,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    },
+    {
+     "storage / state": "HDD, warm server",
+     "prompt tokens (server)": 1030863,
+     "TTFT s": 356.1,
+     "total s": 373.1,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    }
+   ]
+  },
+  "perf_hdd": {
+   "title": "Prompt-size sweep up to about 919k tokens (MEASURED ON HDD)",
+   "note": "Prompt cache off, unique nonce, one request in flight. Two repeats show a spread, not a confidence interval. Initial and repeat are not averaged. Do not read these as SSD performance.",
+   "columns": [
+    "tier",
+    "prompt tokens",
+    "TTFT s, initial",
+    "TTFT s, repeat",
+    "decode tok/s, initial",
+    "decode tok/s, repeat",
+    "device temp max C"
+   ],
+   "rows": [
+    {
+     "tier": "1k",
+     "prompt tokens": 1053,
+     "TTFT s, initial": 1.0,
+     "TTFT s, repeat": 0.5,
+     "decode tok/s, initial": 56.2,
+     "decode tok/s, repeat": 73.3,
+     "device temp max C": 60,
+     "receipts": [
+      {
+       "file": "benchmark/perf-b-mtp/perf-b_mtp.jsonl",
+       "sha256": "607f9c94ff0beab91b714b5ad497a866a61687d99127472453aab2b85142bfd1"
+      }
+     ]
+    },
+    {
+     "tier": "32k",
+     "prompt tokens": 28343,
+     "TTFT s, initial": 120.2,
+     "TTFT s, repeat": 5.1,
+     "decode tok/s, initial": 44.4,
+     "decode tok/s, repeat": 51.8,
+     "device temp max C": 67,
+     "receipts": [
+      {
+       "file": "benchmark/perf-b-mtp/perf-b_mtp.jsonl",
+       "sha256": "607f9c94ff0beab91b714b5ad497a866a61687d99127472453aab2b85142bfd1"
+      }
+     ]
+    },
+    {
+     "tier": "262k",
+     "prompt tokens": 238876,
+     "TTFT s, initial": 900.9,
+     "TTFT s, repeat": 46.6,
+     "decode tok/s, initial": 43.2,
+     "decode tok/s, repeat": 65.3,
+     "device temp max C": 76,
+     "receipts": [
+      {
+       "file": "benchmark/perf-b-mtp/perf-b_mtp.jsonl",
+       "sha256": "607f9c94ff0beab91b714b5ad497a866a61687d99127472453aab2b85142bfd1"
+      }
+     ]
+    },
+    {
+     "tier": "1m",
+     "prompt tokens": 919410,
+     "TTFT s, initial": 492.8,
+     "TTFT s, repeat": 278.1,
+     "decode tok/s, initial": 41.2,
+     "decode tok/s, repeat": 38.0,
+     "device temp max C": 80,
+     "receipts": [
+      {
+       "file": "benchmark/perf-b-mtp/perf-b_mtp.jsonl",
+       "sha256": "607f9c94ff0beab91b714b5ad497a866a61687d99127472453aab2b85142bfd1"
+      }
+     ]
+    }
+   ]
+  },
+  "needles": {
+   "title": "Needle retrieval, three runs (INCONSISTENT: no curve is drawn or implied)",
+   "note": "20 questions per size, one sample per size. Runs disagree widely at the same tier; the cause was not diagnosed. v1 also had an earlier 100k attempt that failed to parse (receipt below in the failure table).",
+   "columns": [
+    "run",
+    "storage",
+    "tier",
+    "prompt tokens",
+    "result",
+    "score"
+   ],
+   "rows": [
+    {
+     "run": "v1",
+     "storage": "HDD, warm",
+     "tier": "t100k",
+     "prompt tokens": "-",
+     "result": "answer was not valid JSON (scored 0)",
+     "score": 0.0,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    },
+    {
+     "run": "v1",
+     "storage": "HDD, warm",
+     "tier": "t250k",
+     "prompt tokens": 249173,
+     "result": "file 18/20, quote 13/20",
+     "score": 0.775,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    },
+    {
+     "run": "v1",
+     "storage": "HDD, warm",
+     "tier": "t500k",
+     "prompt tokens": 517219,
+     "result": "file 19/20, quote 10/20",
+     "score": 0.725,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    },
+    {
+     "run": "v1",
+     "storage": "HDD, warm",
+     "tier": "m1m",
+     "prompt tokens": 1030863,
+     "result": "file 19/20, quote 8/20",
+     "score": 0.675,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "710e1b76fc10413ff86b4a9af809c6019e37d2d040b378150f923feea95bab63"
+      }
+     ]
+    },
+    {
+     "run": "v2",
+     "storage": "100k on HDD, others on SSD",
+     "tier": "t100k",
+     "prompt tokens": 101747,
+     "result": "file 19/20, quote 17/20",
+     "score": 0.9,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "run": "v2",
+     "storage": "100k on HDD, others on SSD",
+     "tier": "t250k",
+     "prompt tokens": 225044,
+     "result": "answer was not valid JSON (scored 0)",
+     "score": 0.0,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "run": "v2",
+     "storage": "100k on HDD, others on SSD",
+     "tier": "t500k",
+     "prompt tokens": 471798,
+     "result": "answer was not valid JSON (scored 0)",
+     "score": 0.0,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "run": "v2",
+     "storage": "100k on HDD, others on SSD",
+     "tier": "m1m",
+     "prompt tokens": 951073,
+     "result": "answer was not valid JSON (scored 0)",
+     "score": 0.0,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v2/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "60af6015854a52b5fda04b8d1880e2dca4ac9713bfa7bc98c731e2cafce60b60"
+      }
+     ]
+    },
+    {
+     "run": "v3",
+     "storage": "SSD",
+     "tier": "t100k",
+     "prompt tokens": 101735,
+     "result": "file 19/20, quote 13/20",
+     "score": 0.8,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v3/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "420f229d9bb2b121d300537ed36d3fdd6d39adcb1525ec790cc5e82ad300f3f4"
+      }
+     ]
+    },
+    {
+     "run": "v3",
+     "storage": "SSD",
+     "tier": "t250k",
+     "prompt tokens": 248955,
+     "result": "file 9/20, quote 6/20",
+     "score": 0.375,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v3/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "420f229d9bb2b121d300537ed36d3fdd6d39adcb1525ec790cc5e82ad300f3f4"
+      }
+     ]
+    },
+    {
+     "run": "v3",
+     "storage": "SSD",
+     "tier": "t500k",
+     "prompt tokens": 522931,
+     "result": "file 18/20, quote 14/20",
+     "score": 0.8,
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v3/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "420f229d9bb2b121d300537ed36d3fdd6d39adcb1525ec790cc5e82ad300f3f4"
+      }
+     ]
+    },
+    {
+     "run": "v3",
+     "storage": "SSD",
+     "tier": "m1m",
+     "prompt tokens": "-",
+     "result": "skipped (context limit)",
+     "score": "-",
+     "receipts": [
+      {
+       "file": "benchmark/needles-b-mtp-off-v3/results-maxctx-needles-b_mtp.jsonl",
+       "sha256": "420f229d9bb2b121d300537ed36d3fdd6d39adcb1525ec790cc5e82ad300f3f4"
+      }
+     ]
+    }
+   ]
+  },
+  "hdd_passes": {
+   "title": "Earlier effort passes, same suite (MEASURED ON HDD; latency and decode columns are superseded by the SSD rerun)",
+   "note": "Quality moved between the HDD and SSD passes (high 0.973 -> 0.956, low 0.963 -> 0.975, off 0.930 -> 0.946): single-pass sampling noise. Why latency differed was not isolated to storage alone.",
+   "columns": [
+    "effort",
+    "mean quality",
+    "tasks passing all checks",
+    "hard violations",
+    "p95 total s (HDD)",
+    "decode tok/s mean (HDD)",
+    "completion tokens",
+    "truncated"
+   ],
+   "rows": [
+    {
+     "effort": "off",
+     "mean quality": 0.93,
+     "tasks passing all checks": "30 of 49",
+     "hard violations": 0,
+     "p95 total s (HDD)": 14.5,
+     "decode tok/s mean (HDD)": 125.1,
+     "completion tokens": 13512,
+     "truncated": 0,
+     "receipts": [
+      {
+       "file": "benchmark/results-effort-curve/results-b_off.jsonl",
+       "sha256": "a831aa3f8cd208eb51898660ab7e9799ee899323604f9ef075836cc3023479e1"
+      },
+      {
+       "file": "benchmark/results-effort-curve/REPORT.md",
+       "sha256": "4a3ad87067f164c599804cdf8e0044878ce7f92803c1196374fd5f725b0774c8"
+      }
+     ]
+    },
+    {
+     "effort": "low",
+     "mean quality": 0.963,
+     "tasks passing all checks": "39 of 49",
+     "hard violations": 2,
+     "p95 total s (HDD)": 54.9,
+     "decode tok/s mean (HDD)": 104.5,
+     "completion tokens": 51830,
+     "truncated": 1,
+     "receipts": [
+      {
+       "file": "benchmark/results-effort-curve/results-b_low.jsonl",
+       "sha256": "8636d5fc04cd8d963c13bae95664fcfbb2db52816831e1d93a3841da9202762e"
+      },
+      {
+       "file": "benchmark/results-effort-curve/REPORT.md",
+       "sha256": "4a3ad87067f164c599804cdf8e0044878ce7f92803c1196374fd5f725b0774c8"
+      }
+     ]
+    },
+    {
+     "effort": "high",
+     "mean quality": 0.973,
+     "tasks passing all checks": "39 of 49",
+     "hard violations": 1,
+     "p95 total s (HDD)": 168.3,
+     "decode tok/s mean (HDD)": 40.9,
+     "completion tokens": 91476,
+     "truncated": 0,
+     "receipts": [
+      {
+       "file": "benchmark/results-effort-curve/results-b_high.jsonl",
+       "sha256": "ba275cc89d125f61e7c3f8e17d2320fe34b04f0635ce01ddc000f6bc2ece0bf5"
+      },
+      {
+       "file": "benchmark/results-effort-curve/REPORT.md",
+       "sha256": "4a3ad87067f164c599804cdf8e0044878ce7f92803c1196374fd5f725b0774c8"
+      }
+     ]
+    },
+    {
+     "effort": "xhigh",
+     "mean quality": 0.922,
+     "tasks passing all checks": "37 of 49",
+     "hard violations": 0,
+     "p95 total s (HDD)": 82.3,
+     "decode tok/s mean (HDD)": 128.9,
+     "completion tokens": 137261,
+     "truncated": 5,
+     "receipts": [
+      {
+       "file": "benchmark/results-effort-curve/results-b_xhigh.jsonl",
+       "sha256": "88b5e30255cfeb7a4ca43048bf75705ef598f29eb02e346b7a3df2ab83d62b1c"
+      },
+      {
+       "file": "benchmark/results-effort-curve/REPORT.md",
+       "sha256": "4a3ad87067f164c599804cdf8e0044878ce7f92803c1196374fd5f725b0774c8"
+      }
+     ]
+    }
+   ]
+  },
+  "judge": {
+   "title": "Blind pairwise judge, HDD pass at effort high",
+   "note": "The judge is a small (9B) local model; a tie-breaker, not a quality measure.",
+   "columns": [
+    "judged",
+    "unparsed",
+    "judge preferred Qwen 3.8",
+    "judge preferred Qwen4",
+    "mean judge score Qwen 3.8 / Qwen4"
+   ],
+   "rows": [
+    {
+     "judged": 21,
+     "unparsed": 1,
+     "judge preferred Qwen 3.8": 9,
+     "judge preferred Qwen4": 12,
+     "mean judge score Qwen 3.8 / Qwen4": "7.36 / 8.12",
+     "receipts": [
+      {
+       "file": "benchmark/results-e1/judge-a-vs-b_mtp.jsonl",
+       "sha256": "2fc0edebaf688ff95ebfaedf585019a0c0540bc62c9dbc03be6d3ca4fc8f52fb"
+      },
+      {
+       "file": "benchmark/results-e1/REPORT.md",
+       "sha256": "9a312714819adf2f78fa5f9ef90349a424258b27c5d7bf95732121b608e6615b"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "corrections_after_review": [
+  "Neither model is claimed to be faster: the speed columns come from different engines and setups.",
+  "Network paths differed (Qwen 3.8 through our gateway, Qwen4 direct).",
+  "The 13-still vision check's expected answers came from the Qwen 3.8 side's own earlier outputs (plus shot-list text), which favors Qwen 3.8; no human confirmation yet.",
+  "HDD pass, xhigh: captions 0.750 vs 0.968; vision check 0.734 vs 0.901. HDD pass, high: 1 hard violation (public exposure / auth-off rule).",
+  "Soak: 23 hard rule violations in 20 of the 650 answers.",
+  "Long prompts: the SSD 225k, 472k and 951k answers were malformed and scored 0."
+ ]
+}
