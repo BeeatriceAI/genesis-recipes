@@ -1,0 +1,213 @@
+{
+ "source": "reports/monitor/2026-1*.jsonl per_model[*].metrics (vLLM Prometheus counters sampled each minute; deltas summed, counter resets after restarts handled by treating post-reset value as the delta)",
+ "first_sample_utc": {
+  "qwen": "2026-11-03T00:00:04.933520+00:00",
+  "mimo": "2026-11-03T00:00:04.933520+00:00",
+  "embed": "2026-11-03T00:00:04.933520+00:00",
+  "rerank": "2026-11-03T00:00:04.933520+00:00"
+ },
+ "last_sample_utc": {
+  "qwen": "2026-12-03T20:07:34.807189+00:00",
+  "mimo": "2026-12-03T20:07:34.807189+00:00",
+  "embed": "2026-11-07T04:53:09.019417+00:00",
+  "rerank": "2026-11-07T04:51:08.414255+00:00"
+ },
+ "samples_with_metrics": {
+  "qwen": 44176,
+  "mimo": 44143,
+  "embed": 6069,
+  "rerank": 6067
+ },
+ "resets_detected": {
+  "rerank|2026-11-03": 27,
+  "qwen|2026-11-03": 52,
+  "embed|2026-11-03": 26,
+  "mimo|2026-11-03": 27,
+  "qwen|2026-11-04": 122,
+  "qwen|2026-11-05": 101,
+  "mimo|2026-11-06": 106,
+  "qwen|2026-11-07": 41,
+  "qwen|2026-11-08": 186,
+  "mimo|2026-11-08": 30,
+  "mimo|2026-11-09": 25,
+  "qwen|2026-11-14": 28,
+  "mimo|2026-11-14": 53,
+  "qwen|2026-11-25": 53,
+  "mimo|2026-11-25": 29
+ },
+ "window_30d": {
+  "genesis-qwen": {
+   "prompt_tokens_total": 8202918044,
+   "generation_tokens_total": 27544291,
+   "request_success_total|stop": 82166,
+   "request_success_total|length": 644,
+   "request_success_total|abort": 0.0,
+   "request_success_total|error": 0.0,
+   "request_success_total|repetition": 0.0,
+   "time_to_first_token_seconds_count": 82855,
+   "time_to_first_token_seconds_sum": 1179174,
+   "e2e_request_latency_seconds_count": 82810,
+   "e2e_request_latency_seconds_sum": 2625477,
+   "prefix_cache_queries_total": 6417136011,
+   "prefix_cache_hits_total": 6198940800,
+   "prefix_cache_hit_rate": 0.966,
+   "ttft_mean_s": 14.232,
+   "ttft_p50_s_bucket_interp": 2.338,
+   "ttft_p95_s_bucket_interp": 12.276,
+   "ttft_p99_s_bucket_interp": 493.564,
+   "gen_tokens_per_summed_decode_second": 19.04,
+   "note_gen_tokens_per_summed_decode_second": "generation_tokens / sum over requests of (e2e latency - TTFT); a per-request-average style rate, NOT aggregate throughput, and includes any queueing/pauses inside the e2e window"
+  },
+  "genesis-mimo": {
+   "prompt_tokens_total": 2585900,
+   "generation_tokens_total": 198380,
+   "request_success_total|stop": 978,
+   "request_success_total|length": 67.0,
+   "request_success_total|abort": 0.0,
+   "request_success_total|error": 0.0,
+   "request_success_total|repetition": 0.0,
+   "time_to_first_token_seconds_count": 1045,
+   "time_to_first_token_seconds_sum": 232,
+   "e2e_request_latency_seconds_count": 1045,
+   "e2e_request_latency_seconds_sum": 3725,
+   "prefix_cache_queries_total": 1824642,
+   "prefix_cache_hits_total": 491040,
+   "prefix_cache_hit_rate": 0.2691,
+   "ttft_mean_s": 0.222,
+   "ttft_p50_s_bucket_interp": 0.093,
+   "ttft_p95_s_bucket_interp": 0.45,
+   "ttft_p99_s_bucket_interp": 0.962,
+   "gen_tokens_per_summed_decode_second": 56.8,
+   "note_gen_tokens_per_summed_decode_second": "generation_tokens / sum over requests of (e2e latency - TTFT); a per-request-average style rate, NOT aggregate throughput, and includes any queueing/pauses inside the e2e window"
+  },
+  "genesis-embed": {
+   "prompt_tokens_total": 21571,
+   "generation_tokens_total": 0.0,
+   "request_success_total|stop": 321,
+   "request_success_total|length": 0.0,
+   "request_success_total|abort": 0.0,
+   "request_success_total|error": 0.0,
+   "request_success_total|repetition": 0.0,
+   "time_to_first_token_seconds_count": 321,
+   "time_to_first_token_seconds_sum": 8.979,
+   "e2e_request_latency_seconds_count": 321,
+   "e2e_request_latency_seconds_sum": 8.979,
+   "prefix_cache_hit_rate": null,
+   "ttft_mean_s": 0.028,
+   "ttft_p50_s_bucket_interp": 0.024,
+   "ttft_p95_s_bucket_interp": 0.056,
+   "ttft_p99_s_bucket_interp": 0.092,
+   "note_gen_tokens_per_summed_decode_second": "generation_tokens / sum over requests of (e2e latency - TTFT); a per-request-average style rate, NOT aggregate throughput, and includes any queueing/pauses inside the e2e window"
+  },
+  "genesis-rerank": {
+   "prompt_tokens_total": 9450,
+   "generation_tokens_total": 0.0,
+   "request_success_total|stop": 113,
+   "request_success_total|length": 0.0,
+   "request_success_total|abort": 0.0,
+   "request_success_total|error": 0.0,
+   "request_success_total|repetition": 0.0,
+   "time_to_first_token_seconds_count": 113,
+   "time_to_first_token_seconds_sum": 1.851,
+   "e2e_request_latency_seconds_count": 113,
+   "e2e_request_latency_seconds_sum": 1.851,
+   "prefix_cache_hit_rate": null,
+   "ttft_mean_s": 0.016,
+   "ttft_p50_s_bucket_interp": 0.009,
+   "ttft_p95_s_bucket_interp": 0.051,
+   "ttft_p99_s_bucket_interp": 0.069,
+   "note_gen_tokens_per_summed_decode_second": "generation_tokens / sum over requests of (e2e latency - TTFT); a per-request-average style rate, NOT aggregate throughput, and includes any queueing/pauses inside the e2e window"
+  }
+ },
+ "window_14d": {
+  "genesis-qwen": {
+   "prefix_cache_queries_total": 2387494547,
+   "prefix_cache_hits_total": 2273230400,
+   "prompt_tokens_total": 2387286873,
+   "generation_tokens_total": 11252559,
+   "request_success_total|stop": 36907,
+   "request_success_total|length": 103,
+   "request_success_total|abort": 0.0,
+   "request_success_total|error": 0.0,
+   "request_success_total|repetition": 0.0,
+   "time_to_first_token_seconds_count": 37012,
+   "time_to_first_token_seconds_sum": 74628,
+   "e2e_request_latency_seconds_count": 37010,
+   "e2e_request_latency_seconds_sum": 472191,
+   "prefix_cache_hit_rate": 0.9521,
+   "ttft_mean_s": 2.016,
+   "ttft_p50_s_bucket_interp": 1.758,
+   "ttft_p95_s_bucket_interp": 4.933,
+   "ttft_p99_s_bucket_interp": 8.573,
+   "gen_tokens_per_summed_decode_second": 28.3,
+   "note_gen_tokens_per_summed_decode_second": "generation_tokens / sum over requests of (e2e latency - TTFT); a per-request-average style rate, NOT aggregate throughput, and includes any queueing/pauses inside the e2e window"
+  },
+  "genesis-mimo": {
+   "prefix_cache_queries_total": 920512,
+   "prefix_cache_hits_total": 243936,
+   "prompt_tokens_total": 920512,
+   "generation_tokens_total": 48435,
+   "request_success_total|stop": 629,
+   "request_success_total|length": 1.0,
+   "request_success_total|abort": 0.0,
+   "request_success_total|error": 0.0,
+   "request_success_total|repetition": 0.0,
+   "time_to_first_token_seconds_count": 630,
+   "time_to_first_token_seconds_sum": 79.686,
+   "e2e_request_latency_seconds_count": 630,
+   "e2e_request_latency_seconds_sum": 1241,
+   "prefix_cache_hit_rate": 0.265,
+   "ttft_mean_s": 0.126,
+   "ttft_p50_s_bucket_interp": 0.095,
+   "ttft_p95_s_bucket_interp": 0.355,
+   "ttft_p99_s_bucket_interp": 0.479,
+   "gen_tokens_per_summed_decode_second": 41.72,
+   "note_gen_tokens_per_summed_decode_second": "generation_tokens / sum over requests of (e2e latency - TTFT); a per-request-average style rate, NOT aggregate throughput, and includes any queueing/pauses inside the e2e window"
+  },
+  "genesis-embed": "no vLLM counters logged (metrics_ok false or no such counters in monitor)",
+  "genesis-rerank": "no vLLM counters logged (metrics_ok false or no such counters in monitor)"
+ },
+ "last_cumulative_counters_since_last_server_start": {
+  "qwen|prompt_tokens_total": {
+   "utc": "2026-12-03T20:07:34.807189+00:00",
+   "value": 1305771057.0
+  },
+  "qwen|generation_tokens_total": {
+   "utc": "2026-12-03T20:07:34.807189+00:00",
+   "value": 8924026.0
+  },
+  "mimo|prompt_tokens_total": {
+   "utc": "2026-12-03T20:07:34.807189+00:00",
+   "value": 914364.0
+  },
+  "mimo|generation_tokens_total": {
+   "utc": "2026-12-03T20:07:34.807189+00:00",
+   "value": 15667.0
+  },
+  "embed|prompt_tokens_total": {
+   "utc": "2026-11-07T04:53:09.019417+00:00",
+   "value": 20176.0
+  },
+  "embed|generation_tokens_total": {
+   "utc": "2026-11-07T04:53:09.019417+00:00",
+   "value": 0.0
+  },
+  "rerank|prompt_tokens_total": {
+   "utc": "2026-11-07T04:51:08.414255+00:00",
+   "value": 9450.0
+  },
+  "rerank|generation_tokens_total": {
+   "utc": "2026-11-07T04:51:08.414255+00:00",
+   "value": 0.0
+  },
+  "qwen|prefix_cache_hits_total": {
+   "utc": "2026-12-03T20:07:34.807189+00:00",
+   "value": 1217633600.0
+  },
+  "mimo|prefix_cache_hits_total": {
+   "utc": "2026-12-03T20:07:34.807189+00:00",
+   "value": 243936.0
+  }
+ },
+ "caveat": "Counts only what the minute samples saw; any increment lost between a counter reset and the next sample (restart) is not counted. Samples missing when the monitor missed a minute are bridged by the next delta, not lost. Embed/rerank have no vLLM token counters in this feed."
+}
