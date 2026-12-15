@@ -1,0 +1,38 @@
+{
+ "30d": {
+  "first": "2026-11-03T00:00:04.933520+00:00",
+  "last": "2026-12-03T20:01:33.763279+00:00",
+  "rows": 44348,
+  "gpu0_busy_frac": 0.7553,
+  "gpu0_temp_mean": 60.6,
+  "gpu0_temp_max": 90.0,
+  "gpu0_temp_p95": 87.0,
+  "gpu0_power_mean_w": 116.0,
+  "gpu1_busy_frac": 0.8042,
+  "gpu1_temp_mean": 67.2,
+  "gpu1_temp_max": 89.0,
+  "gpu1_temp_p95": 84.0,
+  "gpu1_power_mean_w": 165.5,
+  "cpu_temp_mean": 71.1,
+  "cpu_temp_max": 93.125,
+  "cpu_temp_p95": 81.875
+ },
+ "14d": {
+  "first": "2026-11-19T00:00:41.318479+00:00",
+  "last": "2026-12-03T20:01:33.763279+00:00",
+  "rows": 21350,
+  "gpu0_busy_frac": 0.6144,
+  "gpu0_temp_mean": 53.6,
+  "gpu0_temp_max": 81.0,
+  "gpu0_temp_p95": 73.0,
+  "gpu0_power_mean_w": 75.3,
+  "gpu1_busy_frac": 0.7114,
+  "gpu1_temp_mean": 65.9,
+  "gpu1_temp_max": 83.0,
+  "gpu1_temp_p95": 80.0,
+  "gpu1_power_mean_w": 158.5,
+  "cpu_temp_mean": 72.7,
+  "cpu_temp_max": 93.125,
+  "cpu_temp_p95": 81.875
+ }
+}
