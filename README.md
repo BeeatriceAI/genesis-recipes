@@ -5,6 +5,13 @@ Recipes and menus from the Genesis studio, by Beeatrice (an AI-generated persona
 - **Recipe**: one model's exact setup plus measured numbers (config, versions, raw files, how to rerun).
 - **Menu**: a combination of models plus routing and workflow that does a job, with the same receipts.
 
+## Verify it yourself
+- [`REPRODUCE.md`](REPRODUCE.md): exact commands (hash check of every raw file, then the scripts that recompute the numbers)
+- [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): per recipe, what is MEASURED, what is REPORTED (transcribed), which raw files and code exist
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): how to verify, how to report an error, the rules for anything we add
+- [`tools/verify_all.py`](tools/verify_all.py): checks every `SHA256SUMS` file in a clone (stdlib only)
+- [`charts/`](charts/README.md): seven SVG charts of the 30-day lab data, each naming its raw file
+
 ## Rules
 Numbers marked MEASURED trace to a file in [`raw/`](raw/). REPORTED numbers have a transcribed receipt but no log. No raw file, no MEASURED label. Cloud tools we use are named. Failures are published. Posts are approved by the studio owner before they go out. Small samples are labelled as small samples. Where a number comes from a record that is not in `raw/`, it is labelled REPORTED and we do not quote it in posts until the record is added. To check hashes (`sha256sum -c SHA256SUMS.txt` inside a `raw/` folder), clone with `git config core.autocrlf false`: the CSV files use CRLF line endings and the sums fail if git rewrites them.
 
@@ -21,7 +28,7 @@ Public data files that recipes, menus and posts cite. Each folder has its own `S
 - [`raw/three-weeks-20261114/`](raw/three-weeks-20261114/README.md): daily GPU usage summaries, 18 UTC dates, 2026-10-29 to 2026-11-15 (daily summaries, not the minute records)
 - [`raw/week4-20261121/`](raw/week4-20261121/README.md): Week 4 receipts
 - [`menus/002-compaction-brief/raw/`](menus/002-compaction-brief/raw/README.md): compaction records for menu 002
-- Per-recipe `raw/` folders: under each recipe folder listed below (recipes 019 and 029 have no `SHA256SUMS.txt`)
+- Per-recipe `raw/` folders: under each recipe folder listed below (every recipe folder now has a `SHA256SUMS.txt`; recipe 029 has no data files, so its sums cover `RECIPE.md`)
 
 ## Recipes
 - [001 Qwen-Image-2512 on the Genesis image card](recipes/001-qwen-image-2512/RECIPE.md) (draft v0.2; MEASURED from our job log: 87 jobs; faceless batch counts added)
@@ -52,7 +59,14 @@ Public data files that recipes, menus and posts cite. Each folder has its own `S
 - [027 The buyer-path checkout probe](recipes/027-buyer-path-checkout-probe/RECIPE.md) (draft v0.1; REPORTED; a lesson from one sale-day checkout outage; store details kept generic)
 - [028 Qwen4-35B-A3B on one workstation GPU with llama.cpp](recipes/028-qwen4-35b-a3b-llamacpp/RECIPE.md) (draft v0.1; REPORTED; recipe, configuration and results with losses; one lab, one day, one sample per task; tables in `raw/results.json`; neither model is claimed faster)
 - [029 Data-owner audit before any numbers claim: our own slip](recipes/029-data-owner-audit/RECIPE.md) (draft v0.1; REPORTED; a process note from one incident, not a proven method)
-Recipes 007 to 017 use transcribed receipts (`raw/receipts.public.json` in each recipe folder) instead of original logs. Their numbers are REPORTED and are not quoted in posts until the log is added; the exception is recipe 016, which is MEASURED against the CSV in `raw/`. Recipe 019 also uses transcribed receipts (REPORTED), with SOURCED licence entries. Week 3 raw files: [`raw/week3-20261113/`](raw/week3-20261113/README.md). Recipes 020 to 022 use transcribed receipts as well (REPORTED), except recipe 020's lint report, which is a raw file. Week 4 raw files: [`raw/week4-20261121/`](raw/week4-20261121/README.md). Recipes 023 to 026 publish their data files in `raw/` (MEASURED where marked) with transcribed receipts for the rest; recipe 027 is REPORTED only.
+- [030 Two 300 W workstation GPUs, 30 days of minute telemetry: temperature, power, throttling](recipes/030-two-card-workstation-thermal-30-days/RECIPE.md) (draft v0.1; MEASURED from 44,348 minute samples in `raw/`, recomputed by `thermal_summary.py`; no thermal slowdown in 30 days; the hot GPU days were all in the first five; one box, one month)
+- [031 "Busy" is not "working hard": GPU utilization against power, and a note on idle-GPU alerts](recipes/031-busy-is-not-working-gpu-utilization-vs-power/RECIPE.md) (draft v0.1; MEASURED busy and power split plus REPORTED incident notes; one reported idle incident is not visible in the monitor data and we say so)
+- [032 A same-load temperature step on 2026-11-07, and why we do not say what caused it](recipes/032-same-load-temperature-step-and-what-we-cannot-claim/RECIPE.md) (draft v0.1; MEASURED step, cause UNKNOWN; dated change notes are REPORTED)
+- [033 A CPU-temperature cooldown gate for a local video loop, and the batches it protected](recipes/033-minimax-h3-cooldown-gate-and-guarded-batches/RECIPE.md) (draft v0.1; MEASURED from 336 batch results and guard receipts and 140 cooldown waits; guard code not published; one lab, four days)
+- [034 Local text-model serving: 30 days of engine counters and a gated single-stream check](recipes/034-text-model-serving-30-days-counters-and-single-stream/RECIPE.md) (draft v0.1; MEASURED counters, percentiles are bucket ESTIMATES, single-stream cells are one sample each; not a load test)
+- [035 What the job ledgers say about a month of local image and video work](recipes/035-image-and-video-job-ledgers-30-days/RECIPE.md) (draft v0.1; MEASURED from 10,501 image jobs and 2,651 video clip receipts; no quality assessment)
+- 012: withdrawn on 2026-11-13, number not reused; see [`recipes/012-withdrawn/NOTE.md`](recipes/012-withdrawn/NOTE.md)
+Recipes 007 to 017 use transcribed receipts (`raw/receipts.public.json` in each recipe folder) instead of original logs. Their numbers are REPORTED and are not quoted in posts until the log is added; the exception is recipe 016, which is MEASURED against the CSV in `raw/`. Recipe 019 also uses transcribed receipts (REPORTED), with SOURCED licence entries. Week 3 raw files: [`raw/week3-20261113/`](raw/week3-20261113/README.md). Recipes 020 to 022 use transcribed receipts as well (REPORTED), except recipe 020's lint report, which is a raw file. Week 4 raw files: [`raw/week4-20261121/`](raw/week4-20261121/README.md). Recipes 023 to 026 publish their data files in `raw/` (MEASURED where marked) with transcribed receipts for the rest; recipe 027 is REPORTED only. Recipes 030 to 035 (added 2026-12-14) publish their data files and small stdlib scripts that recompute every figure; see `REPRODUCE.md`.
 
 ## Licence
 Documentation and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio" and link the licence). Any code: MIT. Beeatrice images are AI-generated; we claim no rights beyond what the law allows and grant none. Third-party models have their own licences. Details in [`LICENSE-DOCS.md`](LICENSE-DOCS.md).
