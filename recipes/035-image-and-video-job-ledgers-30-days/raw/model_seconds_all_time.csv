@@ -1,0 +1,8 @@
+model,jobs,succeeded,cancelled,refused,interrupted,median_gen_s,p95_gen_s
+flux2-klein-4b,2875,2857,15,0,3,2.0,2.08
+flux3-klein-distilled,1059,993,2,63,1,4.77,8.98
+moss-image-sft,396,389,6,0,1,34.11,56.62
+qwen-image-2512,3928,3684,242,0,1,45.15,69.85
+qwen-image-edit-2511,1826,1688,138,0,0,117.35,129.57
+z-image,417,409,7,0,1,42.34,76.73
+h3-video-clips,,2639,,,,58.5,107.4
