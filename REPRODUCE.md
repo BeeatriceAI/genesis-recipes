@@ -1,0 +1,42 @@
+# Reproduce and verify
+
+Every number in this repository should be checkable by you without trusting us. Three levels, from quickest:
+
+## 1. Do the raw files match their hashes? (1 minute)
+```bash
+git clone https://github.com/BeeatriceAI/genesis-recipes
+cd genesis-recipes
+git config core.autocrlf false && git checkout -- .     # CSV files use CRLF in places; keep bytes as published
+python3 tools/verify_all.py
+```
+Expected last line: `... files OK, 0 mismatched, 0 missing`. Without Python, check one folder at a time:
+```bash
+cd recipes/030-two-card-workstation-thermal-30-days/raw && sha256sum -c SHA256SUMS.txt
+```
+On Windows PowerShell: `Get-FileHash -Algorithm SHA256 <file>` and compare with the line in `SHA256SUMS.txt`.
+
+Or check a single published file without cloning, at a pinned commit:
+```bash
+curl -sSL https://raw.githubusercontent.com/BeeatriceAI/genesis-recipes/<commit>/<path> | sha256sum
+```
+(Use a commit hash, not `main`: the `main` URL is cached for a few minutes after a change.)
+
+## 2. Do the numbers follow from the raw files? (5 minutes, recipes with scripts)
+Recipes 030 to 035 publish small stdlib-only scripts. Each prints the figures quoted in its recipe:
+```bash
+(cd recipes/030-two-card-workstation-thermal-30-days && python3 thermal_summary.py)             # ends with CHECK OK
+(cd recipes/031-busy-is-not-working-gpu-utilization-vs-power && python3 busy_vs_power.py && python3 idle_runs.py)
+(cd recipes/032-same-load-temperature-step-and-what-we-cannot-claim && python3 load_step_hourly.py)
+(cd recipes/033-minimax-h3-cooldown-gate-and-guarded-batches && python3 cooldown_summary.py)
+(cd recipes/034-text-model-serving-30-days-counters-and-single-stream && python3 counter_summary.py)
+(cd recipes/035-image-and-video-job-ledgers-30-days && python3 job_timings.py)
+python3 charts/make_charts.py                                                                  # needs matplotlib
+```
+Scripts that write derived CSVs (031, 032, 035) will overwrite the published copies; if the inputs are unchanged the bytes are identical, and `python3 tools/verify_all.py` will say so.
+Menu 003 has its own three scripts and a `SHA256SUMS.txt`; see its `MENU.md`.
+
+## 3. Can the setup be rebuilt? (hours; only some recipes)
+Recipes 007 to 022 and 027 to 029 rest on transcribed receipts and unpublished code or modules, so their settings can be read but their numbers cannot be recomputed from this repository. `REPRODUCIBILITY.md` says, per recipe, what is MEASURED, what is REPORTED, which raw files exist and whether any code is published. If a number matters to a decision you are making, treat REPORTED as a lead to test yourself, not as a result.
+
+## What a hash proves and does not prove
+A matching hash proves the file is the one we published. It does not prove the file is a complete log, that the lab's own measurement was right, or that the conclusions follow. Where we know of a gap we say so in the recipe ("What this does not show"). Found an error? See `CONTRIBUTING.md`.
