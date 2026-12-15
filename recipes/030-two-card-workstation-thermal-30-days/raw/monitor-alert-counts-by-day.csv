@@ -1,0 +1,105 @@
+date,alert,minute_samples_with_alert
+2026-11-03,GPU 0.0 temperature at or above operational warning 88 C,84
+2026-11-03,GPU 0.0 temperature margin at or below 3 C,36
+2026-11-03,GPU 1.0 temperature at or above operational warning 88 C,7
+2026-11-03,GPU 1.0 temperature margin at or below 3 C,2
+2026-11-03,Media studio temperature cooldown active,470
+2026-11-03,NAS backup failed or older than 36 hours,61
+2026-11-03,Text queue nonempty across consecutive samples,433
+2026-11-03,language service check failed,4
+2026-11-03,qwen workload governor fault,1
+2026-11-03,vLLM metrics unavailable,1
+2026-11-04,GPU 0.0 temperature at or above operational warning 88 C,139
+2026-11-04,GPU 0.0 temperature margin at or below 3 C,62
+2026-11-04,GPU 1.0 VRAM above 95 percent,1
+2026-11-04,GPU 1.0 temperature at or above operational warning 88 C,37
+2026-11-04,GPU 1.0 temperature margin at or below 3 C,2
+2026-11-04,Media studio temperature cooldown active,1050
+2026-11-04,Text queue nonempty across consecutive samples,432
+2026-11-04,language service check failed,4
+2026-11-04,qwen workload governor fault,2
+2026-11-04,vLLM metrics unavailable,4
+2026-11-05,GPU 0.0 temperature at or above operational warning 88 C,176
+2026-11-05,GPU 0.0 temperature margin at or below 3 C,42
+2026-11-05,GPU 1.0 temperature at or above operational warning 88 C,175
+2026-11-05,GPU 1.0 temperature margin at or below 3 C,45
+2026-11-05,Media studio temperature cooldown active,1417
+2026-11-05,NAS backup failed or older than 36 hours,9
+2026-11-05,Planned maintenance,20
+2026-11-05,Text queue nonempty across consecutive samples,341
+2026-11-05,gateway service check failed,1
+2026-11-05,language service check failed,20
+2026-11-05,vLLM metrics unavailable,19
+2026-11-06,GPU 0.0 temperature at or above operational warning 88 C,482
+2026-11-06,GPU 0.0 temperature margin at or below 3 C,38
+2026-11-06,GPU 1.0 VRAM above 95 percent,3
+2026-11-06,GPU 1.0 temperature at or above operational warning 88 C,213
+2026-11-06,GPU 1.0 temperature margin at or below 3 C,20
+2026-11-06,Media studio temperature cooldown active,1440
+2026-11-06,Planned maintenance,8
+2026-11-06,Text queue nonempty across consecutive samples,1224
+2026-11-06,gateway service check failed,1
+2026-11-06,language service check failed,3
+2026-11-07,CPU temperature at or above operational warning 85 C,2
+2026-11-07,GPU 0.0 temperature at or above operational warning 88 C,95
+2026-11-07,GPU 0.0 temperature margin at or below 3 C,17
+2026-11-07,GPU 1.0 temperature at or above operational warning 88 C,170
+2026-11-07,GPU 1.0 temperature margin at or below 3 C,40
+2026-11-07,Media studio temperature cooldown active,1436
+2026-11-07,Planned maintenance,17
+2026-11-07,Text queue nonempty across consecutive samples,322
+2026-11-07,gateway service check failed,4
+2026-11-07,language service check failed,9
+2026-11-07,vLLM metrics unavailable,5
+2026-11-08,Media studio temperature cooldown active,1321
+2026-11-08,NAS backup failed or older than 36 hours,238
+2026-11-08,Planned maintenance,8
+2026-11-08,language service check failed,49
+2026-11-08,vLLM metrics unavailable,19
+2026-11-09,NAS backup failed or older than 36 hours,178
+2026-11-09,language service check failed,49
+2026-11-10,Text queue nonempty across consecutive samples,1
+2026-11-11,CPU temperature at or above operational warning 85 C,1
+2026-11-11,GPU 1.0 VRAM above 95 percent,14
+2026-11-12,CPU temperature at or above operational warning 85 C,22
+2026-11-13,NAS backup failed or older than 36 hours,181
+2026-11-14,CPU temperature at or above operational warning 85 C,2
+2026-11-14,NAS backup failed or older than 36 hours,218
+2026-11-14,Planned maintenance,127
+2026-11-14,images service check failed,127
+2026-11-14,language service check failed,127
+2026-11-14,vLLM metrics unavailable,4
+2026-11-15,GPU 1.0 VRAM above 95 percent,12
+2026-11-15,NAS backup failed or older than 36 hours,557
+2026-11-16,CPU temperature at or above operational warning 85 C,3
+2026-11-16,Text queue nonempty across consecutive samples,1
+2026-11-17,CPU temperature at or above operational warning 85 C,1
+2026-11-18,CPU temperature at or above operational warning 85 C,4
+2026-11-20,CPU temperature at or above operational warning 85 C,1
+2026-11-20,Text queue nonempty across consecutive samples,1
+2026-11-21,CPU temperature at or above operational warning 85 C,3
+2026-11-22,GPU 1.0 VRAM above 95 percent,48
+2026-11-22,NAS backup failed or older than 36 hours,58
+2026-11-23,CPU temperature at or above operational warning 85 C,2
+2026-11-23,GPU 1.0 VRAM above 95 percent,190
+2026-11-23,NAS backup failed or older than 36 hours,60
+2026-11-25,Machine rebooted,1
+2026-11-25,gateway service check failed,1
+2026-11-25,images service check failed,3
+2026-11-25,language service check failed,4
+2026-11-25,vLLM metrics unavailable,3
+2026-11-27,GPU 1.0 VRAM above 95 percent,3
+2026-11-28,GPU 1.0 VRAM above 95 percent,300
+2026-11-28,NAS backup failed or older than 36 hours,240
+2026-11-29,Available system RAM below 16 GiB,4
+2026-11-29,CPU temperature at or above operational warning 85 C,2
+2026-11-29,GPU 1.0 VRAM above 95 percent,373
+2026-11-30,CPU temperature at or above operational warning 85 C,52
+2026-11-30,GPU 1.0 VRAM above 95 percent,255
+2026-11-30,Text queue nonempty across consecutive samples,2
+2026-12-01,CPU temperature at or above operational warning 85 C,1
+2026-12-01,GPU 1.0 VRAM above 95 percent,183
+2026-12-02,GPU 1.0 VRAM above 95 percent,337
+2026-12-02,NAS backup failed or older than 36 hours,240
+2026-12-03,CPU temperature at or above operational warning 85 C,1
+2026-12-03,GPU 1.0 VRAM above 95 percent,210
