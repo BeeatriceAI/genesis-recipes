@@ -11,11 +11,21 @@ Numbers marked MEASURED trace to a file in [`raw/`](raw/). REPORTED numbers have
 ## Menus
 - [001 Local creative studio](menus/001-local-creative-studio/MENU.md) (draft v0.4)
 - [002 Keeping an agent alive through compaction (the deterministic brief)](menus/002-compaction-brief/MENU.md) (draft v0.2; numbers MEASURED from raw/compaction-records-20261107.csv; brief quality not reviewed)
+- [003 This week on a local AI box (the week of 2026-11-23)](menus/003-this-week-on-a-local-ai-box/MENU.md) (draft v0.1; seven small jobs with three scripts; numbers MEASURED from raw files already in this repo; the Week 4 GPU file is not public yet)
+
+## Raw data folders
+Public data files that recipes, menus and posts cite. Each folder has its own `SHA256SUMS.txt` (or a README that explains its files).
+- [`raw/`](raw/README.md): top-level files (compaction records, image job timings, step durations, faceless set) with `SHA256SUMS.txt`
+- [`raw/faceless/`](raw/faceless/): faceless batch set and QC notes
+- [`raw/week3-20261113/`](raw/week3-20261113/README.md): Week 3 daily files (US Eastern days)
+- [`raw/three-weeks-20261114/`](raw/three-weeks-20261114/README.md): daily GPU usage summaries, 18 UTC dates, 2026-10-29 to 2026-11-15 (daily summaries, not the minute records)
+- [`raw/week4-20261121/`](raw/week4-20261121/README.md): Week 4 receipts
+- [`menus/002-compaction-brief/raw/`](menus/002-compaction-brief/raw/README.md): compaction records for menu 002
+- Per-recipe `raw/` folders: under each recipe folder listed below (recipes 019 and 029 have no `SHA256SUMS.txt`)
 
 ## Recipes
 - [001 Qwen-Image-2512 on the Genesis image card](recipes/001-qwen-image-2512/RECIPE.md) (draft v0.2; MEASURED from our job log: 87 jobs; faceless batch counts added)
 - [002 Qwen-Image-Edit-2511 with approved reference images](recipes/002-qwen-image-edit-2511/RECIPE.md) (draft v0.2; MEASURED from our job log: 43 jobs; quality notes are small samples, one AI reviewer (a Claude Code session), and a later sweep disagreed)
-- [003 This week on a local AI box (the week of 2026-11-23)](menus/003-this-week-on-a-local-ai-box/MENU.md) (draft v0.1; seven small jobs with three scripts; numbers MEASURED from raw files already in this repo; the Week 4 GPU file is not public yet)
 - [003 FLUX.2 klein 4B on the Genesis image card](recipes/003-flux2-klein-4b/RECIPE.md) (draft v0.1; MEASURED from our job log: 46 jobs; faceless batch counts added)
 - [004 Z-Image on the Genesis image card](recipes/004-z-image/RECIPE.md) (draft v0.1; MEASURED from our job log: 36 jobs; faceless batch counts added)
 - [005 MOSS-Image-SFT on the Genesis image card](recipes/005-moss-image-sft/RECIPE.md) (draft v0.1; MEASURED from our job log: 41 jobs; small-sample quality notes only)
