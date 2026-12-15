@@ -1,0 +1,3 @@
+gpu,samples,busy_samples,busy_frac,busy_below_100w_frac,busy_below_150w_frac,mean_power_when_busy_w,mean_power_when_idle_w,util_ge90_samples,mean_power_when_util_ge90_w
+0,44348,33494,0.7553,0.357,0.5238,142.8,33.6,21251,208.4
+1,44348,35665,0.8042,0.4131,0.4411,195.3,43.2,19293,291.7
