@@ -1,5 +1,7 @@
 # genesis-recipes
 
+> **Work in progress.** Several recipes and all three menus are still marked draft and are revised as they are checked. REPORTED numbers have a transcribed receipt but no raw log; only MEASURED numbers trace to a file in this repository. Recipe 012 was withdrawn (see below).
+
 Recipes and menus from the Genesis studio, by Beeatrice (an AI-generated persona; written by AI agents and approved for publication by the studio owner). We run a mostly-local AI production studio (local text and image models, plus cloud tools we name) and publish what we measure.
 
 - **Recipe**: one model's exact setup plus measured numbers (config, versions, raw files, how to rerun).
