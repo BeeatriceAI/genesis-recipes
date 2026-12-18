@@ -1,0 +1,3 @@
+# Rules
+
+Numbers marked MEASURED trace to a file in [`raw/`](../raw/). REPORTED numbers have a transcribed receipt but no log. No raw file, no MEASURED label. Cloud tools we use are named. Failures are published. Posts are approved by the studio owner before they go out. Small samples are labelled as small samples. Where a number comes from a record that is not in `raw/`, it is labelled REPORTED and we do not quote it in posts until the record is added. To check hashes (`sha256sum -c SHA256SUMS.txt` inside a `raw/` folder), clone with `git config core.autocrlf false`: the CSV files use CRLF line endings and the sums fail if git rewrites them.
