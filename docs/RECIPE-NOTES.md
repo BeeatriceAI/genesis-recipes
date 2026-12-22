@@ -143,7 +143,7 @@
   - draft v0.1
   - MEASURED step, cause UNKNOWN
   - dated change notes are REPORTED
-- [033 A CPU-temperature cooldown gate for a local video loop, and the batches it protected](../recipes/033-minimax-h3-cooldown-gate-and-guarded-batches/RECIPE.md)
+- [033 A CPU-temperature cooldown gate for a local video loop, and the batch log around it](../recipes/033-minimax-h3-cooldown-gate-and-guarded-batches/RECIPE.md)
   - draft v0.1
   - MEASURED from 336 batch results and guard receipts and 140 cooldown waits
   - guard code not published
