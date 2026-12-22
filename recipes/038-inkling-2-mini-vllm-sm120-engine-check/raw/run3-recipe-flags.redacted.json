@@ -1,0 +1,64 @@
+{
+ "toolcall": {
+  "pass_": true,
+  "args": {
+   "sku": "TEE-0412",
+   "warehouse": "west"
+  },
+  "tokens": 98,
+  "seconds": 0.7
+ },
+ "vision": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 296,
+  "seconds": 2.1
+ },
+ "spanish": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 594,
+  "seconds": 3.7
+ },
+ "json": {
+  "pass_": true,
+  "keys": [
+   "title",
+   "tags",
+   "price_usd"
+  ],
+  "tokens": 250,
+  "seconds": 2.0
+ },
+ "recall125k": {
+  "pass_": true,
+  "prompt_tokens": 61423,
+  "answer": "lantern-3431",
+  "latency_s": 8.4,
+  "seconds": 8.4
+ },
+ "tps1": {
+  "users": 1,
+  "total_tokens": 600,
+  "wall_s": 3.7,
+  "total_tok_s": 162.6,
+  "per_user_tok_s": 162.6,
+  "seconds": 3.7
+ },
+ "tps4": {
+  "users": 4,
+  "total_tokens": 2400,
+  "wall_s": 5.2,
+  "total_tok_s": 458.4,
+  "per_user_tok_s": 114.6,
+  "seconds": 5.2
+ },
+ "tps16": {
+  "users": 16,
+  "total_tokens": 9600,
+  "wall_s": 8.0,
+  "total_tok_s": 1200.8,
+  "per_user_tok_s": 75.0,
+  "seconds": 8.0
+ }
+}

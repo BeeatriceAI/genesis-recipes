@@ -1,0 +1,59 @@
+{
+ "toolcall": {
+  "pass_": false,
+  "error": "<HTTPError 400: 'Bad Request'>"
+ },
+ "vision": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 340,
+  "seconds": 7.9
+ },
+ "spanish": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 599,
+  "seconds": 3.7
+ },
+ "json": {
+  "pass_": true,
+  "keys": [
+   "title",
+   "tags",
+   "price_usd"
+  ],
+  "tokens": 42,
+  "seconds": 0.8
+ },
+ "recall125k": {
+  "pass_": true,
+  "prompt_tokens": 61422,
+  "answer": "The user asks for the secret code word in the memo. The memo contains an embedde",
+  "latency_s": 8.0,
+  "seconds": 8.0
+ },
+ "tps1": {
+  "users": 1,
+  "total_tokens": 600,
+  "wall_s": 3.7,
+  "total_tok_s": 162.8,
+  "per_user_tok_s": 162.8,
+  "seconds": 3.7
+ },
+ "tps4": {
+  "users": 4,
+  "total_tokens": 2400,
+  "wall_s": 5.3,
+  "total_tok_s": 456.2,
+  "per_user_tok_s": 114.0,
+  "seconds": 5.3
+ },
+ "tps16": {
+  "users": 16,
+  "total_tokens": 9600,
+  "wall_s": 9.9,
+  "total_tok_s": 970.0,
+  "per_user_tok_s": 60.6,
+  "seconds": 9.9
+ }
+}
