@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Corrected recipe 033: it said 26 batches ended partial before the cooldown gate and 2 after. The raw batch log gives 17 before the first wait and 11 after, so the statement that the gate reduced partial batches is withdrawn.
+
 ## 0.1.0 - 2026-12-22 (first tagged release)
 - Added recipe 039: GPU memory, writing speed and reading speed of five Qwen4-35B-A3B builds, with all 30 raw rows.
 - Fixed: a plain clone on Windows failed `tools/verify_all.py` (128 of 176 files) because git changed line endings. `.gitattributes` now switches that off, and the extra git command is gone from the instructions.
