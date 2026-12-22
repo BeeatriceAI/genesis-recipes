@@ -158,3 +158,12 @@
   - no quality assessment
 
 Recipes 007 to 017 use transcribed receipts (`raw/receipts.public.json` in each recipe folder) instead of original logs. Their numbers are REPORTED and are not quoted in posts until the log is added; the exception is recipe 016, which is MEASURED against the CSV in `raw/`. Recipe 019 also uses transcribed receipts (REPORTED), with SOURCED licence entries. Week 3 raw files: [`raw/week3-20261113/`](../raw/week3-20261113/README.md). Recipes 020 to 022 use transcribed receipts as well (REPORTED), except recipe 020's lint report, which is a raw file. Week 4 raw files: [`raw/week4-20261121/`](../raw/week4-20261121/README.md). Recipes 023 to 026 publish their data files in `raw/` (MEASURED where marked) with transcribed receipts for the rest; recipe 027 is REPORTED only. Recipes 030 to 035 (added 2026-12-14) publish their data files and small stdlib scripts that recompute every figure; see `REPRODUCE.md`.
+- [036 Serving a 95B-A7B open-weight model (MXFP4) on one workstation GPU](../recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/RECIPE.md)
+  - draft v0.1
+  - MEASURED throughput and checks, one run each; memory REPORTED
+- [037 A 35B-A3B model in NVFP4 with the official vLLM nightly](../recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md)
+  - draft v0.1
+  - MEASURED throughput and checks, two runs; partial
+- [038 Does a new 20 GB MoE checkpoint run on one workstation GPU? An engine check](../recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md)
+  - draft v0.1
+  - MEASURED throughput and checks, two runs; partial
