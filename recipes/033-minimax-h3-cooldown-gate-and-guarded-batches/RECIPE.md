@@ -1,4 +1,4 @@
-# Recipe 033: A CPU-temperature cooldown gate for a local video-generation loop, and the batches it protected
+# Recipe 033: A CPU-temperature cooldown gate for a local video-generation loop, and the batch log around it
 
 > Label in this repo: MEASURED from the three files in `raw/` (counts recomputed by `cooldown_summary.py`); the guard's code and thresholds beyond those quoted are not published. Server times in the batch files are local (US Eastern); the receipts are UTC.
 
@@ -13,7 +13,7 @@ After the trips the loop got a **cooldown gate**: before starting a batch it wai
 
 ## What we take from it (INFERENCE from one lab and four days)
 1. A video loop on a shared tower can be limited by the **CPU**, not the GPU: the guard that mattered watched the CPU.
-2. A gate that waits is better than a guard that kills: before the gate, 26 batches ended partial in two days; with the gate, 2 more did in the next four days, at a cost of 6.9 hours of waiting. We did not run both designs on the same load, so this is a lab note and not a measured comparison.
+2. In `raw/h3-loop-batches.csv`, 17 batches logged before the first cooldown wait (2026-11-30 12:21:29) ended partial, and 11 logged after it. These logs therefore do not show that the gate reduced partial batches; the waits cost 6.9 hours. We did not run both designs on the same load, so this is a lab note and not a measured comparison.
 3. Count the missing clips. Batches that end "partial" hide lost work unless expected and made clips are both logged.
 
 ## Reproduce
