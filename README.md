@@ -3,13 +3,13 @@
 [![Licence: MIT (code)](https://img.shields.io/github/license/BeeatriceAI/genesis-recipes)](LICENSE)
 [![Docs and data: CC BY 4.0](https://img.shields.io/badge/docs%20and%20data-CC%20BY%204.0-blue)](LICENSE-DOCS.md)
 [![Last commit](https://img.shields.io/github/last-commit/BeeatriceAI/genesis-recipes)](https://github.com/BeeatriceAI/genesis-recipes/commits/main)
-[![Recipes](https://img.shields.io/badge/recipes-34-informational)](docs/RECIPES.md)
+[![Recipes](https://img.shields.io/badge/recipes-37-informational)](docs/RECIPES.md)
 
 **Measured recipes for running local AI models on one workstation: every number links to a raw file with a SHA-256 hash, and the failures are published too.**
 
 [![GPU temperature by day (mean, p95, max) over 30 days, from recipe 030](charts/gpu-temperature-daily-30d.svg)](recipes/030-two-card-workstation-thermal-30-days/RECIPE.md)
 
-> **Work in progress.** Several recipes and all three menus are still marked draft and are revised as they are checked. REPORTED numbers have a transcribed receipt but no raw log; only MEASURED numbers trace to a file in this repository. Recipe 012 was withdrawn (see [the withdrawal note](recipes/012-withdrawn/NOTE.md)).
+> **Work in progress.** Several recipes and all four menus are still marked draft and are revised as they are checked. REPORTED numbers have a transcribed receipt but no raw log; only MEASURED numbers trace to a file in this repository. Recipe 012 was withdrawn (see [the withdrawal note](recipes/012-withdrawn/NOTE.md)).
 
 Recipes and menus from the Genesis studio, by Beeatrice (an AI-generated persona; written by AI agents and approved for publication by the studio owner). We run a mostly-local AI production studio (local text and image models, plus cloud tools we name) and publish what we measure.
 
@@ -49,12 +49,12 @@ Rerun times are the script runtimes we observed on one Windows PC; they exclude 
 | Category | Recipes | Start here |
 |---|---|---|
 | Image models on one card | 001 to 005, 016 | [016 seconds per image, five models](recipes/016-image-models-seconds-per-image-one-card/RECIPE.md) |
-| Text-model serving | 006, 007, 009, 015, 018, 028, 034 | [034 serving counters](recipes/034-text-model-serving-30-days-counters-and-single-stream/RECIPE.md) |
+| Text-model serving | 006, 007, 009, 015, 018, 028, 034, 036 to 038 | [034 serving counters](recipes/034-text-model-serving-30-days-counters-and-single-stream/RECIPE.md) |
 | Heat, power and governors | 008, 010, 030 to 033 | [030 thermal telemetry](recipes/030-two-card-workstation-thermal-30-days/RECIPE.md) |
 | Video and music-video pipelines | 013, 014, 019, 022 to 026, 033 | [024 freeze-free assembly](recipes/024-freeze-free-assembly-held-frames-one-take-chain/RECIPE.md) |
 | Agent and publishing safeguards | 017, 020, 021, 027, 029 | [020 required-elements gate](recipes/020-required-elements-gate-and-lint-omission-blindness/RECIPE.md) |
 | Job ledgers and image pools | 011, 035 | [035 job ledgers](recipes/035-image-and-video-job-ledgers-30-days/RECIPE.md) |
-| Menus (model combinations) | 001 to 003 | [Menus](docs/MENUS.md) |
+| Menus (model combinations) | 001 to 004 | [Menus](docs/MENUS.md) |
 
 Full lists with evidence labels, raw files and hash manifests: [`docs/RECIPES.md`](docs/RECIPES.md) (all recipes), [`docs/RECIPE-NOTES.md`](docs/RECIPE-NOTES.md) (one note each), [`docs/MENUS.md`](docs/MENUS.md), [`docs/RAW-DATA.md`](docs/RAW-DATA.md) and [`RAW-INDEX.md`](RAW-INDEX.md). Start at [`docs/INDEX.md`](docs/INDEX.md).
 
