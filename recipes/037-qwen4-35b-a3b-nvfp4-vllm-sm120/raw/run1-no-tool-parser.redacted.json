@@ -1,0 +1,59 @@
+{
+ "toolcall": {
+  "pass_": false,
+  "error": "<HTTPError 400: 'Bad Request'>"
+ },
+ "vision": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 50,
+  "seconds": 0.5
+ },
+ "spanish": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 47,
+  "seconds": 0.3
+ },
+ "json": {
+  "pass_": true,
+  "keys": [
+   "title",
+   "tags",
+   "price_usd"
+  ],
+  "tokens": 48,
+  "seconds": 0.6
+ },
+ "recall125k": {
+  "pass_": true,
+  "prompt_tokens": 56125,
+  "answer": "lantern-7625",
+  "latency_s": 2.4,
+  "seconds": 2.4
+ },
+ "tps1": {
+  "users": 1,
+  "total_tokens": 533,
+  "wall_s": 3.1,
+  "total_tok_s": 170.5,
+  "per_user_tok_s": 170.5,
+  "seconds": 3.1
+ },
+ "tps4": {
+  "users": 4,
+  "total_tokens": 2186,
+  "wall_s": 3.6,
+  "total_tok_s": 602.7,
+  "per_user_tok_s": 150.7,
+  "seconds": 3.6
+ },
+ "tps16": {
+  "users": 16,
+  "total_tokens": 8760,
+  "wall_s": 5.5,
+  "total_tok_s": 1599.7,
+  "per_user_tok_s": 100.0,
+  "seconds": 5.5
+ }
+}
