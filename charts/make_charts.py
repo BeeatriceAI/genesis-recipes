@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Regenerate every chart in this folder from the raw files in recipes/*/raw/.
 Usage (from the repository root): python3 charts/make_charts.py     (needs matplotlib; SVG output)
+With the matplotlib version in charts/requirements.txt, a second run writes the same bytes.
 Each chart names its source file in the footer. Nothing here is estimated: every plotted value is a row in a raw file."""
 import csv, gzip, collections, os
 import matplotlib
 matplotlib.use('Agg')
-matplotlib.rcParams.update({'svg.fonttype': 'none', 'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
+matplotlib.rcParams.update({'svg.fonttype': 'none', 'svg.hashsalt': 'genesis-recipes', 'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
 import matplotlib.pyplot as plt
 R = 'recipes/'
 P30 = R + '030-two-card-workstation-thermal-30-days/raw/'
@@ -19,7 +20,10 @@ os.makedirs('charts', exist_ok=True)
 def rd(p): return list(csv.DictReader(open(p, newline='')))
 def save(fig, name, src, note=''):
     fig.text(0.01, 0.005, 'Source: ' + src + '. MEASURED. ' + note, fontsize=7, color=GREY, ha='left', va='bottom')
-    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig('charts/' + name + '.svg'); plt.close(fig)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    with open('charts/' + name + '.svg', 'w', encoding='utf-8', newline='\n') as out:  # same bytes on every system
+        fig.savefig(out, format='svg', metadata={'Date': None})
+    plt.close(fig)
 days = rd(P30 + 'daily-summary-30d.csv'); d = [r['date'][5:] for r in days]; x = range(len(d))
 def ticks(ax):
     ax.set_xticks(list(x)[::3]); ax.set_xticklabels(d[::3], rotation=45, ha='right')

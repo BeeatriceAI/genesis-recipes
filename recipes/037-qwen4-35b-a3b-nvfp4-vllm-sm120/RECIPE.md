@@ -14,7 +14,7 @@ Official vLLM nightly `0.36.0rc1.dev394` in an isolated virtual environment, tor
 | 4 | 602.7 | 575.4 | 143.9 |
 | 16 | 1,599.7 | 1,577.0 | 98.6 |
 
-Sources: `raw/run1-no-tool-parser.redacted.json`, `raw/run2-tool-parser-on.redacted.json`. The two runs agree within 4 percent.
+Sources: `raw/run1-no-tool-parser.redacted.json`, `raw/run2-tool-parser-on.redacted.json`. The two runs agree within 5 percent (the 4-user figures differ by 4.5 percent; an earlier version of this page said 4).
 
 ## Functional checks
 - Run 1 started the server without a tool-call parser: the tool call returned HTTP 400. That was our flag choice, not a model verdict.
@@ -29,5 +29,5 @@ Quality beyond the checks above; a production replacement decision (we kept our 
 
 ## Reproduce
 ```bash
-cd recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/raw && sha256sum -c SHA256SUMS.txt
+cd recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/raw && sha256sum -c SHA256SUMS.txt && cd .. && python3 summary.py
 ```

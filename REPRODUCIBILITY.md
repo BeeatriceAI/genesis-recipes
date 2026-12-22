@@ -1,6 +1,6 @@
 # Reproducibility, recipe by recipe
 
-Which parts of each recipe are measured, which are transcribed, which raw files exist and whether code is published. Written 2026-12-14 from the repository tree and the README labels. Read it with `REPRODUCE.md`.
+Which parts of each recipe are measured, which are transcribed, which raw files exist and whether code is published. Written 2026-12-14 from the repository tree and the README labels; summary updated 2026-12-22. Read it with `REPRODUCE.md`.
 
 Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a transcribed receipt or a note; the log behind it is not published. **Raw files** = data files in the recipe's `raw/` folder or the shared `raw/` folders (not counting README and hash files). **Hashes** = a `SHA256SUMS.txt` covers them. **Code** = scripts that recompute the numbers are published.
 
@@ -41,16 +41,18 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [033](recipes/033-minimax-h3-cooldown-gate-and-guarded-batches/RECIPE.md) | MEASURED | 3 | yes | cooldown_summary.py | batch results, guard receipts, cooldown waits; guard code not published |
 | [034](recipes/034-text-model-serving-30-days-counters-and-single-stream/RECIPE.md) | MEASURED + ESTIMATE | 7 | yes | counter_summary.py | daily counters re-added; percentiles are bucket estimates; single-stream cells are one sample each |
 | [035](recipes/035-image-and-video-job-ledgers-30-days/RECIPE.md) | MEASURED | 5 | yes | job_timings.py | ledgers and per-model medians; no quality assessment |
-| [036](recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/RECIPE.md) | MEASURED / REPORTED | 5 | yes | serve_nano.sh (command only) | one sample per cell; model text omitted from raw files; memory figures are REPORTED from a log not published |
-| [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | none | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
-| [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | none | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
+| [036](recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/RECIPE.md) | MEASURED / REPORTED | 5 | yes | summary.py, serve_nano.sh (command only) | one sample per cell; model text omitted from raw files; memory figures are REPORTED from a log not published |
+| [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
+| [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [039](recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md) | MEASURED | 2 | yes | summary.py | three requests per cell, fixed run order; perplexity and task scores rest on unpublished text |
 
 ## Summary
 
-- Recipes with a published raw file for every MEASURED number: 001 to 006, 016, 018, 020, 023 to 026, 030 to 035 (as labelled in each recipe; a recipe may also carry REPORTED parts).
+39 numbered recipe folders: 38 write-ups and 1 withdrawal note. Of the 38, 33 are about running models or the machine and 5 about agent and publishing checks. 23 carry at least one MEASURED figure, 15 are REPORTED only, and 10 have a recompute script.
+
+- Recipes with a published raw file for every MEASURED number: 001 to 006, 016, 018, 020, 023 to 026, 030 to 039 (as labelled in each recipe; a recipe may also carry REPORTED parts).
 - Recipes that are REPORTED only: 007 to 011, 013 to 015, 017, 019, 021, 022, 027 to 029.
-- Code published: menu 003 (three scripts) and the scripts in recipes 030 to 035. No code is published for recipes 001 to 029; their serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
+- Code published: menu 003 (three scripts) and the scripts in recipes 030 to 039 (036 to 038 check the speed tables only). No code is published for recipes 001 to 029; their serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
 - Hash files: every recipe folder now has a `SHA256SUMS.txt` (recipes 019 and 029 gained theirs on 2026-12-14; 029 has no raw data, so its sums cover `RECIPE.md`).
 - Numbering gap: 012 was withdrawn on 2026-11-13; see its note.
 

@@ -21,7 +21,7 @@ curl -sSL https://raw.githubusercontent.com/BeeatriceAI/genesis-recipes/<commit>
 (Use a commit hash, not `main`: the `main` URL is cached for a few minutes after a change.)
 
 ## 2. Do the numbers follow from the raw files? (5 minutes, recipes with scripts)
-Recipes 030 to 035 and 039 publish small stdlib-only scripts. Each prints the figures quoted in its recipe:
+Recipes 030 to 039 publish small stdlib-only scripts. Each prints the figures quoted in its recipe:
 ```bash
 (cd recipes/030-two-card-workstation-thermal-30-days && python3 thermal_summary.py)             # ends with CHECK OK
 (cd recipes/031-busy-is-not-working-gpu-utilization-vs-power && python3 busy_vs_power.py && python3 idle_runs.py)
@@ -29,8 +29,11 @@ Recipes 030 to 035 and 039 publish small stdlib-only scripts. Each prints the fi
 (cd recipes/033-minimax-h3-cooldown-gate-and-guarded-batches && python3 cooldown_summary.py)
 (cd recipes/034-text-model-serving-30-days-counters-and-single-stream && python3 counter_summary.py)
 (cd recipes/035-image-and-video-job-ledgers-30-days && python3 job_timings.py)
+(cd recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120 && python3 summary.py)
+(cd recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120 && python3 summary.py)
+(cd recipes/038-inkling-2-mini-vllm-sm120-engine-check && python3 summary.py)
 (cd recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed && python3 summary.py)
-python3 charts/make_charts.py                                                                  # needs matplotlib
+pip install -r charts/requirements.txt && python3 charts/make_charts.py                        # one pinned matplotlib
 ```
 Scripts that write derived CSVs (031, 032, 035) will overwrite the published copies; if the inputs are unchanged the bytes are identical, and `python3 tools/verify_all.py` will say so.
 Menu 003 has its own three scripts and a `SHA256SUMS.txt`; see its `MENU.md`.
