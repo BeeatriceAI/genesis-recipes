@@ -41,6 +41,9 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [033](recipes/033-minimax-h3-cooldown-gate-and-guarded-batches/RECIPE.md) | MEASURED | 3 | yes | cooldown_summary.py | batch results, guard receipts, cooldown waits; guard code not published |
 | [034](recipes/034-text-model-serving-30-days-counters-and-single-stream/RECIPE.md) | MEASURED + ESTIMATE | 7 | yes | counter_summary.py | daily counters re-added; percentiles are bucket estimates; single-stream cells are one sample each |
 | [035](recipes/035-image-and-video-job-ledgers-30-days/RECIPE.md) | MEASURED | 5 | yes | job_timings.py | ledgers and per-model medians; no quality assessment |
+| [036](recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/RECIPE.md) | MEASURED / REPORTED | 5 | yes | serve_nano.sh (command only) | one sample per cell; model text omitted from raw files; memory figures are REPORTED from a log not published |
+| [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | none | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
+| [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | none | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 
 ## Summary
 
