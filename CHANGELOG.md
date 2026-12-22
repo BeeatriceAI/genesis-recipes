@@ -7,7 +7,7 @@
 - Fixed: the README said every number links to a raw file; that is true for MEASURED numbers only.
 - CI: hashes, unit tests and the scripts of recipes 030 to 035 and 039 run on Linux (Python 3.9, 3.12, 3.14) and Windows (3.12); a changed output file fails the job.
 - Added SECURITY.md and issue templates.
-- Hardware is described by class, memory, card count and power limit. The exact card stays named where the result depends on it (recipe 009).
+- Hardware is described by class, memory, card count and power limit. The titles in the raw receipts of recipes 007 and 013 changed for this reason; no number changed, and each `raw/README.md` gives the earlier hash.
 - README: shorter path to a first recipe, and what each evidence label means.
 
 ## 2026-12-21

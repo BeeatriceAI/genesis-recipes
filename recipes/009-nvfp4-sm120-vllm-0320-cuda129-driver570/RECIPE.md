@@ -20,11 +20,11 @@ One limitation next to the headline: the model is an 8B checkpoint from the vend
 
 ## 1. What this recipe is
 
-A record of what runs and what does not when you try NVFP4 (4-bit floating-point weights and activations for the linear layers) on an RTX PRO 6000 Blackwell Max-Q (compute capability 12.0) with the driver the machine already had, 570, and the newest vLLM that driver can run, 0.32.0 built for CUDA 12.9. It lists the kernel choices, the two environment workarounds that were needed, the speed of each linear backend on a dense 8B model, and the failures when we tried to produce our own NVFP4 checkpoint.
+A record of what runs and what does not when you try NVFP4 (4-bit floating-point weights and activations for the linear layers) on a 96 GB workstation-class GPU (compute capability 12.0) with the driver the machine already had, 570, and the newest vLLM that driver can run, 0.32.0 built for CUDA 12.9. It lists the kernel choices, the two environment workarounds that were needed, the speed of each linear backend on a dense 8B model, and the failures when we tried to produce our own NVFP4 checkpoint.
 
 ## 2. Hardware and software pins
 
-- Workstation: one workstation-class machine, two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition cards (97,887 MiB each, no NVLink); tests ran on the second card; power limit stock 300 W, clocks stock.
+- Workstation: one workstation-class machine, two workstation-class cards (97,887 MiB each, compute capability 12.0, no NVLink); tests ran on the second card; power limit stock 300 W, clocks stock.
 - Driver 570, open kernel module, reports CUDA 12.8; the system compiler is the 12.8 toolkit; the CUDA 12.9 wheels run through minor-version compatibility [N-02 · REPORTED].
 - vLLM 0.32.0+cu129 (release wheel, checksum matched the release listing), torch 2.13.0+cu129, transformers 5.19.0, FlashInfer 0.7.0.post1 with the cubin and sm120f ahead-of-time cache, b12x 1.5.1, Triton 3.7.1, Python 3.12 [N-14 · REPORTED].
 - NVIDIA Model Optimizer 0.48.0 in a second environment (transformers 5.18.0, because it pins below 5.19) for quantisation attempts.

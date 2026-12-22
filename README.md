@@ -73,7 +73,7 @@ The examples come from the Genesis studio, which runs text and image models loca
 Check the evidence label before relying on a figure.
 
 - **MEASURED** means you can trace the figure to a raw file in this repository.
-- **REPORTED** means a result was recorded, but the original log is unavailable.
+- **REPORTED** means a result was recorded, but the original log is not published.
 - **ESTIMATE** identifies a calculated estimate.
 
 Several recipes and all four menus are still drafts. Recipe 012 was withdrawn. See [the withdrawal note](recipes/012-withdrawn/NOTE.md).
@@ -87,7 +87,7 @@ Several recipes and all four menus are still drafts. Recipe 012 was withdrawn. S
 | Heat, power and cooling controls | 008, 010, 030 to 033 | [030 thermal telemetry](recipes/030-two-card-workstation-thermal-30-days/RECIPE.md) |
 | Video and music-video workflows | 013, 014, 019, 022 to 026, 033 | [024 freeze-free assembly](recipes/024-freeze-free-assembly-held-frames-one-take-chain/RECIPE.md) |
 | Agent and publishing checks | 017, 020, 021, 027, 029 | [020 required-elements gate](recipes/020-required-elements-gate-and-lint-omission-blindness/RECIPE.md) |
-| Job records and image collections | 011, 035 | [035 job ledgers](recipes/035-image-and-video-job-ledgers-30-days/RECIPE.md) |
+| Job records and a resident image pool | 011, 035 | [035 job ledgers](recipes/035-image-and-video-job-ledgers-30-days/RECIPE.md) |
 | Combinations of models | 001 to 004 | [Menus](docs/MENUS.md) |
 
 The documentation starts at [`docs/INDEX.md`](docs/INDEX.md).
@@ -108,7 +108,7 @@ The documentation starts at [`docs/INDEX.md`](docs/INDEX.md).
 | Check every `SHA256SUMS` file in a local copy | [`tools/verify_all.py`](tools/verify_all.py) |
 | Understand the evidence labels and how small samples are identified | [`docs/RULES.md`](docs/RULES.md) |
 
-Results labelled MEASURED trace to files in [`raw/`](raw/). For results labelled REPORTED, the recorded figure is available but the original log is missing.
+Results labelled MEASURED trace to files in the recipe's own `raw/` folder or in the shared [`raw/`](raw/) folder; [`RAW-INDEX.md`](RAW-INDEX.md) lists them. For results labelled REPORTED, the recorded figure is available but the original log is not published.
 
 ## Licence
 

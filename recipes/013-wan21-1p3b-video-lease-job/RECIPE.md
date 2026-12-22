@@ -1,4 +1,4 @@
-# Recipe 013: Wan 2.1 1.3B video on a Max-Q card via a lease-holding job
+# Recipe 013: Wan 2.1 1.3B video on a workstation-class card via a lease-holding job
 
 **Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1105 v1; WORKING FOR SHORT B-ROLL CLIPS; quality not evaluated.** Times are UTC.
 
