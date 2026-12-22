@@ -26,7 +26,7 @@ The finding is narrow and useful: the model's own count of its output length is 
 ## 2. Hardware and software pins
 
 - The model is the lab's serving profile: Qwen3.8-27B-FP8 with MTP-2 and fp8 KV at 262,144 context (see recipe 007), shared with other consumers. Whether other load was on the engine during the 30-minute window is UNKNOWN [L-05 · REPORTED].
-- Workstation: Digital Storm Aventum Pro, power limit stock 300 W, clocks stock. The client ran on a separate machine.
+- Workstation: one workstation-class machine, power limit stock 300 W, clocks stock. The client ran on a separate machine.
 
 ## 3. Model
 

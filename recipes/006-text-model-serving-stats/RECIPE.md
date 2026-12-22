@@ -28,9 +28,9 @@ A record of what one local text-model server did under the studio's real traffic
 
 Hardware:
 
-- Workstation: Digital Storm Aventum Pro.
-- GPUs: 2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97,887 MiB each, no NVLink. Power limit stock (300 W; one-minute samples were transiently above it), clocks stock.
-- CPU: AMD Threadripper PRO 9975WX. RAM: about 251 GiB. OS: Ubuntu 24.04, driver 570 (open kernel module).
+- Workstation: one workstation-class machine.
+- GPUs: 2x workstation-class GPU, 97,887 MiB each, no NVLink. Power limit stock (300 W; one-minute samples were transiently above it), clocks stock.
+- CPU: one workstation-class CPU. RAM: about 251 GiB. OS: Ubuntu 24.04, driver 570 (open kernel module).
 - GPU 0 is the card the text-model server runs on; GPU 1 carries image, video and other windows. Other work that ran on GPU 0 during these hours is not recorded. These specifications come from the lab's hardware notes, not from the raw files below; the raw files say just GPU 0 and GPU 1.
 
 - The server is the studio's primary text-model server on GPU 0. Its serving profile and engine version for this process are not recorded in the files, so they are UNKNOWN.

@@ -2,8 +2,8 @@
 """Check every SHA256SUMS*.txt file in this repository. Stdlib only.
 Usage (from the repository root): python3 tools/verify_all.py [folder]
 Each line is `<sha256>  <path relative to the sums file>`. Files are hashed as raw bytes, so line endings matter:
-clone with `git config core.autocrlf false` (the CSV files use CRLF in places).
-Exit code 0 only if every listed file exists and matches. Folders with no sums file are listed at the end (info only)."""
+`.gitattributes` switches off git's conversion (the CSV files use CRLF in places).
+Exit code 0 only if at least one file was checked and every listed file exists and matches. Folders with no sums file are listed at the end (info only)."""
 import hashlib, os, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 ok = bad = missing = nfiles = 0
@@ -31,4 +31,5 @@ if os.path.isdir(rec):
         p = os.path.join(rec, r)
         if os.path.isdir(p) and not any(x in sums_dirs for x in (p, os.path.join(p, 'raw'))):
             print('INFO no SHA256SUMS in', p)
-sys.exit(1 if bad or missing else 0)
+if not ok + bad + missing: print('NOTHING CHECKED in', root)
+sys.exit(0 if ok and not bad and not missing else 1)

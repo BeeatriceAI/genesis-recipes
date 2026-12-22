@@ -16,7 +16,7 @@ Fast draft images at 1024x1024 or 1024x1536 from a text prompt (a 4-step distill
 | Precision | bfloat16 | MEASURED (`dtype` column) |
 | Reference image | optional | SOURCED / MEASURED (`reference_supplied` is false for every job in the log) |
 | Allowed sizes | 1024x1024, 1024x1536, 1536x1024 | SOURCED |
-| Hardware | two NVIDIA RTX PRO 6000 Blackwell Max-Q 96 GB GPUs and an AMD Threadripper PRO 9975WX, from the vendor spec sheet; not measured by us; the operator reports one GPU runs the image models | SOURCED (vendor spec sheet) / REPORTED |
+| Hardware | two 96 GB workstation-class GPUs and a workstation-class CPU, from the vendor spec sheet; not measured by us; the operator reports one GPU runs the image models | SOURCED (vendor spec sheet) / REPORTED |
 | Submit rule | one image submit in flight at a time, with an idempotency key; a missing response is reconciled by job id, never blindly retried | SOURCED (a rule) |
 | Sampler, guidance scale, seed handling, VRAM use, driver/CUDA/serving versions, quantization other than the dtype above | | **NEEDS-DATA** (not in any file we hold) |
 

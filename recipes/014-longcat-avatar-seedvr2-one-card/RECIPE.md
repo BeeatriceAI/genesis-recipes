@@ -25,7 +25,7 @@ The avatar is a synthetic still made with a local image model. It is not a real 
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro, two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition cards (97,887 MiB each, compute capability 12.0, no NVLink). The pipeline uses the second card; power limit stock 300 W, clocks stock. The other card was at 87 C serving language models during the run.
+- Workstation: one workstation-class machine, two workstation-class cards (97,887 MiB each, compute capability 12.0, no NVLink). The pipeline uses the second card; power limit stock 300 W, clocks stock. The other card was at 87 C serving language models during the run.
 - Driver 570 (open kernel module); CUDA 12.9 wheels; torch 2.13.0+cu129; Python 3.12; a separate environment per model (the two stacks pin different transformers and diffusers versions).
 - Peak whole-card memory: 70,596 MiB for the presenter stage, 79,478 MiB for the upscaler stage [P-01 · REPORTED] [P-02 · REPORTED].
 

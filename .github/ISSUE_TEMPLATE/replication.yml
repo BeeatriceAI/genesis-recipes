@@ -1,0 +1,16 @@
+name: Replication
+description: You ran a recipe on your own machine
+labels: [replication]
+body:
+  - type: input
+    id: recipe
+    attributes: {label: Recipe number}
+    validations: {required: true}
+  - type: textarea
+    id: setup
+    attributes: {label: "Your setup (hardware class, engine version, model file)"}
+    validations: {required: true}
+  - type: textarea
+    id: numbers
+    attributes: {label: "Your numbers, with the number of runs"}
+    validations: {required: true}

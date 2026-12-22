@@ -8,7 +8,7 @@
 Turn a creative brief into reviewed images (and the words around them) with the studio owner approving every public release.
 
 ## Hardware
-Two NVIDIA RTX PRO 6000 Blackwell Max-Q 96 GB GPUs and an AMD Threadripper PRO 9975WX in one server (from the vendor spec sheet; not measured by us). GPU 0 serves the text model and GPU 1 runs the image models (recipes 006 and 010). Driver and CUDA pins are in the recipes that need them.
+Two 96 GB workstation-class GPUs and a workstation-class CPU in one server (from the vendor spec sheet; not measured by us). GPU 0 serves the text model and GPU 1 runs the image models (recipes 006 and 010). Driver and CUDA pins are in the recipes that need them.
 
 ## The lineup
 Image times below are **generation time only, model load excluded**; the total including model load is shown beside it. They come from all succeeded jobs in our image cache (268 jobs, earlier campaigns included), not from a controlled test. Raw file: [`raw/image-job-timings-20261106.csv`](../../raw/image-job-timings-20261106.csv).

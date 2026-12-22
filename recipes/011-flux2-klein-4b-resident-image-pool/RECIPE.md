@@ -25,7 +25,7 @@ The finding that mattered: model loading dominated a one-shot job (see recipe 00
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro with two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition cards (97,887 MiB each, compute capability 12.0, no NVLink). The image pool owns the lab's second card; the other serves language models.
+- Workstation: one workstation-class machine with two workstation-class cards (97,887 MiB each, compute capability 12.0, no NVLink). The image pool owns the lab's second card; the other serves language models.
 - Power limit stock 300 W, clocks stock, no clock cap. In the governed windows the average board power was 263.6 W (peak 308 W) and the average SM clock 1,761 MHz [I-08 · REPORTED].
 - Driver 570 (open kernel module), CUDA 12.9 wheels; torch 2.11.0+cu129, diffusers 0.42.1, Python 3.12.
 - Memory: one worker is about 20.3 GiB on the card (peak allocated 17.3 GiB), card baseline 1.7 GiB; four workers use 82.8 GiB; a six-worker start ran out of memory at load (five is arithmetic, not a run) [I-09 · REPORTED].

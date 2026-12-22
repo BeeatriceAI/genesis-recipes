@@ -1,4 +1,4 @@
-# Recipe 013: Wan 2.1 1.3B video on a Max-Q card via a lease-holding job
+# Recipe 013: Wan 2.1 1.3B video on a workstation-class card via a lease-holding job
 
 **Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1105 v1; WORKING FOR SHORT B-ROLL CLIPS; quality not evaluated.** Times are UTC.
 
@@ -23,7 +23,7 @@ A job that renders text-to-video clips on the lab's second card while sharing th
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro, two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition cards (97,887 MiB each, compute capability 12.0, no NVLink). The job runs on the second card; power limit stock 300 W, clocks stock.
+- Workstation: one workstation-class machine, two workstation-class cards (97,887 MiB each, compute capability 12.0, no NVLink). The job runs on the second card; power limit stock 300 W, clocks stock.
 - Driver 570 (open kernel module), CUDA 12.9 wheels; the runner's environment has torch 2.11.0+cu129, diffusers 0.42.1, transformers 5.22.1, Python 3.12.
 - The Wan reference loader, with attention routed through PyTorch SDPA because no FlashAttention wheel exists for this card in this stack.
 

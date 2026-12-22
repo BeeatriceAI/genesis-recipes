@@ -26,7 +26,7 @@ A scheduler class for vLLM 0.32.0 that stops giving the GPU work while the card 
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro, two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition cards (97,887 MiB each, no NVLink); power limit stock 300 W, clocks stock.
+- Workstation: one workstation-class machine, two workstation-class cards (97,887 MiB each, no NVLink); power limit stock 300 W, clocks stock.
 - Driver 570 (open kernel module); vLLM 0.32.0+cu129, torch 2.13.0+cu129, Python 3.12. The module checks the vLLM version string and refuses to load on any other version, because it relies on the 0.32.0 scheduler internals [T-06 · INFERENCE].
 - Telemetry: NVML through the pynvml copy that ships with vLLM; read-only calls, no subprocess and no setters; the card is selected by identifier, never by index.
 

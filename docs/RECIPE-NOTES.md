@@ -167,3 +167,5 @@ Recipes 007 to 017 use transcribed receipts (`raw/receipts.public.json` in each 
 - [038 Does a new 20 GB MoE checkpoint run on one workstation GPU? An engine check](../recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md)
   - draft v0.1
   - MEASURED throughput and checks, two runs; partial
+- [039 Qwen4-35B-A3B in five quantizations: GPU memory, writing speed and reading speed](../recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md)
+  - MEASURED, three requests per cell, one session

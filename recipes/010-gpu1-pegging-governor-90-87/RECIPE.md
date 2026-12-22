@@ -27,7 +27,7 @@ The stop line stays at 91 C. The card's own hardware protections (values not ver
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro, two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition cards (97,887 MiB each, no NVLink). The image pool owns the lab's second card; the other serves language models.
+- Workstation: one workstation-class machine, two workstation-class cards (97,887 MiB each, no NVLink). The image pool owns the lab's second card; the other serves language models.
 - Power limit stock 300 W, clocks stock, no clock cap. Average SM clock fell from a median 1,763 MHz in the 88/84 windows to 1,664 MHz in the 90/87 windows: the card held a higher temperature at lower clocks, with, in our reading (INFERENCE), the power cap doing the limiting [G-01 · REPORTED] [G-02 · REPORTED].
 - Driver 570 (open kernel module), CUDA 12.9 wheels, torch 2.11.0+cu129, diffusers 0.42.1, Python 3.12.
 

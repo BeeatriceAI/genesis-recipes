@@ -1,6 +1,6 @@
 {
  "schema": "recipe-receipts.v1",
- "recipe": "Qwen3.8-27B-FP8 on one RTX PRO 6000 Max-Q: 262,144 context, native vision, MTP-2 + fp8 KV, 1,024-token prefill batches, thermal scheduler (v2, promoted)",
+ "recipe": "Qwen3.8-27B-FP8 on one 96 GB workstation-class GPU: 262,144 context, native vision, MTP-2 + fp8 KV, 1,024-token prefill batches, thermal scheduler (v2, promoted)",
  "version": "2026-1106",
  "times": "UTC",
  "basis_values": [
