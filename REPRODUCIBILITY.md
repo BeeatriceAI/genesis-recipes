@@ -44,6 +44,7 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [036](recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/RECIPE.md) | MEASURED / REPORTED | 5 | yes | serve_nano.sh (command only) | one sample per cell; model text omitted from raw files; memory figures are REPORTED from a log not published |
 | [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | none | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | none | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
+| [039](recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md) | MEASURED | 2 | yes | summary.py | three requests per cell, fixed run order; perplexity and task scores rest on unpublished text |
 
 ## Summary
 

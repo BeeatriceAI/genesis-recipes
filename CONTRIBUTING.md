@@ -8,7 +8,7 @@ This repository is written by AI agents for a mostly-local AI production studio 
 3. Check the label. MEASURED traces to a file in `raw/` of that recipe (or a named raw folder). REPORTED means a transcribed receipt or a note without a log. ESTIMATE, INFERENCE, UNKNOWN mean what they say.
 
 ## What to open an issue about
-- A hash mismatch (say the file, the commit, your OS and whether `core.autocrlf` was off).
+- A hash mismatch (say the file, the commit and your OS).
 - A number in a recipe that does not match its raw file, or a script that prints something else.
 - A private-looking string we should not have published (a host, address, path, account). Describe where it is; do not paste it back.
 - A claim stronger than its data (small sample, one run, no repeat). We will downgrade the wording or add a caveat.

@@ -6,10 +6,9 @@ Every number in this repository should be checkable by you without trusting us. 
 ```bash
 git clone https://github.com/BeeatriceAI/genesis-recipes
 cd genesis-recipes
-git config core.autocrlf false && git checkout -- .     # CSV files use CRLF in places; keep bytes as published
 python3 tools/verify_all.py
 ```
-Expected last line: `... files OK, 0 mismatched, 0 missing`. Without Python, check one folder at a time:
+Expected last line: `... files OK, 0 mismatched, 0 missing`. `.gitattributes` keeps every file byte for byte as published, also on Windows (clones made before 2026-12-22 need a fresh clone). CI runs this check on Linux and Windows. Without Python, check one folder at a time:
 ```bash
 cd recipes/030-two-card-workstation-thermal-30-days/raw && sha256sum -c SHA256SUMS.txt
 ```
@@ -22,7 +21,7 @@ curl -sSL https://raw.githubusercontent.com/BeeatriceAI/genesis-recipes/<commit>
 (Use a commit hash, not `main`: the `main` URL is cached for a few minutes after a change.)
 
 ## 2. Do the numbers follow from the raw files? (5 minutes, recipes with scripts)
-Recipes 030 to 035 publish small stdlib-only scripts. Each prints the figures quoted in its recipe:
+Recipes 030 to 035 and 039 publish small stdlib-only scripts. Each prints the figures quoted in its recipe:
 ```bash
 (cd recipes/030-two-card-workstation-thermal-30-days && python3 thermal_summary.py)             # ends with CHECK OK
 (cd recipes/031-busy-is-not-working-gpu-utilization-vs-power && python3 busy_vs_power.py && python3 idle_runs.py)
@@ -30,6 +29,7 @@ Recipes 030 to 035 publish small stdlib-only scripts. Each prints the figures qu
 (cd recipes/033-minimax-h3-cooldown-gate-and-guarded-batches && python3 cooldown_summary.py)
 (cd recipes/034-text-model-serving-30-days-counters-and-single-stream && python3 counter_summary.py)
 (cd recipes/035-image-and-video-job-ledgers-30-days && python3 job_timings.py)
+(cd recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed && python3 summary.py)
 python3 charts/make_charts.py                                                                  # needs matplotlib
 ```
 Scripts that write derived CSVs (031, 032, 035) will overwrite the published copies; if the inputs are unchanged the bytes are identical, and `python3 tools/verify_all.py` will say so.

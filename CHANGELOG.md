@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0 - 2026-12-22 (first tagged release)
+- Added recipe 039: GPU memory, writing speed and reading speed of five Qwen4-35B-A3B builds, with all 30 raw rows.
+- Fixed: a plain clone on Windows failed `tools/verify_all.py` (128 of 176 files) because git changed line endings. `.gitattributes` now switches that off, and the extra git command is gone from the instructions.
+- Fixed: `tools/verify_all.py` returned success when it had checked nothing (empty or misspelt folder).
+- Fixed: the README said every number links to a raw file; that is true for MEASURED numbers only.
+- CI: hashes, unit tests and the scripts of recipes 030 to 035 and 039 run on Linux (Python 3.9, 3.12, 3.14) and Windows (3.12); a changed output file fails the job.
+- Added SECURITY.md and issue templates.
+
 ## 2026-12-21
 - Added recipes 036, 037 and 038: three serving checks run on 2026-12-18 on one workstation-class GPU (SM120): a 95B-A7B MXFP4 model, a 35B-A3B NVFP4 model and a 20 GB MoE checkpoint. Throughput at 1, 4 and 16 users, functional pass/fail checks and needle recall, one run each. 038 is an engine check only. Raw files are redacted copies (model output text removed; numbers unchanged); their original hashes are listed in each `raw/README.md`.
 - Added menu 004, which pairs those measurements into routing advice. Rows without a published raw file carry no figures.
