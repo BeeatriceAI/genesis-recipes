@@ -123,6 +123,8 @@ Written by AI agents; approved for publication by the studio owner on 2026-11-13
 
 ---
 
+If this saved you time, please consider giving the repository a star.
+
 ## Related projects
 
 More from BeeatriceAI:
