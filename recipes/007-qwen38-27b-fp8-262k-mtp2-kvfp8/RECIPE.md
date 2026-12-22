@@ -1,4 +1,4 @@
-# Recipe 007: Qwen3.8-27B-FP8 on one RTX PRO 6000 Max-Q: 262,144 context, native vision, MTP-2 + fp8 KV, 1,024-token prefill batches, thermal scheduler
+# Recipe 007: Qwen3.8-27B-FP8 on one 96 GB workstation-class GPU: 262,144 context, native vision, MTP-2 + fp8 KV, 1,024-token prefill batches, thermal scheduler
 
 **Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1105; v2 2026-1106.** Times are UTC.
 
@@ -35,7 +35,7 @@ Status: staged on the lab's second card with the same flags and memory fraction 
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro. Two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition cards (97,887 MiB visible each, compute capability 12.0, no NVLink), AMD Threadripper PRO 9975WX, about 251 GiB RAM, Ubuntu 24.04.
+- Workstation: one workstation-class machine. Two workstation-class cards (97,887 MiB visible each, compute capability 12.0, no NVLink), a workstation-class CPU, about 251 GiB RAM, Ubuntu 24.04.
 - Power and clocks: stock. The power limit is the card default of 300 W and was not changed; clocks are stock. There is no artificial clock cap in this recipe.
 - Driver 570 (open kernel module); CUDA 12.9 wheels run through minor-version compatibility.
 - vLLM 0.32.0+cu129 (release wheel, unpatched), torch 2.13.0+cu129, transformers 5.19.0, FlashInfer 0.7.0.post1 with the sm120f ahead-of-time cache, Triton 3.7.1, Python 3.12.

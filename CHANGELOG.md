@@ -7,6 +7,8 @@
 - Fixed: the README said every number links to a raw file; that is true for MEASURED numbers only.
 - CI: hashes, unit tests and the scripts of recipes 030 to 035 and 039 run on Linux (Python 3.9, 3.12, 3.14) and Windows (3.12); a changed output file fails the job.
 - Added SECURITY.md and issue templates.
+- Hardware is described by class, memory, card count and power limit. The exact card stays named where the result depends on it (recipe 009).
+- README: shorter path to a first recipe, and what each evidence label means.
 
 ## 2026-12-21
 - Added recipes 036, 037 and 038: three serving checks run on 2026-12-18 on one workstation-class GPU (SM120): a 95B-A7B MXFP4 model, a 35B-A3B NVFP4 model and a 20 GB MoE checkpoint. Throughput at 1, 4 and 16 users, functional pass/fail checks and needle recall, one run each. 038 is an engine check only. Raw files are redacted copies (model output text removed; numbers unchanged); their original hashes are listed in each `raw/README.md`.

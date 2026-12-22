@@ -27,7 +27,7 @@ We loaded a 147.1 GiB mixed-quantisation build of GLM-5.3-Flash across both GPUs
 
 ## 2. Hardware and software
 
-- Workstation: Digital Storm Aventum Pro with two NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition GPUs (97,887 MiB each), an AMD Threadripper PRO 9975WX and about 251 GiB of RAM. Stock power limit and clocks as the machine is normally run [REPORTED; not re-read for this window]. The model was split by layer across both GPUs.
+- Workstation: one workstation-class machine with two workstation-class GPUs (97,887 MiB each), a workstation-class CPU and about 251 GiB of RAM. Stock power limit and clocks as the machine is normally run [REPORTED; not re-read for this window]. The model was split by layer across both GPUs.
 - Engine: llama.cpp tag v1.0.0, commit b1b770d, built from source for compute capability 12.0 with CUDA 12.8 (nvcc 12.8.93), no patches, no third-party forks; 347 of 347 build steps ran, about 10 minutes, with the build paused if the CPU reached 81 C [`build_receipt.json`; REPORTED, from the build receipt; the build log is not published]. The llama.cpp licence was not read by us for this recipe.
 - Model: `unsloth/GLM-5.3-Flash-GGUF` at revision `a38483c8cd5df544f53d70fb281afe97369d5ab6`, file set UD-IQ4_XS (five shards) plus the BF16 vision projector. MIT per the Hugging Face listing; the licence file text itself was not read by us [`download_receipt.json`; SOURCED].
 

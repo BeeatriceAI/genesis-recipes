@@ -28,7 +28,7 @@ The second half of the recipe is sleep mode: put an engine to sleep (weights to 
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro, two NVIDIA RTX PRO 6000 Blackwell Max-Q cards (97,887 MiB each, no NVLink), power limit stock 300 W, clocks stock; AMD Threadripper PRO 9975WX; about 251 GiB RAM; a fast NVMe drive (13.9 GB/s direct read and 8.3 GB/s write, measured). The second card was the staging card.
+- Workstation: one workstation-class machine, two workstation-class cards (97,887 MiB each, no NVLink), power limit stock 300 W, clocks stock; a workstation-class CPU; about 251 GiB RAM; a fast NVMe drive (13.9 GB/s direct read and 8.3 GB/s write, measured). The second card was the staging card.
 - Driver 570 (open kernel module), CUDA 12.9 wheels. vLLM 0.32.0+cu129, unpatched engine; the thermal scheduler class from the recipe 008 was on.
 - Engine for every run: memory fraction 0.51, concurrency 128, prefill batches of 1,024 tokens. KV pool 452,794 tokens without offload and 451,304 with it [O-01 · REPORTED].
 

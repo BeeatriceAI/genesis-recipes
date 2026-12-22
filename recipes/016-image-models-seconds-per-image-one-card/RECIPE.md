@@ -22,7 +22,7 @@ A table of how long each image model took on the lab's media card, with the mode
 
 ## 2. Hardware and software pins
 
-- Workstation: Digital Storm Aventum Pro, two NVIDIA RTX PRO 6000 Blackwell Max-Q cards (97,887 MiB each, no NVLink), power limit stock 300 W, clocks stock. The jobs ran on the second card through the image service, with a pause line that was 88/84 C and became 90/87 C on 2026-11-06 [M-07 · MEASURED].
+- Workstation: one workstation-class machine, two workstation-class cards (97,887 MiB each, no NVLink), power limit stock 300 W, clocks stock. The jobs ran on the second card through the image service, with a pause line that was 88/84 C and became 90/87 C on 2026-11-06 [M-07 · MEASURED].
 - Driver 570 (open kernel module), CUDA 12.9 wheels. All jobs in bfloat16 [M-06 · REPORTED].
 
 ## 3. Models

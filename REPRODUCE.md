@@ -1,6 +1,6 @@
 # Reproduce and verify
 
-Every number in this repository should be checkable by you without trusting us. Three levels, from quickest:
+Every number in this repository should be checkable by you without trusting us. Three levels, from quickest. On Windows, type `python` or `py` where a command says `python3`:
 
 ## 1. Do the raw files match their hashes? (1 minute)
 ```bash
