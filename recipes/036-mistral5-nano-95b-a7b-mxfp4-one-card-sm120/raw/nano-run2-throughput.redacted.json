@@ -1,0 +1,33 @@
+{
+ "recall125k": {
+  "pass_": true,
+  "prompt_tokens": 53623,
+  "answer": "lantern-7895",
+  "latency_s": 5.1,
+  "seconds": 5.1
+ },
+ "tps1": {
+  "users": 1,
+  "total_tokens": 600,
+  "wall_s": 5.9,
+  "total_tok_s": 101.1,
+  "per_user_tok_s": 101.1,
+  "seconds": 5.9
+ },
+ "tps4": {
+  "users": 4,
+  "total_tokens": 2400,
+  "wall_s": 7.8,
+  "total_tok_s": 309.4,
+  "per_user_tok_s": 77.4,
+  "seconds": 7.8
+ },
+ "tps16": {
+  "users": 16,
+  "total_tokens": 9600,
+  "wall_s": 11.3,
+  "total_tok_s": 847.5,
+  "per_user_tok_s": 53.0,
+  "seconds": 11.3
+ }
+}

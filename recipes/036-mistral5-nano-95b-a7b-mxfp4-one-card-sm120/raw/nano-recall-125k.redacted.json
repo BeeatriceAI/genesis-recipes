@@ -1,0 +1,9 @@
+{
+ "recall125k": {
+  "pass_": true,
+  "prompt_tokens": 125023,
+  "answer": "lantern-8025",
+  "latency_s": 12.1,
+  "seconds": 12.1
+ }
+}

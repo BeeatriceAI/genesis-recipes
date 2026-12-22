@@ -1,0 +1,33 @@
+{
+ "toolcall": {
+  "pass_": true,
+  "args": {
+   "sku": "TEE-0412",
+   "warehouse": "west"
+  },
+  "tokens": 64,
+  "seconds": 2.8
+ },
+ "vision": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 190,
+  "seconds": 2.4
+ },
+ "spanish": {
+  "pass_": true,
+  "text": "[omitted: model output text]",
+  "tokens": 400,
+  "seconds": 4.3
+ },
+ "json": {
+  "pass_": true,
+  "keys": [
+   "title",
+   "tags",
+   "price_usd"
+  ],
+  "tokens": 134,
+  "seconds": 1.4
+ }
+}
