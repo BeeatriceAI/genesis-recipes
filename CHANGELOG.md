@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Corrected 36 dates in 19 recipes (006 to 011, 013 to 017, 020 to 027), written like `2026-1113`. That is the studio's own stamp, year and then month and day; the page now says 2026-11-13. No other day was put in, and no number changed. The same stamp stays in the `version` field of the raw receipts, because raw files are not edited.
+- Corrected 36 dates in 19 recipes (006 to 011, 013 to 017, 020 to 027), where the hyphen between month and day was missing. That is the studio's own stamp, YYYY-MMDD, and it now has the usual form, for example 2026-11-13. The days are the same, and no measured number changed. The same stamp stays in the `version` field of the raw receipts, because raw files are not edited.
 - Corrected the version in the change lists of recipes 020 to 027: they said v1, the status line and the notes page said draft v0.1, and there was never a second version. It is draft v0.1. In 007 to 011 and 013 to 017, v1 and v2 are the studio's own unpublished versions; the pages now say so, and list the public draft v0.1 of 2026-11-13.
 - Recipe 010 said that two policy values changed. That was the image pool alone; the page now counts the values for the pool, the chain governor and the configuration check separately.
 - Added `tests/test_dates_and_versions.py`, run in CI: every date in a page has to be a real day (or month) in one form, and the status line, the change list and the notes page have to name the same draft version.
