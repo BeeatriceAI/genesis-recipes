@@ -1,6 +1,6 @@
 # Recipe 010: Pegging a 300 W card: moving the pause line from 88/84 C to 90/87 C on a resident image pool
 
-**Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1106; v2 2026-1110.** Times are UTC.
+**Status: DRAFT v0.1, built in public from the studio's unpublished v2 of 2026-11-10.** Here v1 and v2 mean the studio's own versions of 2026-11-06 and 2026-11-10, not versions of this page. Times are UTC.
 
 Labels: **MEASURED** = computed from a raw file in this repo; **SOURCED** = read from a named record; **REPORTED** = from a record that is not in `raw/` (here the number is transcribed in `raw/receipts.public.json`, with its basis, run state, date and caveat, but the log behind it is not published, so it is not quoted in posts); **INFERENCE** = our reading; **NOT RUN** = not done; **UNKNOWN** / **NEEDS-DATA** = we do not have it. Each number carries its entry id and label in square brackets.
 
@@ -51,7 +51,13 @@ image pool policy:
 a configuration check refuses a pause line above 90 C and a stop line above 91 C
 ```
 
-The change is two policy values and the permitted ceiling in the configuration check; no model or scheduler code was edited [G-04 · REPORTED].
+How many values that is:
+
+- Image pool policy: two values changed, hold and resume. The record gives its admit line (below 85 C) without an earlier value.
+- Chain governor: five values changed, namely pause, resume and the three admit lines (light, medium, hot).
+- Configuration check: the highest pause line it permits went from 88 C to 90 C.
+
+The stop line stayed at 91 C, and no model or scheduler code was edited [G-04 · REPORTED]. The windows in section 6 were run before and after the whole change; the record holds no test of a single value.
 
 ## 5. Patches and workarounds
 
@@ -100,8 +106,9 @@ Recipe text CC BY 4.0, code MIT. Model credit: Black Forest Labs (FLUX.2-klein-4
 
 ## 12. Changelog
 
-- 2026-1106 v1: initial write-up from the soak harness file and the policy change (14 windows).
-- 2026-1110 v2: the file grew to 66 windows at 90/87 C over 8.6 hours (G-07 to G-09). The pause count stays at 2 in total. A later set of 48 windows with another model resident on the card measured a higher median (63.7); the cause is UNKNOWN. v1 numbers are unchanged. The synthetic windows have since stopped, so no further windows are expected.
+- 2026-11-06 studio v1: initial write-up from the soak harness file and the policy change (14 windows).
+- 2026-11-10 studio v2: the file grew to 66 windows at 90/87 C over 8.6 hours (G-07 to G-09). The pause count stays at 2 in total. A later set of 48 windows with another model resident on the card measured a higher median (63.7); the cause is UNKNOWN. v1 numbers are unchanged. The synthetic windows have since stopped, so no further windows are expected.
+- 2026-11-13 draft v0.1: first public version, from studio v2.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

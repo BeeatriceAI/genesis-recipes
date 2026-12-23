@@ -2,6 +2,8 @@
 
 Directories listed from the public file tree. The checksum column means a manifest is present at that directory, not that measurements were rerun. A recipe with only transcribed receipts remains REPORTED.
 
+In 19 `receipts.public.json` files the `version` field is a stamp in the form YYYY-MMDD, without a hyphen between month and day. It stays as published, because the files are listed with their hashes.
+
 | Folder | Checksum manifest | Contents |
 |---|---|---|
 | [menus/002-compaction-brief/raw/](menus/002-compaction-brief/raw/README.md) | [menus/002-compaction-brief/raw/SHA256SUMS.txt](menus/002-compaction-brief/raw/SHA256SUMS.txt) | [menus/002-compaction-brief/raw/compaction-records-20261107.csv](menus/002-compaction-brief/raw/compaction-records-20261107.csv) |

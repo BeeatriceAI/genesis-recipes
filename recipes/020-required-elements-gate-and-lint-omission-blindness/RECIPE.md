@@ -99,7 +99,7 @@ Recipe text CC BY 4.0. No third-party model is used.
 
 ## 12. Changelog
 
-- 2026-1121 v1: first write-up from the retro of 2026-11-21, the omission sweep of 2026-11-20 and the lint report.
+- 2026-11-21 draft v0.1: first write-up from the retro of 2026-11-21, the omission sweep of 2026-11-20 and the lint report.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

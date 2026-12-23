@@ -1,6 +1,6 @@
 # Recipe 009: NVFP4 on SM120 with vLLM 0.32.0 and CUDA 12.9: what works with driver 570
 
-**Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1105 v1; WORKS FOR A DENSE 8B MODEL IN A SMOKE TEST; 27B and quantisation NOT DONE.** Times are UTC.
+**Status: DRAFT v0.1, built in public from the studio's unpublished v1 of 2026-11-05; WORKS FOR A DENSE 8B MODEL IN A SMOKE TEST; 27B and quantisation NOT DONE.** Times are UTC.
 
 Labels: **MEASURED** = computed from a raw file in this repo; **SOURCED** = read from a named record; **REPORTED** = from a record that is not in `raw/` (here the number is transcribed in `raw/receipts.public.json`, with its basis, run state, date and caveat, but the log behind it is not published, so it is not quoted in posts); **INFERENCE** = our reading; **NOT RUN** = not done; **UNKNOWN** / **NEEDS-DATA** = we do not have it. Each number carries its entry id and label in square brackets.
 
@@ -100,7 +100,8 @@ Model: Qwen3-8B-NVFP4 by NVIDIA (derived from Qwen3-8B), Apache-2.0 (declared on
 
 ## 12. Changelog
 
-- 2026-1105 v1: initial write-up from the dense-8B smoke tests, the three backend runs and the failed quantisation attempts.
+- 2026-11-05 studio v1: initial write-up from the dense-8B smoke tests, the three backend runs and the failed quantisation attempts.
+- 2026-11-13 draft v0.1: first public version, from studio v1.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

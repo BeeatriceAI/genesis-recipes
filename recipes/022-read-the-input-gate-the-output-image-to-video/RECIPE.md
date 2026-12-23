@@ -88,7 +88,7 @@ Recipe text CC BY 4.0. Model A: Apache-2.0. Model B: MIT. Third-party models hav
 
 ## 12. Changelog
 
-- 2026-1121 v1: first write-up from two reader notes of 2026-11-21.
+- 2026-11-21 draft v0.1: first write-up from two reader notes of 2026-11-21.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Reproduction steps marked draft are drafts: the material behind them is not published here.
 
