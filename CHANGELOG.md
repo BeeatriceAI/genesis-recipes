@@ -6,6 +6,7 @@
 - Added recompute checks for recipes 036, 037 and 038. Corrected 037: the two runs agree within 5 percent, not 4. Noted in 038 that one needle-recall pass cannot be checked from the published file.
 - Replaced the unfilled approval placeholder in menu 003, recipes 020 to 022 and `raw/week4-20261121` with the recorded date, 2026-11-21. Hashes of the edited pages changed for this reason and for the two entries above.
 - `SECURITY.md` now says there is no private reporting channel today.
+- Fixed: the commit e-mail check in CI looked only at branches and tags. A pull request is checked out without a local branch, so its commits were not checked. HEAD is now included. The check now has tests.
 - Counts: 39 numbered folders (38 write-ups and the 012 withdrawal note), 23 with at least one MEASURED figure, 10 with a recompute script. The earlier badge said 38 recipes.
 - Corrected recipe 033: it said 26 batches ended partial before the cooldown gate and 2 after. The raw batch log gives 17 before the first wait and 11 after, so the statement that the gate reduced partial batches is withdrawn.
 
