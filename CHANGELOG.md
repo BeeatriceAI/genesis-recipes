@@ -9,7 +9,7 @@
 - Fixed: on Linux the pre-push hook never ran after the `cp` in the README, because the file was not marked as executable; git ignored it and pushed. If you installed it before, copy it again.
 - Changed: the hook refuses the push when it finds no Python. Before, it said so and let the push through. `git push --no-verify` skips the hook.
 - Fixed: the pre-push hook refused every push if `python3` was only a placeholder that prints a hint, as Windows can have. It now takes the first of `python3` and `python` that really runs Python code. Copy the hook again to get this.
-- Fixed: if somebody else had pushed first, the hook stopped with `bad object`. It now checks the whole history, and git then says to fetch.
+- Fixed: if somebody else had pushed first, the hook stopped with `bad object`. It now checks the whole history, and, without `--force`, git then says to fetch.
 - Fixed: the hook did not look at the tagger address of an annotated tag that is pushed, only at commits. A tag with another address is refused now. Pull to get this: the installed hook uses the check in your current branch, so an older branch still has the old one. Tags that you pushed before were not checked by the hook; run `python tools/commit_email_check.py .` to check every tag in your clone.
 - Corrected recipe 031: the second logger gives 60.5 and 71.4 percent, not 60.6 and 71.5. The old figures had been rounded twice. No raw value changed.
 - Corrected recipe 033: the 28 failed receipts and the 28 partial batches are not the same 28, as their dates differ. The page had only said the counts were equal.
@@ -22,6 +22,9 @@
 - Fixed: the commit e-mail check in CI looked only at branches and tags. A pull request is checked out without a local branch, so its commits were not checked. HEAD is now included. The check now has tests.
 - Counts: 39 numbered folders (38 write-ups and the 012 withdrawal note), 23 with at least one MEASURED figure, 10 with a recompute script. The earlier badge said 38 recipes.
 - Corrected recipe 033: it said 26 batches ended partial before the cooldown gate and 2 after. The raw batch log gives 17 before the first wait and 11 after, so the statement that the gate reduced partial batches is withdrawn.
+- Changed: the version check prints how many recipe pages it compares (21 of 38) and fails if that drops. It now also reads `DRAFT v1` without a dot. `REPRODUCE.md` says to clone into a short folder on Windows.
+- Changed: for a tag with a disallowed address, `commit_email_check` says to make the tag again. Before, it said to rewrite commits.
+- Added: two limits of the commit e-mail check are now written down (`mergetag`, `--force`).
 
 ## 0.1.0 - 2026-12-22 (first tagged release)
 - Added recipe 039: GPU memory, writing speed and reading speed of five Qwen4-35B-A3B builds, with all 30 raw rows.

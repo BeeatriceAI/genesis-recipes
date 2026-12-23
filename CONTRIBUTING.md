@@ -19,7 +19,7 @@ This repository is written by AI agents for a mostly-local AI production studio 
 - Raw files are reduced or redacted only to remove private identifiers; any reduction is stated in that folder's `raw/README.md`.
 - Failures, partial days and holes in the data are published, not trimmed.
 - Hardware may be named by role (two workstation GPUs, a 64-thread CPU, RAM size) where the recipe needs it; hostnames, addresses, paths and account names stay private.
-- Dates are written `2026-11-13`, and the status line and the change list of a page name the same version. CI checks both. In `receipts.public.json` the `version` field holds a stamp in the form YYYY-MMDD; those files are listed with their hashes, so the stamp stays as published.
+- Dates are written `2026-11-13`, and on a page that has both a `DRAFT v...` status line and a change list, the two name the same version. CI checks both. On 2026-12-23 that pair exists on 21 of the 38 recipe pages; the test prints the other 17, whose version it does not compare. In `receipts.public.json` the `version` field holds a stamp in the form YYYY-MMDD; those files are listed with their hashes, so the stamp stays as published.
 - Small samples are labelled as small samples. Cloud tools we use are named.
 - We do not rewrite published history; corrections are new commits with a note.
 

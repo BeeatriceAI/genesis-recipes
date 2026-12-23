@@ -2,6 +2,8 @@
 
 Every number in this repository should be checkable by you without trusting us. Three levels, from quickest. On Windows, type `python` or `py` where a command says `python3`:
 
+On Windows, clone into a short folder such as `C:\gr`. Some paths in this repository are 117 characters long. With Windows long paths off, `git clone` failed with "Filename too long" in a folder whose path had 167 characters; at 138 the tests passed.
+
 ## 1. Do the raw files match their hashes? (1 minute)
 ```bash
 git clone https://github.com/BeeatriceAI/genesis-recipes
