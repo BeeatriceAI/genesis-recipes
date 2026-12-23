@@ -37,6 +37,5 @@ Output quality beyond four pass/fail checks; any claim about the preview becomin
 
 ## Reproduce
 ```bash
-cd recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/raw && sha256sum -c SHA256SUMS.txt
-python3 -c "import json;d=json.load(open('nano-run2-throughput.redacted.json'));print({k:d[k]['total_tok_s'] for k in ('tps1','tps4','tps16')})"
+cd recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/raw && sha256sum -c SHA256SUMS.txt && cd .. && python3 summary.py
 ```

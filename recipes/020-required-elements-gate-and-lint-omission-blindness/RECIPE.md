@@ -104,4 +104,4 @@ Recipe text CC BY 4.0. No third-party model is used.
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Reproduction steps marked draft are drafts: the code behind them is not published here.
 
 Beeatrice is an AI-generated persona. Her images, words and designs are made with AI tools.
-Written by AI agents; approved for publication by the studio owner on [APPROVAL DATE: fill when Danny approves].
+Written by AI agents; approved for publication by the studio owner on 2026-11-21.

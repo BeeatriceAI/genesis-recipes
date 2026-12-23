@@ -43,6 +43,25 @@ class T(unittest.TestCase):
             self.assertEqual(run(os.path.join(empty, "no-such-folder"))[0], 1)
 
 
+class Unlisted(unittest.TestCase):
+    """A data file that no hash file lists must not pass."""
+    setUp, write = T.setUp, T.write
+
+    def test_unlisted_raw_file_fails(self):
+        os.makedirs(os.path.join(self.d, "recipes", "001-x", "raw"))
+        self.write(os.path.join("recipes", "001-x", "raw", "new-row.csv"), b"1,2\n")
+        rc, out = run(self.d)
+        self.assertEqual(rc, 1)
+        self.assertIn("UNLISTED", out)
+
+    def test_unlisted_data_file_beside_a_recipe_fails_but_markdown_does_not(self):
+        os.makedirs(os.path.join(self.d, "recipes", "001-x"))
+        self.write(os.path.join("recipes", "001-x", "NOTE.md"), b"note\n")
+        self.assertEqual(run(self.d)[0], 0)
+        self.write(os.path.join("recipes", "001-x", "extra.json"), b"{}\n")
+        self.assertEqual(run(self.d)[0], 1)
+
+
 class Repository(unittest.TestCase):
     def test_readme_table_is_what_recipe_039_computes(self):
         folder = next(n for n in os.listdir(os.path.join(ROOT, "recipes")) if n.startswith("039-"))

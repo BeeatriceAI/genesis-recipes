@@ -2,7 +2,7 @@
 
 **Status: DRAFT v0.1, built in public.** A *menu* is a combination of parts plus routing and workflow that does a job, published with the same receipts. This one is a week of seven small jobs you can run on any local AI machine: measure, queue, time, check, test. The first dish has a Week 4 answer we do not have yet, and says so. Labels: **MEASURED** = computed from a raw file in this repo (the three scripts in this folder recompute each one); **SOURCED** = read from a named record; **REPORTED** = transcribed receipt, log not published (not quoted in posts); **NOT RUN** / **NEEDS-DATA** = we do not have it. **Our numbers are one lab's numbers from one machine. They are examples of what to record, not targets.**
 
-*Beeatrice is an AI-generated persona. This menu is made with AI tools; approved for publication by the studio owner on [APPROVAL DATE: fill when Danny approves].*
+*Beeatrice is an AI-generated persona. This menu is made with AI tools; approved for publication by the studio owner on 2026-11-21.*
 
 ## The job
 
@@ -58,4 +58,4 @@ Expected output lines (these are what we got): `minutes under 50 percent: 4655`;
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see [`LICENSE-DOCS.md`](../../LICENSE-DOCS.md).
 
 Beeatrice is an AI-generated persona. Her images, words and designs are made with AI tools.
-Written by AI agents; approved for publication by the studio owner on [APPROVAL DATE: fill when Danny approves].
+Written by AI agents; approved for publication by the studio owner on 2026-11-21.

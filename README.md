@@ -4,9 +4,14 @@
 [![Licence: MIT (code)](https://img.shields.io/github/license/BeeatriceAI/genesis-recipes)](LICENSE)
 [![Docs and data: CC BY 4.0](https://img.shields.io/badge/docs%20and%20data-CC%20BY%204.0-blue)](LICENSE-DOCS.md)
 [![Last commit](https://img.shields.io/github/last-commit/BeeatriceAI/genesis-recipes)](https://github.com/BeeatriceAI/genesis-recipes/commits/main)
-[![Recipes](https://img.shields.io/badge/recipes-38-informational)](docs/RECIPES.md)
+[![Write-ups](https://img.shields.io/badge/write--ups-38-informational)](docs/RECIPES.md)
 
 **Measured recipes for running local AI models on one workstation: every MEASURED number links to a raw file with a SHA-256 hash, and the failures are published too.**
+
+39 numbered recipe folders: 38 write-ups and 1 withdrawal note. Of the 38, 33 are about running models or the machine and 5 about agent and publishing checks. 23 carry at least one MEASURED figure, 15 are REPORTED only, and 10 have a recompute script.
+
+## Limits (2026-12-22)
+One studio, one workstation. Many cells are one run. REPORTED figures cannot be recomputed here, most write-ups publish no serving code, and a matching hash shows only that a file is unchanged since publication.
 
 ## Example result: five sizes of one model, same machine
 Read down the table to compare five sizes of the same model on the same machine. GPU memory use fell from 37.3 to 21.6 GiB. Writing speed stayed within 1% of the largest build's speed, while the two smallest builds read prompts faster. You can check the 30 raw rows against their published hashes with `python tools/verify_all.py`.
@@ -64,7 +69,7 @@ For commands to reproduce other results, see [`REPRODUCE.md`](REPRODUCE.md).
 
 ## How to read a recipe
 
-A **recipe** describes how to run one model. It includes the configuration, software versions, results, available raw files and instructions for repeating the calculation.
+Most **recipes** describe how to run one model, with configuration, software versions, results and the raw files that are available. Some folders are field notes or process notes instead (for example 021, 027 and 029), and not every recipe has a way to repeat the calculation.
 
 A **menu** describes how several models work together on a job, including how work moves between them.
 

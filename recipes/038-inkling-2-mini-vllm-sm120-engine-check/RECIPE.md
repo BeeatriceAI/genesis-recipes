@@ -17,12 +17,12 @@ The same official vLLM nightly environment as recipe 037. The architecture resol
 Sources: `raw/run1-no-tool-parser.redacted.json`, `raw/run3-recipe-flags.redacted.json`. The 16-user figure moved by about 24 percent between runs (the flags changed between them: run 3 used the model card's reasoning and tool parsers and a larger batched-token limit); treat 970 to 1,201 as the honest range from two samples.
 
 ## Functional checks
-Run 1 (no tool parser): tool call HTTP 400, other checks passed. Run 3 (recipe flags): tool call, image input, Spanish and JSON passed. Needle recall passed at 61,422 and 61,423 prompt tokens, so it is not a 125K test.
+Run 1 (no tool parser): tool call HTTP 400, other checks passed. Run 3 (recipe flags): tool call, image input, Spanish and JSON passed. Needle recall passed at 61,422 and 61,423 prompt tokens, so it is not a 125K test. In run 1 the published answer field is cut off before any code word, so that one pass cannot be checked from the file.
 
 ## What this does not show
 Output quality. With the recipe flags the lettering-OCR check still returned empty content (unresolved; cause not found). Not a replacement decision; nothing here ran in production.
 
 ## Reproduce
 ```bash
-cd recipes/038-inkling-2-mini-vllm-sm120-engine-check/raw && sha256sum -c SHA256SUMS.txt
+cd recipes/038-inkling-2-mini-vllm-sm120-engine-check/raw && sha256sum -c SHA256SUMS.txt && cd .. && python3 summary.py
 ```
