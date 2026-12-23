@@ -36,7 +36,7 @@ Recipes 030 to 039 publish small stdlib-only scripts. Each recomputes the main M
 pip install -r charts/requirements.txt && python3 charts/make_charts.py                        # one pinned matplotlib
 ```
 Scripts that write derived CSVs (031, 032, 035) compare the published copy with what they compute. If the two differ they rewrite the file, name it and exit 1.
-`python3 -m unittest discover -s tests` changes raw values in temporary copies, one at a time, and requires every script to notice. In recipes 036 to 038 it changes every value that a figure on the page rests on, in 039 every speed; in the other files only one or two values each. Values that no figure rests on are named in `tests/test_recompute.py`.
+`python3 -m unittest discover -s tests` changes raw values in temporary copies, one at a time, and requires every script to notice. In recipes 036 to 038 it changes every value that a figure on the page rests on, in 039 every speed; in the other files only one or two values each. For recipes 036 to 038 the values that no figure rests on are named in the test; in the other recipes many columns are not checked, for example power and busy time in the daily file of 030.
 Menu 003 has its own three scripts and a `SHA256SUMS.txt`; see its `MENU.md`.
 
 ## 3. Can the setup be rebuilt? (hours; only some recipes)

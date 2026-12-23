@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recompute the MEASURED figures of recipe 030 from raw/. Stdlib only.
 Usage (from this recipe folder): python3 thermal_summary.py
-From the minute file it recomputes raw/window-summary.json, the GPU temperature columns of raw/daily-summary-30d.csv and
+From the minute file it recomputes raw/window-summary.json, the GPU temperature mean, p95 and max of raw/daily-summary-30d.csv and
 the warning-line minutes in raw/monitor-alert-counts-by-day.csv, and ends with CHECK OK only if they agree and RECIPE.md
 prints these numbers. A change to one minute that moves no rounded figure is not seen here; the hash files show it.
 Percentiles: linear interpolation between order statistics, except in the daily file, which takes the lower sample. Busy = utilization above 5 percent."""
