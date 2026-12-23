@@ -8,9 +8,9 @@
 - Fixed: seven of the eleven recompute scripts printed figures but never failed, and recipes 037 and 038 said CHECK OK even when every pass flag in the raw file was false. Each script now compares its figures with the page and exits 1 if they differ. `tests/test_recompute.py` changes raw values one at a time and requires that.
 - Fixed: on Linux the pre-push hook never ran after the `cp` in the README, because the file was not marked as executable; git ignored it and pushed. If you installed it before, copy it again.
 - Changed: the hook refuses the push when it finds no Python. Before, it said so and let the push through. `git push --no-verify` skips the hook.
-- Fixed: the pre-push hook refused every push if `python3` was only a placeholder that prints a hint, as Windows can have. It now takes the first of `python3` and `python` that runs. Copy the hook again to get this.
+- Fixed: the pre-push hook refused every push if `python3` was only a placeholder that prints a hint, as Windows can have. It now takes the first of `python3` and `python` that really runs Python code. Copy the hook again to get this.
 - Fixed: if somebody else had pushed first, the hook stopped with `bad object`. It now checks the whole history, and git then says to fetch.
-- Fixed: the hook did not look at the tagger address of an annotated tag that is pushed, only at commits. A tag with another address is refused now.
+- Fixed: the hook did not look at the tagger address of an annotated tag that is pushed, only at commits. A tag with another address is refused now. Pull to get this: the installed hook uses the check in your current branch, so an older branch still has the old one. Tags that you pushed before were not checked by the hook; run `python tools/commit_email_check.py .` to check every tag in your clone.
 - Corrected recipe 031: the second logger gives 60.5 and 71.4 percent, not 60.6 and 71.5. The old figures had been rounded twice. No raw value changed.
 - Corrected recipe 033: the 28 failed receipts and the 28 partial batches are not the same 28, as their dates differ. The page had only said the counts were equal.
 - Corrected the raw notes of recipe 030: the daily 95th percentiles take the lower sample and are not interpolated. The daily file of recipe 032 is now recomputed by its script and comes out byte for byte.

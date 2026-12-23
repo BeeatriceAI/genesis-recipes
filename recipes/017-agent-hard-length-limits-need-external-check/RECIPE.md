@@ -90,7 +90,7 @@ Recipe text CC BY 4.0. Model: Qwen3.8-27B-FP8, Apache-2.0 (model card, 2026-11-0
 ## 12. Changelog
 
 - 2026-11-08 studio v1: initial write-up from the 15-run export of 2026-11-07 and its manual grades.
-- 2026-11-13 draft v0.1: first public version, from studio v1.
+- 2026-11-13 draft v0.1: first public version, from studio v1. The receipt that lists what is not shown is dated 2026-11-10.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

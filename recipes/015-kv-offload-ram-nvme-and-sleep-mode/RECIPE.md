@@ -134,7 +134,7 @@ Recipe text CC BY 4.0, code MIT. Engine: vLLM, Apache-2.0 (read on its repositor
 ## 12. Changelog
 
 - 2026-11-07 studio v1: initial write-up from the 2026-11-07 staging runs and the production plan (dry-run).
-- 2026-11-13 draft v0.1: first public version, from studio v1.
+- 2026-11-13 draft v0.1: first public version, from studio v1. Two receipts are dated 2026-11-10: the state of the plan and the list of what is not shown.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

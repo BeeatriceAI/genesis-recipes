@@ -100,7 +100,7 @@ Recipe text CC BY 4.0, code MIT. Models are credited to Black Forest Labs, Tongy
 ## 12. Changelog
 
 - 2026-11-08 studio v1: initial write-up from the job timing export of 2026-11-06 (253 succeeded jobs, 2026-10-30 to 2026-11-07).
-- 2026-11-13 draft v0.1: first public version, from studio v1.
+- 2026-11-13 draft v0.1: first public version, from studio v1. The medians were recomputed and the model cards read on 2026-11-10.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 
