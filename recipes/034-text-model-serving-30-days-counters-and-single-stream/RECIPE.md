@@ -39,7 +39,7 @@ Main model 262,144 served and 262,144 native; small model 262,144 and 262,144; e
 ```bash
 cd recipes/034-text-model-serving-30-days-counters-and-single-stream
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 counter_summary.py     # prints totals per model; compare with tokens-and-latency-30d-14d.json
+python3 counter_summary.py     # checks the totals and the single-stream table; ends with CHECK OK
 ```
 Chart: `charts/text-model-prompt-tokens-per-day.svg`.
 

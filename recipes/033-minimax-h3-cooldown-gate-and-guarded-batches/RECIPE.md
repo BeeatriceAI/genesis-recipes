@@ -7,7 +7,7 @@ Written 2026-12-14. Setting: one workstation GPU generating short video clips wi
 ## What happened
 Between 2026-11-28 and 2026-12-03 the loop ran 336 batches (`raw/h3-loop-batches.csv`): **308 ended DONE and 28 ended FAIL-PARTIAL** (the guard tripped or the child process exited non-zero). Where a batch stated its clip counts, 1,750 of 1,926 expected clips were made (176 missing). A guarded batch with a trip is logged FAIL-PARTIAL and never counted as done.
 
-Guard receipts (`raw/gpu1-guarded-run-receipts.csv`, 336 rows): 25 carry a trip, all on 2026-11-29 and 2026-11-30, all with the host CPU at 85.2 C or more at the trip (maximum 92.1 C). The GPU was not the problem: the hottest GPU reading in any receipt is 81 C, and the highest GPU temperature recorded at a trip is 78 C. 28 receipts are named `failed`, the same count as the FAIL-PARTIAL batches (we did not join the two files by batch id). The FAIL-PARTIAL batches fall on 2026-11-29 (3), 2026-11-30 (23), 2026-12-02 (1) and 2026-12-03 (1).
+Guard receipts (`raw/gpu1-guarded-run-receipts.csv`, 336 rows): 25 carry a trip, all on 2026-11-29 and 2026-11-30, all with the host CPU at 85.2 C or more at the trip (maximum 92.1 C). The GPU was not the problem: the hottest GPU reading in any receipt is 81 C, and the highest GPU temperature recorded at a trip is 78 C. 28 receipts are named `failed`, the same count as the FAIL-PARTIAL batches, but they are not the same 28 (added 2026-12-22): the failed receipts are dated 2026-11-28 (3), 2026-11-29 (2) and 2026-11-30 (23), and none is from December. We have not matched the two files by batch id and do not know why they differ. The FAIL-PARTIAL batches fall on 2026-11-29 (3), 2026-11-30 (23), 2026-12-02 (1) and 2026-12-03 (1).
 
 On 2026-11-30 the loop got a **cooldown gate**: before starting a batch it waits until the CPU is cool. From 2026-11-30 12:21 to 2026-12-03 14:52 (server local time) the loop logged **140 cooldown waits totalling 24,814 s (6.9 hours)**; median wait 75 s, longest 1,802 s (`raw/h3-cooldown-events.csv`). Waits per local day: 19, 50, 56 and 15 (2026-11-30 to 2026-12-03; 2026-12-03 is partial). In the same window the host CPU peaked at 93.1 C on 2026-11-30 (recipe 030).
 
@@ -20,7 +20,7 @@ On 2026-11-30 the loop got a **cooldown gate**: before starting a batch it waits
 ```bash
 cd recipes/033-minimax-h3-cooldown-gate-and-guarded-batches
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 cooldown_summary.py     # stdlib only; prints the counts above
+python3 cooldown_summary.py     # stdlib only; prints the counts above and ends with CHECK OK
 ```
 Chart: `charts/h3-cooldown-and-batch-results.svg`.
 

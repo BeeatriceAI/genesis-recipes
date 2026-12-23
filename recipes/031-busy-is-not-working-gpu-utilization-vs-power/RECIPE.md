@@ -5,7 +5,7 @@
 Written 2026-12-14. Same 30-day window and cards as recipe 030.
 
 ## 1. The number everyone quotes, and what it hides
-A GPU counts as "busy" in a minute when its utilization reading at that minute is above 5 percent. Over 30 days that gives GPU 0 (text) 75.5 percent and GPU 1 (image/video) 80.4 percent. Last 14 days: 61.4 and 71.1 percent. A second, independent logger (a user timer, 17 days, from 2026-11-16) agrees from 2026-11-19 on: GPU 0 60.6 percent, GPU 1 71.5 percent (`idle_runs.py`).
+A GPU counts as "busy" in a minute when its utilization reading at that minute is above 5 percent. Over 30 days that gives GPU 0 (text) 75.5 percent and GPU 1 (image/video) 80.4 percent. Last 14 days: 61.4 and 71.1 percent. A second, independent logger (a user timer, 17 days, from 2026-11-16) agrees from 2026-11-19 on: GPU 0 60.5 percent, GPU 1 71.4 percent (`idle_runs.py`; corrected 2026-12-22, this page said 60.6 and 71.5 because the figures had been rounded twice).
 
 But the same minutes, read against power draw (`raw/busy_vs_power_by_gpu.csv`):
 
@@ -37,10 +37,10 @@ General lesson (INFERENCE from two incidents): alert on idle with queued work an
 ```bash
 cd recipes/031-busy-is-not-working-gpu-utilization-vs-power
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 busy_vs_power.py   # rewrites raw/busy_vs_power_by_gpu.csv and by_day.csv (needs recipe 030's raw file)
-python3 idle_runs.py       # rewrites raw/idle_runs_ge15min.csv and prints the cross-check
+python3 busy_vs_power.py   # recomputes raw/busy_vs_power_by_gpu.csv and by_day.csv (needs recipe 030's raw file)
+python3 idle_runs.py       # recomputes raw/idle_runs_ge15min.csv and prints the cross-check
 ```
-Re-running rewrites the derived CSVs byte-identically if the inputs are unchanged; compare with `SHA256SUMS.txt`.
+Both end with CHECK OK if the derived CSVs come out byte for byte as published and this page prints the same figures.
 
 ## What this does not show
 Power is a per-minute snapshot; a card can draw little power at 100 percent utilization when the work is memory-bound text decoding, so low power while busy is not by itself a fault. It also says nothing about whether the work was useful or finished.

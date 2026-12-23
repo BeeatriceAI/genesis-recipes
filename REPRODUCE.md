@@ -21,9 +21,9 @@ curl -sSL https://raw.githubusercontent.com/BeeatriceAI/genesis-recipes/<commit>
 (Use a commit hash, not `main`: the `main` URL is cached for a few minutes after a change.)
 
 ## 2. Do the numbers follow from the raw files? (5 minutes, recipes with scripts)
-Recipes 030 to 039 publish small stdlib-only scripts. Each prints the figures quoted in its recipe:
+Recipes 030 to 039 publish small stdlib-only scripts. Each recomputes the main MEASURED figures of its recipe from `raw/`, prints them, and ends with `CHECK OK` only if the page says the same. Not covered: figures marked REPORTED or estimated, a few side remarks, and any change too small to move a rounded figure (the hashes in level 1 show those):
 ```bash
-(cd recipes/030-two-card-workstation-thermal-30-days && python3 thermal_summary.py)             # ends with CHECK OK
+(cd recipes/030-two-card-workstation-thermal-30-days && python3 thermal_summary.py)
 (cd recipes/031-busy-is-not-working-gpu-utilization-vs-power && python3 busy_vs_power.py && python3 idle_runs.py)
 (cd recipes/032-same-load-temperature-step-and-what-we-cannot-claim && python3 load_step_hourly.py)
 (cd recipes/033-minimax-h3-cooldown-gate-and-guarded-batches && python3 cooldown_summary.py)
@@ -35,7 +35,8 @@ Recipes 030 to 039 publish small stdlib-only scripts. Each prints the figures qu
 (cd recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed && python3 summary.py)
 pip install -r charts/requirements.txt && python3 charts/make_charts.py                        # one pinned matplotlib
 ```
-Scripts that write derived CSVs (031, 032, 035) will overwrite the published copies; if the inputs are unchanged the bytes are identical, and `python3 tools/verify_all.py` will say so.
+Scripts that write derived CSVs (031, 032, 035) compare the published copy with what they compute. If the two differ they rewrite the file, name it and exit 1.
+`python3 -m unittest discover -s tests` changes raw values in temporary copies, one at a time, and requires every script to notice. In recipes 036 to 038 it changes every value that a figure on the page rests on, in 039 every speed; in the other files only one or two values each. For recipes 036 to 038 the values that no figure rests on are named in the test; in the other recipes many columns are not checked, for example power and busy time in the daily file of 030.
 Menu 003 has its own three scripts and a `SHA256SUMS.txt`; see its `MENU.md`.
 
 ## 3. Can the setup be rebuilt? (hours; only some recipes)

@@ -1,6 +1,6 @@
 # Recipe 030: Two 300 W workstation GPUs, 30 days of minute telemetry: temperature, power, throttling
 
-> Label in this repo: MEASURED. Every number below is recomputed from `raw/monitor-minute-30d-reduced.csv.gz` by `thermal_summary.py`. Not a benchmark and not a cooling guide: one lab, one box, one month.
+> Label in this repo: MEASURED. The numbers in the tables and lists below are recomputed from `raw/` by `thermal_summary.py` (the pause counts from their own file, the rest from the minute file); the lines marked REPORTED are not. Not a benchmark and not a cooling guide: one lab, one box, one month.
 
 Written 2026-12-14. Window: 2026-11-03T00:00Z to 2026-12-03T20:01Z (30.8 days, 44,348 minute samples, about 99.7 percent of the minutes; one reboot on 2026-11-25).
 
@@ -41,7 +41,7 @@ Admission at 85 C, warning at 88 C (margin 3 C), governor pause at 90 C and resu
 ```bash
 cd recipes/030-two-card-workstation-thermal-30-days
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 thermal_summary.py      # prints the table above and ends with: CHECK OK: matches window-summary.json
+python3 thermal_summary.py      # prints the figures above and ends with: CHECK OK
 ```
 Chart: `charts/gpu-temperature-daily-30d.svg`, `charts/warning-minutes-by-day.svg` (made by `charts/make_charts.py`).
 

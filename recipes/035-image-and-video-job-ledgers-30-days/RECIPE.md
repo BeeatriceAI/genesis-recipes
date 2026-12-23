@@ -29,7 +29,7 @@ Per-job GPU temperature or power, queue wait (the image `updated - created` incl
 ```bash
 cd recipes/035-image-and-video-job-ledgers-30-days
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 job_timings.py       # rewrites raw/model_seconds_all_time.csv and prints the table rows
+python3 job_timings.py       # recomputes raw/model_seconds_all_time.csv, prints the figures above, ends with CHECK OK
 ```
 Percentiles use linear interpolation. Cross-check with recipes 001 to 005 and 016, which report earlier, smaller windows of the same ledger.
 

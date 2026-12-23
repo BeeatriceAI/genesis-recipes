@@ -14,7 +14,7 @@
 One studio, one workstation. Many cells are one run. REPORTED figures cannot be recomputed here, most write-ups publish no serving code, and a matching hash shows only that a file is unchanged since publication.
 
 ## Example result: five sizes of one model, same machine
-Read down the table to compare five sizes of the same model on the same machine. GPU memory use fell from 37.3 to 21.6 GiB. Writing speed stayed within 1% of the largest build's speed, while the two smallest builds read prompts faster. You can check the 30 raw rows against their published hashes with `python tools/verify_all.py`.
+Read down the table to compare five sizes of the same model on the same machine. GPU memory use fell from 37.3 to 21.6 GiB. Writing speed stayed within 1% of the largest build's speed, while the two smallest builds read prompts faster in the median of three requests (with the short prompt, single runs of Q4_K_M and Q8_0 overlap; Q8_0 always ran first). You can check the 30 raw rows against their published hashes with `python tools/verify_all.py`.
 
 | Build | File GB | GPU GiB | Writing tok/s, 1k prompt | Writing tok/s, 28k prompt | Reading tok/s, 1k prompt | Reading tok/s, 28k prompt |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -146,4 +146,4 @@ The rafikiAOS studio's shop, music, books and apps are at [rafikiaos.com](https:
 
 `tools/commit_email_check.py` checks the email addresses attached to commits and tags. CI fails if an author, committer or tagger uses an address other than a GitHub noreply address, unless the address appears in `.commit-email-allow`.
 
-To run the check locally before pushing, use `cp tools/hooks/pre-push .git/hooks/pre-push`.
+To run the check locally before pushing, use `cp tools/hooks/pre-push .git/hooks/pre-push`. Without Python the hook refuses the push.
