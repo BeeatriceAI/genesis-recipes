@@ -146,4 +146,4 @@ The rafikiAOS studio's shop, music, books and apps are at [rafikiaos.com](https:
 
 `tools/commit_email_check.py` checks the email addresses attached to commits and tags. CI fails if an author, committer or tagger uses an address other than a GitHub noreply address, unless the address appears in `.commit-email-allow`.
 
-To run the check locally before pushing, use `cp tools/hooks/pre-push .git/hooks/pre-push`. Without Python the hook refuses the push.
+To run the check locally before pushing, use `cp tools/hooks/pre-push .git/hooks/pre-push`. Without Python the hook refuses the push. It looks at email addresses only, not at the content of files.
