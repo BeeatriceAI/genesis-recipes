@@ -1,7 +1,8 @@
 """Dates are written YYYY-MM-DD and exist, and a page names one draft version.
 
 Not checked: whether a date is the true one, dates in another shape (13.11.2026), and dates inside
-file names, paths and links. Raw files are only read for the stamp in `receipts.public.json`."""
+file names, paths and links. In data files the only other form is the stamp YYYY-MMDD in the `version`
+field of `receipts.public.json`. Those files are listed with their hashes and stay as published."""
 import datetime
 import glob
 import json
@@ -82,7 +83,6 @@ class ThePages(unittest.TestCase):
                 self.assertEqual(here.group(1), there.group(1), page)
 
     def test_the_stamp_in_the_receipts_is_a_day_in_the_change_list(self):
-        """`version` in receipts.public.json is a stamp YYYY-MMDD. Raw files are not changed, so it stays."""
         seen = 0
         for path in glob.glob(os.path.join(ROOT, "recipes", "*", "raw", "receipts.public.json")):
             with open(path, encoding="utf-8") as f:
@@ -94,6 +94,18 @@ class ThePages(unittest.TestCase):
                 self.assertRegex(f.read(), r"(?m)^- %s " % day, path)
             seen += 1
         self.assertGreater(seen, 15)
+
+    def test_in_data_files_only_that_stamp_has_another_form(self):
+        stamps = 0
+        for kind in ("json", "jsonl", "csv", "txt"):
+            for path in glob.glob(os.path.join(ROOT, "**", "*." + kind), recursive=True):
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    text = f.read()
+                if os.path.basename(path) == "receipts.public.json":
+                    text, n = re.subn(r'(?m)^( *"version": ")(\d{4})-(\d\d)(\d\d)(",?)$', r"\1\2-\3-\4\5", text)
+                    stamps += n
+                self.assertEqual(bad_dates(text), [], path)          # the day in the stamp is checked too
+        self.assertEqual(stamps, 19)
 
 
 if __name__ == "__main__":
