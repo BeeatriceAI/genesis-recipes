@@ -27,7 +27,7 @@ When a temperature moves, check in this order: (1) the like-for-like power slice
 ```bash
 cd recipes/032-same-load-temperature-step-and-what-we-cannot-claim
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 load_step_hourly.py    # rewrites raw/hourly_gpu0_2026-11-06_to_2026-11-09.csv (needs recipe 030's raw file)
+python3 load_step_hourly.py    # recomputes both files in raw/ (needs recipe 030's raw file); ends with CHECK OK
 ```
 Chart: `charts/same-load-temperature-by-day.svg`. Days with few 290 W minutes (n columns in the daily file) are noisy.
 
@@ -37,6 +37,6 @@ One machine, one event. The 290 W slice selects the heaviest minutes, which may 
 ## Reproducibility notes
 | Part | Status |
 |---|---|
-| Daily same-load slice | MEASURED, published, hashed (built by the lab from the full minute file; not re-derived here beyond the hourly file) |
+| Daily same-load slice | MEASURED, published, hashed (built by the lab from the full minute file; since 2026-12-22 re-derived byte for byte by published code from recipe 030's minute file) |
 | Hourly rows | MEASURED, derived by published code from recipe 030's minute file |
 | Dated change notes, fan-control probe, heat analysis | REPORTED, no file |

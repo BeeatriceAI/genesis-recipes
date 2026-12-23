@@ -52,7 +52,7 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 
 - Recipes with a published raw file for every MEASURED number: 001 to 006, 016, 018, 020, 023 to 026, 030 to 039 (as labelled in each recipe; a recipe may also carry REPORTED parts).
 - Recipes that are REPORTED only: 007 to 011, 013 to 015, 017, 019, 021, 022, 027 to 029.
-- Code published: menu 003 (three scripts) and the scripts in recipes 030 to 039 (036 to 038 check the speed tables only). No code is published for recipes 001 to 029; their serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
+- Code published: menu 003 (three scripts) and the scripts in recipes 030 to 039 (each checks its page against `raw/`; `REPRODUCE.md` says what they do not cover). No code is published for recipes 001 to 029; their serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
 - Hash files: every recipe folder now has a `SHA256SUMS.txt` (recipes 019 and 029 gained theirs on 2026-12-14; 029 has no raw data, so its sums cover `RECIPE.md`).
 - Numbering gap: 012 was withdrawn on 2026-11-13; see its note.
 

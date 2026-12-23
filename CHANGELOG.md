@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Fixed: seven of the eleven recompute scripts printed figures but never failed, and recipes 037 and 038 said CHECK OK even when every pass flag in the raw file was false. Each script now compares its figures with the page and exits 1 if they differ. `tests/test_recompute.py` changes raw values one at a time and requires that.
+- Corrected recipe 031: the second logger gives 60.5 and 71.4 percent, not 60.6 and 71.5. The old figures had been rounded twice. No raw value changed.
+- Corrected recipe 033: the 28 failed receipts and the 28 partial batches are not the same 28, as their dates differ. The page had only said the counts were equal.
+- Corrected the raw notes of recipe 030: the daily 95th percentiles take the lower sample and are not interpolated. The daily file of recipe 032 is now recomputed by its script and comes out byte for byte.
 - Fixed: following REPRODUCE.md level 2 broke level 1: the chart script wrote new dates and ids on every run. It now writes the same bytes with the pinned matplotlib version. The seven charts were regenerated once, so their hashes changed; the plotted data did not.
 - Fixed: `tools/verify_all.py` passed a new data file that no hash file listed. It now reports UNLISTED and fails.
 - Added recompute checks for recipes 036, 037 and 038. Corrected 037: the two runs agree within 5 percent, not 4. Noted in 038 that one needle-recall pass cannot be checked from the published file.
