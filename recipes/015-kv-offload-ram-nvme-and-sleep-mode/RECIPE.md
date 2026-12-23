@@ -1,6 +1,6 @@
 # Recipe 015: Stop recomputing long prompts: KV offload to RAM and NVMe, and sleep mode instead of a kill
 
-**Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1107 v1; STAGED ON THE SECOND CARD; production promotion on HOLD.** Times are UTC.
+**Status: DRAFT v0.1, built in public from the studio's unpublished v1 of 2026-11-07; STAGED ON THE SECOND CARD; production promotion on HOLD.** Times are UTC.
 
 Labels: **MEASURED** = computed from a raw file in this repo; **SOURCED** = read from a named record; **REPORTED** = from a record that is not in `raw/` (here the number is transcribed in `raw/receipts.public.json`, with its basis, run state, date and caveat, but the log behind it is not published, so it is not quoted in posts); **INFERENCE** = our reading; **NOT RUN** = not done; **UNKNOWN** / **NEEDS-DATA** = we do not have it. Each number carries its entry id and label in square brackets.
 
@@ -133,7 +133,8 @@ Recipe text CC BY 4.0, code MIT. Engine: vLLM, Apache-2.0 (read on its repositor
 
 ## 12. Changelog
 
-- 2026-1107 v1: initial write-up from the 2026-11-07 staging runs and the production plan (dry-run).
+- 2026-11-07 studio v1: initial write-up from the 2026-11-07 staging runs and the production plan (dry-run).
+- 2026-11-13 draft v0.1: first public version, from studio v1.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

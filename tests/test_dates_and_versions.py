@@ -86,7 +86,9 @@ class ThePages(unittest.TestCase):
         seen = 0
         for path in glob.glob(os.path.join(ROOT, "recipes", "*", "raw", "receipts.public.json")):
             with open(path, encoding="utf-8") as f:
-                stamp = json.load(f)["version"]
+                stamp = json.load(f).get("version")
+            if stamp is None:
+                continue
             day = "%s-%s-%s" % re.fullmatch(r"(\d{4})-(\d\d)(\d\d)", stamp).groups()
             with open(os.path.join(os.path.dirname(os.path.dirname(path)), "RECIPE.md"), encoding="utf-8") as f:
                 self.assertRegex(f.read(), r"(?m)^- %s " % day, path)

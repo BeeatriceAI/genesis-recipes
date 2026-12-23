@@ -88,7 +88,7 @@ Recipe text and data CC BY 4.0. Made with MiniMax H3. MiniMax H3 is under its ow
 
 ## 12. Changelog
 
-- 2026-1129 v1: first write-up from the kinetic A/B metrics and verdict of 2026-11-29.
+- 2026-11-29 draft v0.1: first write-up from the kinetic A/B metrics and verdict of 2026-11-29.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`.
 

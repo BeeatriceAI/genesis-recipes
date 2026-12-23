@@ -83,7 +83,7 @@ Recipe text and data CC BY 4.0. Made with MiniMax H3. H3 outputs are kept out of
 
 ## 12. Changelog
 
-- 2026-1129 v1: first write-up from the assembly receipt, the motion curves and the full-watch notes of 2026-11-29.
+- 2026-11-29 draft v0.1: first write-up from the assembly receipt, the motion curves and the full-watch notes of 2026-11-29.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`.
 

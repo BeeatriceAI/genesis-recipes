@@ -1,6 +1,6 @@
 # Recipe 017: Hard length limits need an external check: claimed and counted post lengths differed
 
-**Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1108 v1; FIELD NOTE FROM 15 RUNS; ONE SESSION, NO BASELINE.** Times are UTC.
+**Status: DRAFT v0.1, built in public from the studio's unpublished v1 of 2026-11-08; FIELD NOTE FROM 15 RUNS; ONE SESSION, NO BASELINE.** Times are UTC.
 
 Labels: **MEASURED** = computed from a raw file in this repo; **SOURCED** = read from a named record; **REPORTED** = from a record that is not in `raw/` (here the number is transcribed in `raw/receipts.public.json`, with its basis, run state, date and caveat, but the log behind it is not published, so it is not quoted in posts); **INFERENCE** = our reading; **NOT RUN** = not done; **UNKNOWN** / **NEEDS-DATA** = we do not have it. Each number carries its entry id and label in square brackets.
 
@@ -89,7 +89,8 @@ Recipe text CC BY 4.0. Model: Qwen3.8-27B-FP8, Apache-2.0 (model card, 2026-11-0
 
 ## 12. Changelog
 
-- 2026-1108 v1: initial write-up from the 15-run export of 2026-11-07 and its manual grades.
+- 2026-11-08 studio v1: initial write-up from the 15-run export of 2026-11-07 and its manual grades.
+- 2026-11-13 draft v0.1: first public version, from studio v1.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

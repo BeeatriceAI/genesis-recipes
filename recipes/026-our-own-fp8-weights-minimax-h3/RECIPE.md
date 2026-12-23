@@ -85,7 +85,7 @@ Recipe text and data CC BY 4.0.
 
 ## 12. Changelog
 
-- 2026-1129 v1: first write-up from the FP8 build notes of 2026-11-27 and the 20-job suite of 2026-11-28.
+- 2026-11-29 draft v0.1: first write-up from the FP8 build notes of 2026-11-27 and the 20-job suite of 2026-11-28.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`.
 

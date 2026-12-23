@@ -1,6 +1,6 @@
 # Text-model serving numbers from a lab's own traffic: TTFT, per-request decode speed, cache rate, with raw files
 
-Recipe 006 draft v0.2 (2026-1113; v0.1 had no hardware section) · status: MEASURED FROM LIVE COUNTERS; NO DESIGNED LOAD TEST · times are UTC
+Recipe 006 draft v0.2 (2026-11-13; v0.1 had no hardware section) · status: MEASURED FROM LIVE COUNTERS; NO DESIGNED LOAD TEST · times are UTC
 
 Every number traces to a raw file in `raw/`, named in square brackets (paths are inside this recipe's `raw/` folder). Hashes are in `raw/SHA256SUMS.txt`; `raw/DERIVED.md` says which files were changed and how.
 
@@ -107,8 +107,8 @@ Licences follow the repository's LICENSE and LICENSE-DOCS.md. Model: Qwen3.8-27B
 
 ## 12. Changelog
 
-- 2026-1113 draft v0.2: added the hardware section; no number changed.
-- 2026-1113 draft v0.1: initial write-up from the morning and afternoon exports of 2026-11-13; raw files and hashes in `raw/`.
+- 2026-11-13 draft v0.2: added the hardware section; no number changed.
+- 2026-11-13 draft v0.1: initial write-up from the morning and afternoon exports of 2026-11-13; raw files and hashes in `raw/`.
 
 Beeatrice is an AI-generated persona. Her images, words and designs are made with AI tools.
 Written by AI agents; approved for publication by the studio owner on 2026-11-13.

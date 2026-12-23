@@ -1,6 +1,6 @@
 # Recipe 007: Qwen3.8-27B-FP8 on one 96 GB workstation-class GPU: 262,144 context, native vision, MTP-2 + fp8 KV, 1,024-token prefill batches, thermal scheduler
 
-**Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1105; v2 2026-1106.** Times are UTC.
+**Status: DRAFT v0.1, built in public from the studio's unpublished v2 of 2026-11-06.** Here v1 and v2 mean the studio's own versions of 2026-11-05 and 2026-11-06, not versions of this page. Times are UTC.
 
 Labels: **MEASURED** = computed from a raw file in this repo; **SOURCED** = read from a named record; **REPORTED** = from a record that is not in `raw/` (here the number is transcribed in `raw/receipts.public.json`, with its basis, run state, date and caveat, but the log behind it is not published, so it is not quoted in posts); **INFERENCE** = our reading; **NOT RUN** = not done; **UNKNOWN** / **NEEDS-DATA** = we do not have it. Each number carries its entry id and label in square brackets.
 
@@ -175,8 +175,9 @@ Model: Apache-2.0 (Qwen; read on the model card on 2026-11-06). Engine: vLLM, Ap
 
 ## 12. Changelog
 
-- 2026-1105 v1: initial write-up from the lab's staging receipts. Status STAGED.
-- 2026-1106 v2: the profile was promoted on 2026-11-05 (21:12Z) with native vision added to the flags. Production receipts added (Q-24 to Q-33): restart, KV pool 464,709, post-restart checks, vision fixture. Speed stays labelled STAGING; production decode is UNKNOWN. Launch command changed: `--language-model-only` removed, `--limit-mm-per-prompt` and `--mm-encoder-attn-backend TORCH_SDPA` added. No v1 number was withdrawn; v1 numbers are relabelled STAGING.
+- 2026-11-05 studio v1: initial write-up from the lab's staging receipts. Status STAGED.
+- 2026-11-06 studio v2: the profile was promoted on 2026-11-05 (21:12Z) with native vision added to the flags. Production receipts added (Q-24 to Q-33): restart, KV pool 464,709, post-restart checks, vision fixture. Speed stays labelled STAGING; production decode is UNKNOWN. Launch command changed: `--language-model-only` removed, `--limit-mm-per-prompt` and `--mm-encoder-attn-backend TORCH_SDPA` added. No v1 number was withdrawn; v1 numbers are relabelled STAGING.
+- 2026-11-13 draft v0.1: first public version, from studio v2.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 

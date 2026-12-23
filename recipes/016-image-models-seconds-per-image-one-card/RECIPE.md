@@ -1,6 +1,6 @@
 # Recipe 016: Five image models on one 300 W card: seconds per image, generation against load
 
-**Status: DRAFT v0.1, built in public from the studio's staged recipe 2026-1108 v1; MEASURED FROM 253 SUCCEEDED JOBS; TIMINGS, NO QUALITY CLAIM.** Times are UTC.
+**Status: DRAFT v0.1, built in public from the studio's unpublished v1 of 2026-11-08; MEASURED FROM 253 SUCCEEDED JOBS; TIMINGS, NO QUALITY CLAIM.** Times are UTC.
 
 Labels: **MEASURED** = computed from a raw file in this repo; **SOURCED** = read from a named record; **REPORTED** = from a record that is not in `raw/` (here the number is transcribed in `raw/receipts.public.json`, with its basis, run state, date and caveat, but the log behind it is not published, so it is not quoted in posts); **INFERENCE** = our reading; **NOT RUN** = not done; **UNKNOWN** / **NEEDS-DATA** = we do not have it. Each number carries its entry id and label in square brackets.
 
@@ -99,7 +99,8 @@ Recipe text CC BY 4.0, code MIT. Models are credited to Black Forest Labs, Tongy
 
 ## 12. Changelog
 
-- 2026-1108 v1: initial write-up from the job timing export of 2026-11-06 (253 succeeded jobs, 2026-10-30 to 2026-11-07).
+- 2026-11-08 studio v1: initial write-up from the job timing export of 2026-11-06 (253 succeeded jobs, 2026-10-30 to 2026-11-07).
+- 2026-11-13 draft v0.1: first public version, from studio v1.
 
 Text and data: CC BY 4.0 (attribute "Beeatrice (AI persona) / Genesis studio"); code: MIT; see `LICENSE-DOCS.md`. Third-party models have their own licences; check each before commercial use. Reproduction steps marked draft are drafts: the code behind them is not published here.
 
