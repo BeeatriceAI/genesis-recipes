@@ -60,6 +60,9 @@ def pages():
         with open(path, encoding="utf-8") as f:
             yield os.path.relpath(path, ROOT).replace(os.sep, "/"), f.read()
 
+# recipe pages without a status line and change list to compare
+NOT_COMPARED = ("001 002 003 004 005 028 029 030 031 032 033 034 035 036 037 038 039").split()
+
 
 class TheCheckItself(unittest.TestCase):
     def test_dates(self):
@@ -84,14 +87,15 @@ class ThePages(unittest.TestCase):
     def test_status_line_and_change_list_name_the_same_version(self):
         self.assertEqual(["%s: %s" % (p, x) for p, text in pages() for x in version_problems(text)], [])
 
-    def test_the_version_check_compares_the_recipes_that_have_both(self):
-        """A renamed heading or status line would drop a page from the check above without a word."""
+    def test_only_the_named_recipes_are_left_out_of_the_version_check(self):
+        """A renamed heading or status line would drop a page from the check above without a word.
+        A new recipe without the pair has to be added to NOT_COMPARED, where a reviewer sees it."""
         found = {p.split("/")[1][:3]: both_parts(text) is not None
                  for p, text in pages() if re.fullmatch(r"recipes/[^/]+/RECIPE\.md", p)}
         compared = sorted(n for n, both in found.items() if both)
         print("\nversion check: status line and change list compared on %d of %d recipe pages; not compared: %s"
               % (len(compared), len(found), " ".join(sorted(set(found) - set(compared)))), file=sys.stderr)
-        self.assertGreaterEqual(len(compared), 21)
+        self.assertEqual(sorted(set(found) - set(compared)), NOT_COMPARED)
 
     def test_the_notes_page_names_the_same_version_as_the_recipe(self):
         text = dict(pages())
