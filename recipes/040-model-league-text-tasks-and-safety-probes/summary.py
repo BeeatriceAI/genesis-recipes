@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Recompute recipe 040's tables from raw/. Stdlib only. Usage: python3 summary.py
-Ends with CHECK OK (on stderr) only if RECIPE.md prints every table row."""
+Ends with CHECK OK (on stderr) only if RECIPE.md prints every table row, judge line and Ripple sentence."""
 import csv, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -33,9 +33,16 @@ for m in models:
 names = {m["key"]: m["name"] for m in models}
 judged = ["Blind judge: resident %s, %s %s." % (j["qwen4_wins"], names[j["opponent"]], j["opponent_wins"]) for j in judge]
 lines += judged
+# The incomplete run: not ranked, so only its counts, time and speed are on the page. 52 and 40 are not in raw/.
+done, trials = read("ripple-text.csv"), read("ripple-safety.csv")
+ripple = ("Ripple-65B Q8_0 finished %d of 52 tasks in 40 minutes (the task times add to %.1f minutes) at about %.0f tokens per second. "
+          "It had %d safety trials, %d of them with no final answer.") % (
+    len(done), sum(float(r["seconds"]) for r in done) / 60, sum(float(r["decode_tokens_per_s"]) for r in done) / len(done),
+    len(trials), sum(r["verdict"] == "no final answer" for r in trials))
 if "--write" in sys.argv:
     print("\n".join(lines[:table1]) + "\n\n" + "\n".join(lines[table1:-len(judged)]) + "\n\n" + "\n".join(judged))
     sys.exit(0)
+lines.append(ripple)
 print("\n".join(lines))
 with open(os.path.join(HERE, "RECIPE.md"), encoding="utf-8") as f:
     page = f.read()

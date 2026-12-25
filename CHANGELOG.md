@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Added recipe 040: Model league: text tasks and safety probes on one two-GPU machine.
+- Fixed: the script of recipe 040 did not read its two Ripple raw files, so the figures from that unfinished run could not fail the check. It now does, and the page adds the sum of the task times (39.4 minutes). The number of tasks in the run (52) and the 40 minutes are still not in `raw/`. The recompute test now takes every recipe that has a script; its list had stopped at 039.
 - The test for draft versions now names the 17 recipe pages it does not compare, instead of requiring at least 21 compared ones. Before, one page could drop out unnoticed when another joined.
 - Corrected 36 dates in 19 recipes (006 to 011, 013 to 017, 020 to 027), where the hyphen between month and day was missing. That is the studio's own stamp, YYYY-MMDD, and it now has the usual form, for example 2026-11-13. The days are the same, and no measured number changed. The same stamp is also in the `version` field of 19 raw receipts (18 recipes and `raw/week4-20261121`), so 55 places in 38 files in all. Those 19 files are unchanged: each is listed with its SHA-256, and a change now could look like a change to the evidence.
 - Corrected the version in the change lists of recipes 020 to 027: they said v1, the status line and the notes page said draft v0.1, and there was never a second version. It is draft v0.1. In 007 to 011 and 013 to 017, v1 and v2 are the studio's own unpublished versions; the pages now say so, and list the public draft v0.1 of 2026-11-13.

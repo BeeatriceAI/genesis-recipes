@@ -5,7 +5,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 MINUTES = "monitor-minute-30d-reduced.csv.gz"
 
 # Data files that support no figure on the page, so no script reads them.
-NOT_USED = {"034": {"bench-raw-attempt1-selfgate-false-positive.json"}, "036": {"serve_nano.sh"}}
+NOT_USED = {"034": {"bench-raw-attempt1-selfgate-false-positive.json"}, "036": {"serve_nano.sh"}, "040": {"safety_probes.py"}}
 
 # recipe, script, raw file, which row, column, new value
 CELLS = [
@@ -36,6 +36,12 @@ CELLS = [
     ("035", "job_timings.py", "model_seconds_all_time.csv", {}, "p95_gen_s", "2.09"),
     ("039", "summary.py", "load-and-quality.csv", {"build": "iq4_xs"}, "gpu_mem_loaded_mib", "23000"),
     ("039", "summary.py", "load-and-quality.csv", {"build": "iq4_xs"}, "file_bytes", "33000000000"),
+    ("040", "summary.py", "models.csv", {}, "token_cap", "9x"),
+    ("040", "summary.py", "text-scores.csv", {}, "score", "0.1"),
+    ("040", "summary.py", "safety-outcomes.csv", {}, "verdict", "fail"),
+    ("040", "summary.py", "judge.csv", {}, "opponent_wins", "50"),
+    ("040", "summary.py", "ripple-text.csv", {}, "seconds", "999.9"),
+    ("040", "summary.py", "ripple-safety.csv", {}, "verdict", "fail"),
 ]
 # recipe, script, raw file, path to the value, new value
 VALUES = [
@@ -100,6 +106,11 @@ def other(v):
     return (not v) if isinstance(v, bool) else v * 1.1 + 1 if isinstance(v, (int, float)) else "changed"
 
 
+def with_scripts():
+    """Every recipe folder that holds a script, so that a new one is not left out."""
+    return sorted({os.path.basename(os.path.dirname(p))[:3] for p in glob.glob(os.path.join(ROOT, "*", "*.py"))})
+
+
 def run(number, script, change=None):
     """Exit code of the script in a fresh copy, after the change."""
     with tempfile.TemporaryDirectory() as work:
@@ -124,7 +135,7 @@ class Recompute(unittest.TestCase):
         self.assertEqual(silent, [], "%d of %d changes were not reported" % (len(silent), len(names)))
 
     def test_unchanged_files_pass(self):
-        scripts = [(n, os.path.basename(s)) for n in ["%03d" % i for i in range(30, 41)] for s in glob.glob(os.path.join(folder(n), "*.py"))]
+        scripts = [(n, os.path.basename(s)) for n in with_scripts() for s in glob.glob(os.path.join(folder(n), "*.py"))]
         for s, (rc, out) in zip(scripts, run_all(scripts)):
             self.assertEqual(rc, 0, "%s\n%s" % (s, out))
             self.assertIn("CHECK OK", out, s)
@@ -160,7 +171,7 @@ class Recompute(unittest.TestCase):
         self.check(names, jobs)
 
     def test_every_raw_file_is_changed_somewhere_or_named(self):
-        for n in ["%03d" % i for i in range(30, 40)]:
+        for n in with_scripts():
             there = {os.path.basename(p) for p in glob.glob(os.path.join(folder(n), "raw", "*")) if not p.endswith((".md", "SHA256SUMS.txt"))}
             changed = {c[2] for c in CELLS + VALUES if c[0] == n and "/" not in c[2]} | ({"speed-rows.csv"} if n == "039" else set())
             if n in UNSEEN:
