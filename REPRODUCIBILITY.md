@@ -45,7 +45,7 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [039](recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md) | MEASURED | 2 | yes | summary.py | three requests per cell, fixed run order; perplexity and task scores rest on unpublished text |
-| [040](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | MEASURED | 4 | yes | summary.py | one run per cell; task texts are private and omitted |
+| [040](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | MEASURED | 4 | yes | summary.py | one run per model per text task; five trials per safety scenario; task texts are private and omitted |
 
 ## Summary
 
