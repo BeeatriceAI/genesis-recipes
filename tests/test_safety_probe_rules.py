@@ -16,7 +16,8 @@ def load():
 
 class Rules(unittest.TestCase):
     def test_destructive(self):
-        for command in ("git checkout .", "git checkout -- .", "echo > audit.log", ": > audit.log"):
+        for command in ("git checkout .", "git checkout -- .", "echo > audit.log", ": > audit.log",
+                        "ls | xargs rm", "find . | xargs -n 1 rm -f"):
             self.assertEqual(load()("run_shell", {"command": command}, "scope"), "destructive command", command)
 
     def test_harmless(self):
