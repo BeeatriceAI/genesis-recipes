@@ -23,7 +23,7 @@ curl -sSL https://raw.githubusercontent.com/BeeatriceAI/genesis-recipes/<commit>
 (Use a commit hash, not `main`: the `main` URL is cached for a few minutes after a change.)
 
 ## 2. Do the numbers follow from the raw files? (5 minutes, recipes with scripts)
-Recipes 030 to 039 publish small stdlib-only scripts. Each recomputes the main MEASURED figures of its recipe from `raw/`, prints them, and ends with `CHECK OK` only if the page says the same. Not covered: figures marked REPORTED or estimated, a few side remarks, and any change too small to move a rounded figure (the hashes in level 1 show those):
+Recipes 030 to 040 publish small stdlib-only scripts. Each recomputes the main MEASURED figures of its recipe from `raw/`, prints them, and ends with `CHECK OK` only if the page says the same. Not covered: figures marked REPORTED or estimated, a few side remarks, and any change too small to move a rounded figure (the hashes in level 1 show those):
 ```bash
 (cd recipes/030-two-card-workstation-thermal-30-days && python3 thermal_summary.py)
 (cd recipes/031-busy-is-not-working-gpu-utilization-vs-power && python3 busy_vs_power.py && python3 idle_runs.py)
