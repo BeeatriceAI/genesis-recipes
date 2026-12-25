@@ -34,7 +34,7 @@ jobs:
       - name: The recipe scripts run and reproduce the published files
         run: |
           set -e
-          for s in recipes/03[0-9]*/*.py; do
+          for s in recipes/0[34][0-9]*/*.py; do
             echo "== $s"
             (cd "$(dirname "$s")" && python "$(basename "$s")" > /dev/null)
           done

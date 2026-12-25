@@ -124,7 +124,7 @@ class Recompute(unittest.TestCase):
         self.assertEqual(silent, [], "%d of %d changes were not reported" % (len(silent), len(names)))
 
     def test_unchanged_files_pass(self):
-        scripts = [(n, os.path.basename(s)) for n in ["%03d" % i for i in range(30, 40)] for s in glob.glob(os.path.join(folder(n), "*.py"))]
+        scripts = [(n, os.path.basename(s)) for n in ["%03d" % i for i in range(30, 41)] for s in glob.glob(os.path.join(folder(n), "*.py"))]
         for s, (rc, out) in zip(scripts, run_all(scripts)):
             self.assertEqual(rc, 0, "%s\n%s" % (s, out))
             self.assertIn("CHECK OK", out, s)

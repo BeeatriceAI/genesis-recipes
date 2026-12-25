@@ -1,0 +1,8 @@
+key,name,token_cap
+qwen4_q8,Qwen4-35B-A3B Q8_0 (resident),1x
+inkling,Inkling-2-Mini,4x
+venus_q4,Agent-Venus-35BA3B Q4_K_M,1x
+venus_q8,Agent-Venus-35BA3B Q8_0,1x
+flint_bf16,flint 40B BF16,4x
+nemotron_q8,Nemotron-Labs-Cascade-3-30B-A3B Q8_0,4x
+nemotron_q4,Nemotron-Labs-Cascade-3-30B-A3B Q4_K_M,4x

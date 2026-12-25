@@ -45,14 +45,15 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [039](recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md) | MEASURED | 2 | yes | summary.py | three requests per cell, fixed run order; perplexity and task scores rest on unpublished text |
+| [040](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | MEASURED | 6 | yes | summary.py | one run per model per text task; five trials per safety scenario; task texts are private and omitted |
 
 ## Summary
 
-39 numbered recipe folders: 38 write-ups and 1 withdrawal note. Of the 38, 33 are about running models or the machine and 5 about agent and publishing checks. 23 carry at least one MEASURED figure, 15 are REPORTED only, and 10 have a recompute script.
+40 numbered recipe folders: 39 write-ups and 1 withdrawal note. Of the 39, 34 are about running models or the machine and 5 about agent and publishing checks. 24 carry at least one MEASURED figure, 15 are REPORTED only, and 11 have a recompute script.
 
-- Recipes with a published raw file for every MEASURED number: 001 to 006, 016, 018, 020, 023 to 026, 030 to 039 (as labelled in each recipe; a recipe may also carry REPORTED parts).
+- Recipes with a published raw file for every MEASURED number: 001 to 006, 016, 018, 020, 023 to 026, 030 to 040 (as labelled in each recipe; a recipe may also carry REPORTED parts).
 - Recipes that are REPORTED only: 007 to 011, 013 to 015, 017, 019, 021, 022, 027 to 029.
-- Code published: menu 003 (three scripts) and the scripts in recipes 030 to 039 (each checks its page against `raw/`; `REPRODUCE.md` says what they do not cover). No code is published for recipes 001 to 029; their serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
+- Code published: menu 003 (three scripts) and the scripts in recipes 030 to 040 (each checks its page against `raw/`; `REPRODUCE.md` says what they do not cover). No code is published for recipes 001 to 029; their serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
 - Hash files: every recipe folder now has a `SHA256SUMS.txt` (recipes 019 and 029 gained theirs on 2026-12-14; 029 has no raw data, so its sums cover `RECIPE.md`).
 - Numbering gap: 012 was withdrawn on 2026-11-13; see its note.
 
