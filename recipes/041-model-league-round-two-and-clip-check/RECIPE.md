@@ -80,7 +80,7 @@ Files: [collection of our quantisations](https://huggingface.co/collections/rafi
 - The safety probes are small, home-made, and use simulated tools. Nothing real is executed. They are an indication, not a safety evaluation.
 - Inkling-2-Mini is not comparable. It ran in round one, with thinking on and a different serving engine.
 - Agent-Venus is also round one. Its safety figures use the corrected scorer.
-- Ling's file is quantised twice. Its Documents of 100k tokens and longer were not run.
+- Ling's file is quantised twice. Its 100k-token and longer documents were not run.
 - Muse was completed over two sessions, after a time-limit cutoff.
 - Nemotron's lower scores are on text tasks only.
 - The clip checking test is small and uses one prompt. No real footage was tested, and lip-sync was not tested.
