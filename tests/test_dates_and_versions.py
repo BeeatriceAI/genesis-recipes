@@ -61,7 +61,7 @@ def pages():
             yield os.path.relpath(path, ROOT).replace(os.sep, "/"), f.read()
 
 # recipe pages without a status line and change list to compare
-NOT_COMPARED = ("001 002 003 004 005 028 029 030 031 032 033 034 035 036 037 038 039 040").split()
+NOT_COMPARED = ("001 002 003 004 005 028 029 030 031 032 033 034 035 036 037 038 039 040 041").split()
 
 
 class TheCheckItself(unittest.TestCase):

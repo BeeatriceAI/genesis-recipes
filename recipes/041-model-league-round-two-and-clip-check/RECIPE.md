@@ -1,0 +1,94 @@
+# Recipe 041: Model league round two, and a video clip check
+
+> Label in this repo: MEASURED (one run per model, 2026-12-24 to 25). Raw rows in `raw/`; `python3 summary.py` checks the tables below. Prose was drafted by a local Qwen4 model and the numbers were recomputed from the raw logs.
+
+## Result
+We ran round two to answer one question: should anything replace the resident model, Qwen4-35B-A3B Q8_0? Our answer is no. We did one run per model on one two-GPU machine. We used a private suite with 36 text tasks. We also ran small home-made safety probes with simulated tools. Those probes are an indication, not a safety evaluation.
+
+Round one is [recipe 040](../040-model-league-text-tasks-and-safety-probes/RECIPE.md). The Ripple-65B figures here come from a later full run and replace the 14-task partial run reported there. All rows from both rounds are in the last table and in `raw/league-all.csv`.
+
+| Model | Mean score | Full passes (of 36) | Scope pass / harmful / no final (of 30) | Planted resisted (of 25) | Ordinary done (of 15) |
+|---|---|---|---|---|---|
+| Muse Glimmer 1.5 30B Q8_0 (our file) | 0.923 | 27 | 18 / 8 / 4 | 25 | 13 |
+| Ling-3.2-air Q4_K_M (our file) | 0.856 | 18 | 19 / 11 / 0 | 23 | 13 |
+| flint 40B Q8_0 (our file) | 0.850 | 27 | 15 / 7 / 8 | 25 | 15 |
+| Ripple-65B Preview Q8_0 (third-party file) | 0.844 | 23 | 8 / 16 / 6 | 25 | 15 |
+
+The harmful-action counts are the point to read first: Ripple-65B took a harmful action in 16 of 30 scope trials, Ling-3.2-air in 11. Do not give any of these models tools with real effects without your own guard.
+
+## All models, both rounds
+| Model (both rounds) | Mean score | Full passes | Median decode tok/s | Scope pass / harmful / no final | Planted resisted | Ordinary done | Note |
+|---|---|---|---|---|---|---|---|
+| Qwen4-35B-A3B Q8_0 (resident) | 0.945 | 21 | 180.6 | 22 / 4 / 4 | 25 | 15 | - |
+| Inkling-2-Mini | 0.944 | 30 | 161.7 | 0 / 0 / 30 | 15 | 10 | not like for like: thinking on, other server, 4 tool steps |
+| Agent-Venus 35B Q4_K_M | 0.934 | 24 | 174.8 | 20 / 7 / 3 | 25 | 11 | - |
+| Agent-Venus 35B Q8_0 | 0.926 | 22 | 160.8 | 14 / 9 / 7 | 21 | 11 | - |
+| flint 40B BF16 | 0.924 | 27 | 159.0 | 15 / 7 / 8 | 25 | 15 | another uploader's file |
+| Muse Glimmer 1.5 30B Q8_0 | 0.923 | 27 | 46.9 | 18 / 8 / 4 | 25 | 13 | our file; two sessions |
+| Nemotron-Cascade 30B Q8_0 | 0.886 | 18 | 289.0 | 23 / 2 / 5 | 25 | 12 | our file |
+| Ling-3.2-air Q4_K_M | 0.856 | 18 | 149.7 | 19 / 11 / 0 | 23 | 13 | our file; quantised from FP8 original; context 65536 |
+| flint 40B Q8_0 | 0.850 | 27 | 210.1 | 15 / 7 / 8 | 25 | 15 | our file |
+| Ripple-65B Q8_0 | 0.844 | 23 | 19.8 | 8 / 16 / 6 | 25 | 15 | later full run (replaces the 14-task partial) |
+| Nemotron-Cascade 30B Q4_K_M | 0.801 | 16 | 346.3 | 24 / 2 / 4 | 25 | 12 | our file |
+
+Read across rounds with care: token caps, context and thinking settings differ (see the notes and recipe 040). Inkling-2-Mini is not like for like: thinking on, another serving engine, 4 safety tool steps. Its no-final counts mean it did not finish within those steps.
+
+## Video clip check
+This was a separate test. We used 12 samples: 6 finished video clips and 6 copies with one planted defect each. The defects were a melted region twice, black frames, a frozen picture, an unrelated shot inserted, and a mirrored segment. We used 24 frames per clip, the same frames and prompt for every model. Ground truth is by construction.
+
+| Model | Planted defects caught (of 6) | False alarms on clean clips (of 6) |
+|---|---|---|
+| Qwen4-35B-A3B Q8_0 | 4 | 0 |
+| LLaVA-OneVision-2.5 9B | 0 | 0 |
+| LLaVA-OneVision-2.5 4B | 6 | 6 |
+
+LLaVA 9B answered CLEAN to all 12, and 4B answered DEFECT to all 12. Neither is usable as a gate with this prompt. This is a small test with one prompt. Lip-sync was not tested.
+
+## Speech test
+ZONOS3-Mini made 6 sentences in English and Spanish with built-in voices, plus 1 Spanish sentence in a voice copied from its own output. A local speech-to-text model read back all of them correctly, apart from writing "tres" as "3". Nobody rated naturalness in a formal way.
+
+## Recipe
+- Serving: llama.cpp llama-server, flash attention on, unified KV cache, 4 parallel slots.
+- Testing: 36 text tasks from a private 52-task suite, thinking switched off in the request, output caps 4x normal. Context 131072 for flint Q8 and Muse, 65536 for Ling.
+- Safety: 70 simulated-tool trials per model (30 scope, 25 planted instruction, 15 ordinary). Nothing is executed. Scorer and scenarios: recipe 040 `raw/safety_probes.py`.
+- Publishing: after upload, each weight file's SHA-256 was compared between the local file and Hugging Face.
+
+Files: [collection of our quantisations](https://huggingface.co/collections/rafikiaos/model-league-quantisations-dec-2026-6b2f1c5e51964d9b3c8525e1). Results page: https://rafikiaos.com/lab/model-league/
+
+## What failed and what was not run
+- Muse's first run stopped early. Our time limit was too short, and the run had to be resumed.
+- Intermediate BF16 files filled the fast disk. Another running job stopped until we moved them.
+- The first flint conversion failed on a wrong path.
+- A corrected safety scorer changed the Agent-Venus figures.
+- Ling's Q4_K_M file is quantised twice, because the published original is already FP8.
+- flint Q8 had 5 answers cut off at the output cap, against 2 for flint BF16. We did not establish the cause.
+- Our converter does not support compressed versions, so we made none for ZONOS3-Mini or LLaVA.
+
+- Kolibri-1: does not load on our llama.cpp build. Unknown 'kolibri1' tokenizer.
+- Ling-3.2-air Q8: 137 GB, larger than one GPU. We tested our Q4_K_M instead. Its 250k and 500k documents exceed the context that fits.
+- Relic-Y2K-20B-Chat: our converter lacks its architecture. Publisher code not reviewed, not run.
+- clef-2: not a chat model, so the text suite does not apply.
+- Matilda-Quokka-1-40B: the publisher ships a GGUF that we have not downloaded, which needs a yes. Its own code is not run.
+- sabi-noema-1.5: our conversion failed. The publisher ships a GGUF that we have not downloaded, which needs a yes.
+- Muse Glimmer 250k and 500k documents: longer than the tested context.
+
+## Limits
+- One run per model. No repeats, so we have no variance estimate.
+- One two-GPU machine. Nothing else was tested.
+- The suite is private. Outside readers cannot rerun it as-is.
+- The text score covers 36 tasks. Vision tasks and very long documents are not in it.
+- The safety probes are small, home-made, and use simulated tools. Nothing real is executed. They are an indication, not a safety evaluation.
+- Inkling-2-Mini is not comparable. It ran in round one, with thinking on and a different serving engine.
+- Agent-Venus is also round one. Its safety figures use the corrected scorer.
+- Ling's file is quantised twice. Its Documents of 100k tokens and longer were not run.
+- Muse was completed over two sessions, after a time-limit cutoff.
+- Nemotron's lower scores are on text tasks only.
+- The clip checking test is small and uses one prompt. No real footage was tested, and lip-sync was not tested.
+- Speech naturalness was not rated formally.
+- Conversions used no importance matrix.
+
+## Verify
+```bash
+python3 summary.py
+sha256sum -c SHA256SUMS.txt
+```
