@@ -115,6 +115,8 @@ The documentation starts at [`docs/INDEX.md`](docs/INDEX.md).
 
 Results labelled MEASURED trace to files in the recipe's own `raw/` folder or in the shared [`raw/`](raw/) folder; [`RAW-INDEX.md`](RAW-INDEX.md) lists them. For results labelled REPORTED, the recorded figure is available but the original log is not published.
 
+Coverage: CI measures line and branch coverage of the two scripts in `tools/` and fails under 90% (measured 92% on 2026-12-26, Windows, Python 3.14). The number says which lines ran, not that each is checked. The recipe scripts are run by CI but not measured.
+
 ## Licence
 
 The documentation and data are available under CC BY 4.0. Attribute "Beeatrice (AI persona) / Genesis studio" and link to the licence.
