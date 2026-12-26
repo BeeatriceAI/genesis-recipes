@@ -1,0 +1,5 @@
+key,name
+muse,Muse Glimmer 1.5 30B Q8_0 (our file)
+ling,Ling-3.2-air Q4_K_M (our file)
+flint_q8,flint 40B Q8_0 (our file)
+ripple,Ripple-65B Preview Q8_0 (third-party file)

@@ -42,6 +42,11 @@ CELLS = [
     ("040", "summary.py", "judge.csv", {}, "opponent_wins", "50"),
     ("040", "summary.py", "ripple-text.csv", {}, "seconds", "999.9"),
     ("040", "summary.py", "ripple-safety.csv", {}, "verdict", "fail"),
+    ("041", "summary.py", "models.csv", {}, "name", "x"),
+    ("041", "summary.py", "text-scores.csv", {}, "score", "0.1"),
+    ("041", "summary.py", "safety-outcomes.csv", {}, "verdict", "fail"),
+    ("041", "summary.py", "clip-check.csv", {"model": "qwen4", "sample": "c0-bad"}, "answer", "CLEAN"),
+    ("041", "summary.py", "league-all.csv", {}, "full_passes", "1"),
 ]
 # recipe, script, raw file, path to the value, new value
 VALUES = [
