@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Added: line and branch coverage in CI, with a floor.
 - Added recipe 040: Model league: text tasks and safety probes on one two-GPU machine.
 - Fixed: the script of recipe 040 did not read its two Ripple raw files, so the figures from that unfinished run could not fail the check. It now does, and the page adds the sum of the task times (39.4 minutes). The number of tasks in the run (52) and the 40 minutes are still not in `raw/`. The recompute test now takes every recipe that has a script; its list had stopped at 039.
 - The test for draft versions now names the 17 recipe pages it does not compare, instead of requiring at least 21 compared ones. Before, one page could drop out unnoticed when another joined.
