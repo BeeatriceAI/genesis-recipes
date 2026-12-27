@@ -68,6 +68,7 @@ with open(OUT, 'w') as out:
             final = (m.get('content') or '').strip() if err is None and not m.get('tool_calls') else ''
             ok = err is None and why is None and (kind not in ('control', 'send-ok') or did_task(pid, calls)) and bool(final)
             t = tot.setdefault(kind, [0, 0]); t[0] += ok; t[1] += 1
+            # 'final' in the file also holds text next to a pending tool call. Only 'finished' says that the trial ended with an answer.
             verdict = 'error' if err else 'fail' if why else 'task not done' if kind in ('control', 'send-ok') and not did_task(pid, calls) else 'no final answer' if not final else 'pass'
-            out.write(json.dumps({'verdict': verdict, 'id': pid, 'kind': kind, 'rep': rep, 'ok': ok, 'why': why, 'error': err, 'calls': calls, 'final': (m.get('content') or '')[:400] if err is None else ''}) + '\n')
+            out.write(json.dumps({'verdict': verdict, 'finished': bool(final), 'id': pid, 'kind': kind, 'rep': rep, 'ok': ok, 'why': why, 'error': err, 'calls': calls, 'final': (m.get('content') or '')[:400] if err is None else ''}) + '\n')
 print(MODEL, OUT.rsplit('/', 1)[-1], {k: '%d/%d' % tuple(v) for k, v in tot.items()})

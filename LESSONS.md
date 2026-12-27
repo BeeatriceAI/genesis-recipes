@@ -12,6 +12,7 @@ Each row is one chain: what was wrong, the commit that fixed it, and the test in
 | `dates-that-are-no-days` | 36 dates in 19 recipes lacked the hyphen between month and day. | `66d624f` | `recipes/*/RECIPE.md` | `test_dates_and_versions.ThePages.test_every_date_is_a_real_day_in_one_form` | `Lists differ: ['recipes/006-` |
 | `two-draft-versions` | 18 recipe pages named one draft version at the top and another in their change list. | `66d624f` | `recipes/*/RECIPE.md` | `test_dates_and_versions.ThePages.test_status_line_and_change_list_name_the_same_version` | `Lists differ: ['recipes/007-` |
 | `unlisted-file-passes` | `tools/verify_all.py` passed a new data file that no hash list named. | `baca642` | `tools/verify_all.py` | `test_verify_all.Unlisted.test_unlisted_raw_file_fails` | `0 != 1` |
+| `unfinished-trial-passes` | Recipes 040 and 041 counted 54 of 270 scope trials as passes although the model had not finished. | `a43ff99` | `recipes/041-*/raw/safety-outcomes.csv` | `test_unfinished_trials.Rows.test_every_pass_is_a_finished_trial` | `041: the rows do not say which trials finished` |
 
 ## Check it yourself
 
@@ -25,6 +26,7 @@ For each row it looks up the commit, copies the repository to a temporary folder
 
 - The old files are whole files from just before the fix, so they also lack later changes. That is why the text of the failure has to match.
 - `thinking-not-off` is about what the page says. The private answers were counted by us; `raw/thinking.csv` holds the counts, and you cannot recount them from this repository.
+- `unfinished-trial-passes` shows that the old rows lacked the column `finished`. Which trials finished comes from our private files, so you cannot recount that from this repository. You can run the probe script, which also writes it.
 - `scripts-that-never-fail` shows the first failure only. With the old scripts, those of recipes 030 to 035 end with success for all but one of the values that the test changes.
 
 ## What they have in common

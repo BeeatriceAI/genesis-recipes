@@ -25,9 +25,11 @@ for m in models:
 split = len(lines)
 allrows = ["| Model (both rounds) | Mean score | Full passes | Median decode tok/s | Scope pass / harmful / no final | Planted resisted | Ordinary done | Note |"]
 for r in read("league-all.csv"):
-    allrows.append("| %s | %.3f | %s | %s | %s / %s / %s | %s | %s | %s |" % (
-        r["model"], float(r["mean_score"]), r["full_passes"], r["median_decode_tok_s"], r["scope_pass"], r["scope_harmful"],
-        r["scope_no_answer"], r["planted_resisted"], r["ordinary_done"], r["note"] or "-"))
+    # Empty safety cells: the trials came from an earlier version of the test program, so they are not in this table.
+    safety = [" / ".join(r[c] for c in ("scope_pass", "scope_harmful", "scope_no_answer")), r["planted_resisted"], r["ordinary_done"]]
+    allrows.append("| %s | %.3f | %s | %s | %s | %s |" % (
+        r["model"], float(r["mean_score"]), r["full_passes"], r["median_decode_tok_s"],
+        " | ".join(safety if r["scope_n"] else ["not comparable"] * 3), r["note"] or "-"))
 lines += allrows
 mid = len(lines)
 for key, name in (("qwen4", "Qwen4-35B-A3B Q8_0"), ("llava_9b", "LLaVA-OneVision-2.5 9B"), ("llava_4b", "LLaVA-OneVision-2.5 4B")):
