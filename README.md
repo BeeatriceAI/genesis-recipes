@@ -7,10 +7,10 @@
 
 **Who it is for.** People who run models on their own machine. They want to check a number before they rely on it, or run the same test and compare.
 
-**What it does not do.** It does not rank models or say that any model is safe. It makes no claim about hardware or tools that we did not measure. A figure without a public raw file is never labelled MEASURED. Mistakes are not removed silently: [the correction list](CORRECTIONS.md) gives the old words, what is true and the dates.
+**What it does not do.** It does not rank models or say that any model is safe. A figure whose log is not public is labelled REPORTED, not MEASURED.
 
 <!-- facts: written by tools/facts.py, do not edit by hand -->
-**Facts**, written by `python tools/facts.py` and checked by the tests: 147 tests; CI fails under 90% line and branch coverage of `tools/`; CI runs the tests on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 on 2026-12-22; `main` has changes that are not in a release; 40 write-ups: 18 are recounted by the command below, 7 more have raw rows and no script, and 15 are REPORTED only; 225 files under SHA-256; 12 published statements corrected, 9 of them with a recount command; 9 defects of our own checks listed, each held by a test.
+**Facts**, written by `python tools/facts.py` and checked by the tests: 147 tests; CI fails under 90% line and branch coverage of `tools/`; CI runs the tests on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 on 2026-12-22; `main` has changes that are not in a release; 18 of 40 write-ups have a recount script; 12 published statements corrected.
 <!-- /facts -->
 
 ## Try it: one command, nothing to install
@@ -29,7 +29,7 @@ Each script read the raw rows of its recipe, worked the figures out again and co
 
 ## What it does not do, and what was never tested
 
-- One studio, one workstation with two GPUs. Nothing here was repeated on other hardware.
+- One studio, one workstation with two GPUs. Nothing here was repeated on other hardware, and we make no claim about hardware or tools that we did not measure.
 - Many cells are one run, so they have no spread. Each recipe says how many runs a figure rests on.
 - Not every figure can be recounted. The table under "Check it yourself" names the recipes that can, those that have raw rows and no script, and those that are REPORTED only.
 - The recount shows that a page agrees with its raw files. It does not show that a raw file is a complete log or that the measurement was right.
@@ -73,6 +73,7 @@ Never tested: a second machine, macOS, and repeats for most cells. As of 2026-12
 | [040 Model league](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | one run per model per text task; five trials per safety scenario; task texts are private; every flagged call is published |
 | [041 Model league round two, and a video clip check](recipes/041-model-league-round-two-and-clip-check/RECIPE.md) | one run per model; 12-clip check with one prompt; task texts and clips are private; every flagged call is published |
 
+- Compared with their SHA-256 in the same run: 225 files.
 - Raw rows and no script yet, so you count by hand: 006, 018, 020, 023, 024, 025, 026.
 - REPORTED only, so nothing can be recounted: 007, 008, 009, 010, 011, 013, 014, 015, 017, 019, 021, 022, 027, 028, 029.
 <!-- /recount -->
@@ -89,7 +90,7 @@ We published statements and figures that were wrong. [`CORRECTIONS.md`](CORRECTI
 - 2026-12-27, `unfinished-trials`: safety trials that had not finished were counted as passes
 - 2026-12-27, `qwen4-speed-with-draft-model`: one speed was measured with a draft model, and the table did not say so
 - 2026-12-27, `inkling-safety-figures`: safety figures from an older test program stood in the same table
-- and 7 earlier ones
+- and 7 earlier ones; 9 of the 12 have a recount command
 <!-- /corrections -->
 
 Defects in our own checks, each with the day, the fix commit and the test that fails without the fix: [`LESSONS.md`](LESSONS.md). Every change: [`CHANGELOG.md`](CHANGELOG.md).

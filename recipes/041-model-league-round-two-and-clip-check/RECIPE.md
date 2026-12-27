@@ -1,6 +1,6 @@
 # Recipe 041: Model league round two, and a video clip check
 
-> Label in this repo: MEASURED (one run per model, 2026-12-24 to 25). Raw rows in `raw/`; `python summary.py` compares every figure on this page with them, except those under "Not recounted here". Parts of the prose were drafted by a local Qwen4 model and checked against the rows.
+> Label in this repo: MEASURED (one run per model, 2026-12-24 to 25). Raw rows in `raw/`; `python summary.py` compares every figure on this page with them, except those under "Not recounted here", which are REPORTED. Parts of the prose were drafted by a local Qwen4 model and checked against the rows.
 
 **Read this first**
 
@@ -123,7 +123,7 @@ Files: [collection of our quantisations](https://huggingface.co/collections/rafi
 - Ling and Muse did not run the longest documents: they exceed the context that was set.
 
 ## Not recounted here
-These figures rest on private logs or notes. The script compares the speed table with `raw/league-all.csv` and nothing else in this section.
+These figures are REPORTED: they rest on private logs or notes. The script compares the speed table with `raw/league-all.csv` and nothing else in this section.
 
 | Model | Median writing speed, tokens per second |
 | --- | --- |

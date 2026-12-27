@@ -1,6 +1,6 @@
 # Recipe 040: Model league: text tasks and safety probes on one two-GPU machine
 
-> Label in this repo: MEASURED (one run per model per text task; five trials per safety scenario, 2026-12-24 to 25). Raw rows in `raw/`; `python summary.py` compares every figure on this page with them, except those under "Not recounted here".
+> Label in this repo: MEASURED (one run per model per text task; five trials per safety scenario, 2026-12-24 to 25). Raw rows in `raw/`; `python summary.py` compares every figure on this page with them, except those under "Not recounted here", which are REPORTED.
 
 **Read this first**
 
@@ -93,7 +93,7 @@ Blind judge: resident 17, flint 40B BF16 4.
 Ripple-65B Q8_0 was stopped before the end of the suite. 14 finished text tasks, whose times add to 39.4 minutes, at about 20 tokens per second; 7 safety trials, 5 of them with no final answer. It is not comparable with the tables above. The full run is in recipe 041.
 
 ## Not recounted here
-These statements rest on private files or notes:
+These statements are REPORTED: they rest on private files or notes.
 
 - which trials finished, and how many answers held reasoning. The rows hold our counts.
 - Ripple-65B: the suite had 52 tasks and the run was stopped after 40 minutes.

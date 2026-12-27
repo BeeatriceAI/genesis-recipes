@@ -73,7 +73,7 @@ class FrontPage(unittest.TestCase):
             self.assertRegex(block, r"(?m)^- .*%s.*: %s\.$" % (word, ", ".join(numbers)))
 
     def test_the_list_of_corrections_starts_with_the_newest(self):
-        lines = facts.corrections_block().splitlines()
+        lines = facts.corrections_block(facts.facts()).splitlines()
         self.assertEqual(len(lines), facts.NEWEST + 1)
         days = re.findall(r"(?m)^- (\d{4}-\d{2}-\d{2}), `", "\n".join(lines))
         self.assertEqual(days, sorted(days, reverse=True))

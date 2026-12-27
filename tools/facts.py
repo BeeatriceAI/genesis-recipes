@@ -107,10 +107,7 @@ def facts_block(f):
         "**Facts**, written by `python tools/facts.py` and checked by the tests: %(tests)d tests; "
         "CI fails under %(floor)d%% line and branch coverage of `tools/`; CI runs the tests on %(platforms)s; last release %(release)s; " % f
         + ("`main` has changes that are not in a release; " if f["ahead"] else "")
-        + "%(write-ups)d write-ups: %(with scripts)d are recounted by the command below, " % f
-        + "%d more have raw rows and no script, and %d are REPORTED only; " % (len(f["no script"]), len(f["only reported"]))
-        + "%(hashed)d files under SHA-256; %(corrections)d published statements corrected, %(with a command)d of them with a recount command; "
-          "%(lessons)d defects of our own checks listed, each held by a test." % f)
+        + "%(with scripts)d of %(write-ups)d write-ups have a recount script; %(corrections)d published statements corrected." % f)
 
 
 def title(folder):
@@ -129,15 +126,16 @@ def recount_block(f):
         if glob.glob(os.path.join(folder, "*.py")):
             rel = os.path.relpath(folder, ROOT).replace(os.sep, "/")
             lines.append("| [%s %s](%s/RECIPE.md) | %s |" % (n, title(folder), rel, table[n][2]))
-    return "\n".join(lines + ["", "- Raw rows and no script yet, so you count by hand: %s." % ", ".join(f["no script"]),
+    return "\n".join(lines + ["", "- Compared with their SHA-256 in the same run: %d files." % f["hashed"],
+                              "- Raw rows and no script yet, so you count by hand: %s." % ", ".join(f["no script"]),
                               "- REPORTED only, so nothing can be recounted: %s." % ", ".join(f["only reported"])])
 
 
-def corrections_block():
+def corrections_block(f):
     """The newest entries of CORRECTIONS.md: day, id and heading."""
     found = re.findall(r"(?m)^## `([^`]+)`: (.+)$\n(?:.*\n)*?- \*\*Corrected:\*\* (\d{4}-\d{2}-\d{2})", read("CORRECTIONS.md"))
     lines = ["- %s, `%s`: %s" % (day, name, text) for name, text, day in found[:NEWEST]]
-    return "\n".join(lines + ["- and %d earlier ones" % (len(found) - NEWEST)] if len(found) > NEWEST else lines)
+    return "\n".join(lines + ["- and %d earlier ones; %d of the %d have a recount command" % (len(found) - NEWEST, f["with a command"], f["corrections"])] if len(found) > NEWEST else lines)
 
 
 def example_block():
@@ -152,7 +150,7 @@ def example_block():
 
 def blocks():
     f = facts()
-    return {"facts": facts_block(f), "corrections": corrections_block(), "recount": recount_block(f), "example": example_block()}
+    return {"facts": facts_block(f), "corrections": corrections_block(f), "recount": recount_block(f), "example": example_block()}
 
 
 def put(page, name, text):
