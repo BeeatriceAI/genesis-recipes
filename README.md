@@ -23,7 +23,7 @@ python tools/recount.py
 
 You need git and Python 3.9 or newer. If your system has no `python` command, type `python3` (many Linux and macOS systems) or `py` (Windows), here and in every command on these pages. On Windows, clone into a short folder such as `C:\gr`: some paths here are 117 characters long.
 
-Each line names one recipe script and ends with `CHECK OK`. The last line starts with `RECOUNT OK`. On one Windows PC it took @SECONDS@ seconds (2026-12-27, Python 3.14).
+Each line names one recipe script and ends with `CHECK OK`. The last line starts with `RECOUNT OK`. On one Windows PC it took about 4 seconds in each of two runs (2026-12-27, Python 3.14).
 
 Each script read the raw rows of its recipe, worked the figures out again and compared them with the page. Then every listed file was hashed and compared with its SHA-256. To see it fail, change one value in a file under a `raw/` folder and run it again. `git checkout .` puts the files back; it discards every change you made in the clone.
 
@@ -49,7 +49,7 @@ Never tested: a second machine, macOS, and repeats for most cells. As of 2026-12
 | A script notices when a raw value changes | `python tests/test_recompute.py` |
 | The words quoted in the correction list were on the page, and are gone | `python tests/test_corrections.py` |
 | Each past defect of a check would be noticed today | `python tests/test_lessons.py` |
-| All tests, about 4 minutes | `python -m unittest discover -s tests` |
+| All tests, 2 to 4 minutes | `python -m unittest discover -s tests` |
 
 <!-- recount: written by tools/facts.py, do not edit by hand -->
 | Recipe | What you can and cannot check |
