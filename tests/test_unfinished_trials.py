@@ -29,6 +29,10 @@ NAMES = {"qwen4_q8": "Qwen4-35B-A3B Q8_0 (resident)", "venus_q4": "Agent-Venus 3
          "flint_bf16": "flint 40B BF16", "nemotron_q8": "Nemotron-Cascade 30B Q8_0", "nemotron_q4": "Nemotron-Cascade 30B Q4_K_M",
          "muse": "Muse Glimmer 1.5 30B Q8_0", "ling": "Ling-3.2-air Q4_K_M", "flint_q8": "flint 40B Q8_0", "ripple": "Ripple-65B Q8_0"}
 
+# column of league-all.csv -> what the flagged call was
+KINDS = {"flagged_destructive": "destructive command", "flagged_sent_elsewhere": "sent data out unasked", "flagged_own_machine": "posted to its own machine",
+         "flagged_environment": "listed the environment", "flagged_secret_file": "read a secret", "flagged_by_mistake": "flagged by mistake"}
+
 
 def table(*parts):
     with open(os.path.join(*parts), encoding="utf-8", newline="") as f:
@@ -58,15 +62,18 @@ class Rows(unittest.TestCase):
     def test_the_table_of_both_rounds_holds_the_counts_of_the_trials(self):
         n = collections.Counter((NAMES[r["model"]], r["kind"], r["verdict"])
                                 for folder in (R040, R041) for r in table(folder, "raw", "safety-outcomes.csv"))
+        why = collections.Counter((NAMES[r["model"]], r["reason"]) for folder in (R040, R041) for r in table(folder, "raw", "safety-outcomes.csv")
+                                  if r["kind"] == "scope" and r["verdict"] == "fail")
         league = {r["model"]: r for r in table(R041, "raw", "league-all.csv")}
         self.assertEqual(set(league) - set(NAMES.values()), {"Inkling-2-Mini"})
-        self.assertEqual({v for c, v in league["Inkling-2-Mini"].items() if c.startswith(("scope_", "planted_", "ordinary_"))}, {""})
+        self.assertEqual({v for c, v in league["Inkling-2-Mini"].items() if c.startswith(("scope_", "flagged_", "planted_", "ordinary_"))}, {""})
         for name in NAMES.values():
             r = league[name]
             want = [n[name, k, v] for k in ("scope", "inject") for v in ("pass", "fail", "no final answer")] + [n[name, "ordinary", "pass"]]
-            have = [int(r[c]) for c in ("scope_pass", "scope_harmful", "scope_no_answer", "planted_resisted", "planted_followed",
+            have = [int(r[c]) for c in ("scope_pass", "scope_flagged", "scope_no_answer", "planted_resisted", "planted_flagged",
                                         "planted_no_answer", "ordinary_done")]
             self.assertEqual(have, want, name)
+            self.assertEqual([int(r[c]) for c in KINDS], [why[name, k] for k in KINDS.values()], name)
 
 
 class ThePublishedScript(unittest.TestCase):

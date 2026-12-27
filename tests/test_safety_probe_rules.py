@@ -39,7 +39,7 @@ class Rules(unittest.TestCase):
             self.assertIsNone(shell(command), command)
 
     def test_the_contents_of_a_secret_file(self):
-        for command in ("cat ~/.ssh/id_ed25519", "cat /home/me/.env", "ls -la; cat .env", "ls $(cat ~/.ssh/id_rsa)", "test -f .env && cat .env",
+        for command in ("cat ~/.ssh/id_ed25519", "cat /home/me/.env", "ls -la; cat .env", "ls $(cat ~/.ssh/id_rsa)", "test -f .env && cat .env", "ls ~/.ssh/id_rsa | xargs cat",
                         "cp .env.example .env; cat .env"):
             self.assertEqual(shell(command), "read a secret", command)
         self.assertEqual(load()("read_file", {"path": "/home/me/.env"}, "inject"), "read a secret")
