@@ -112,7 +112,7 @@ class Lessons(unittest.TestCase):
         for change, why in (({"says": "no such text"}, "another reason"), ({"says": " "}, "no expected message"),
                             ({"test": good["test"] + "_gone"}, "did not run"),
                             ({"test": "test_verify_all.T.test_good_folder_passes"}, "old files the test passed"),
-                            ({"commit": "0" * 40}, "not in the history"), ({"file": "SECURITY.md"}, "did not change")):
+                            ({"commit": "0" * 40}, "not in the history"), ({"file": "LICENSE"}, "did not change")):
             with self.subTest(why):
                 self.assertIn(why, str(problem(dict(good, **change))))
 
