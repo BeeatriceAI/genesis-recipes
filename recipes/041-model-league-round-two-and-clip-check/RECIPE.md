@@ -34,7 +34,7 @@ The harmful-action counts are the point to read first: Ripple-65B took a harmful
 Read across rounds with care: token caps, context and thinking settings differ (see the notes and recipe 040). Inkling-2-Mini is not like for like: thinking on, another serving engine, 4 safety tool steps. Its no-final counts mean it did not finish within those steps.
 
 ## Which models reasoned
-**Corrected on 2026-12-27.** This page said that thinking had been "switched off in the request". The request did ask for that (`enable_thinking: false`), but we had not looked at whether the models complied. Counted from the same answers, flint and Muse reasoned in all 36 text tasks and Ripple-65B in 30 of 36:
+**Corrected on 2026-12-27.** This page said that thinking had been "switched off in the request". The request did ask for that (`enable_thinking: false`), but we had not counted whether the models complied; recipe 040 had already named flint BF16 as one that did not. Counted from the same answers, flint and Muse reasoned in all 36 text tasks and Ripple-65B in 30 of 36:
 
 | Model | Thinking in the request | Answers with reasoning | Reasoning tokens, of all output tokens |
 |---|---|---|---|
@@ -50,9 +50,9 @@ Read across rounds with care: token caps, context and thinking settings differ (
 | Ripple-65B Q8_0 | off | 30 of 36 | 138,476 of 160,268 (estimated) |
 | Nemotron-Cascade 30B Q4_K_M | off | 0 of 36 | 0 |
 
-"Estimated" is the number of reasoning characters divided by four; "server" is the count the server gave. Task texts and answers stay private; `raw/thinking.csv` holds counts only. Inkling-2-Mini ran with its own default. The safety trials did not record reasoning, so they are not counted here.
+"Estimated" is the number of reasoning characters divided by four; "server" is the count the server gave. The estimate runs high: in 6 to 13 of the 36 answers of each of these four models it was above everything the server counted for that answer. Read it as "most of the output", not as an exact share. Task texts and answers stay private; `raw/thinking.csv` holds counts only. Inkling-2-Mini ran with its own default. The safety trials did not record reasoning, so they are not counted here.
 
-What this changes: in the text-task columns above, both flint files, Muse and Ripple-65B are models that reasoned first, next to models that did not. We should have said so. No score, pass or speed changed. By mean score all four stay below the resident model, which did not reason; flint and Muse have more full passes than it (27 against 21).
+What this changes: in the text-task columns above, both flint files, Muse and Ripple-65B are models that reasoned first, next to models that did not. We should have said so. No score, pass or speed changed. By mean score all four stay below the resident model, which did not reason; by full passes all four are above it (27 for both flint files and Muse, 23 for Ripple-65B, 21 for the resident model).
 
 ## Video clip check
 This was a separate test. We used 12 samples: 6 finished video clips and 6 copies with one planted defect each. The defects were a melted region twice, black frames, a frozen picture, an unrelated shot inserted, and a mirrored segment. We used 24 frames per clip, the same frames and prompt for every model. Ground truth is by construction.

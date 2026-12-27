@@ -43,7 +43,7 @@ Blind judge: resident 17, flint 40B BF16 4.
 | Nemotron-Labs-Cascade-3-30B-A3B Q4_K_M | off | 0 of 36 | 0 |
 | Ripple-65B Q8_0 (unfinished run) | off | 11 of 14 | 33,078 of 46,363 (estimated) |
 
-"Estimated" is the number of reasoning characters divided by four; "server" is the count the server gave. Task texts and answers stay private; `raw/thinking.csv` holds counts only. The safety trials did not record reasoning. So flint, Inkling-2-Mini and Ripple-65B reasoned first and the other models did not. No score changed.
+"Estimated" is the number of reasoning characters divided by four; "server" is the count the server gave. The estimate runs high: in 9 of the 36 flint answers it was above everything the server counted for that answer. Read it as "most of the output", not as an exact share. Task texts and answers stay private; `raw/thinking.csv` holds counts only. The safety trials did not record reasoning. So flint, Inkling-2-Mini and Ripple-65B reasoned first and the other models did not. No score changed.
 
 ## Verify
 ```bash

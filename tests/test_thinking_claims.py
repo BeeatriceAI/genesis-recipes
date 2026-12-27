@@ -7,7 +7,7 @@ answers held reasoning. Two rules for each recipe page:
 - With the file, every row of it is on the page. The page may say "thinking off" only if no answer to a request with
   thinking off held reasoning, and "thinking on" only if some model reasoned in every answer.
 
-Not checked: other wordings ("low effort"), the name of a setting ("the thinking-off setting"), server flags in code blocks, whether the counts are right (the private rows
+Not checked: other wordings ("low effort", "did not think"), the name of a setting ("the thinking-off setting"), server flags in code blocks, whether the counts are right (the private rows
 are not here), and reasoning that a server hides or puts into the answer text."""
 import csv
 import glob
@@ -16,7 +16,7 @@ import re
 import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SAYS = r"(?i)\bthinking (?:mode )?(?:was |is |were )?(?:(?:switched|turned|set) )?(?:to )?%s\b"
+SAYS = r"(?i)\b%s(?:\s+mode)?(?:\s+(?:was|is|were))?(?:\s+(?:switched|turned|set))?(?:\s+to|:)?\s+(?:%s)\b"
 NOT_RECORDED = "whether the model reasoned was not recorded"
 
 
@@ -32,7 +32,7 @@ def row_on_page(r):
 
 def problems(page, rows):
     page = text_of(page)
-    off, on = (re.findall(SAYS % word, page) for word in ("off", "on"))
+    off, on = (re.findall(SAYS % words, page) for words in (("(?:thinking|reasoning)", "off|disabled"), ("thinking", "on|enabled")))
     if rows is None:
         return ["says %r and has no raw/thinking.csv" % s for s in off + on if NOT_RECORDED not in page]
     found = ["not on the page: " + row_on_page(r) for r in rows if row_on_page(r) not in page]
@@ -85,7 +85,8 @@ class TheCheckItself(unittest.TestCase):
         self.assertEqual(len(problems("It ran with thinking on." + line, [quiet])), 1)
         self.assertEqual(problems("Thinking mode off; %s." % NOT_RECORDED, None), [])
         self.assertEqual(problems("```\nthinking off\n```", None), [])
-        for words in ("thinking was set to off", "thinking mode off", "Thinking turned off"):
+        for words in ("thinking was set to off", "thinking mode off", "Thinking turned off", "thinking: off",
+                      "thinking disabled", "reasoning switched off", "thinking switched\noff"):
             self.assertEqual(len(problems(words, None)), 1, words)
 
 
