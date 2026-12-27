@@ -41,7 +41,7 @@ Admission at 85 C, warning at 88 C (margin 3 C), governor pause at 90 C and resu
 ```bash
 cd recipes/030-two-card-workstation-thermal-30-days
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 thermal_summary.py      # prints the figures above and ends with: CHECK OK
+python thermal_summary.py      # prints the figures above and ends with: CHECK OK
 ```
 Chart: `charts/gpu-temperature-daily-30d.svg`, `charts/warning-minutes-by-day.svg` (made by `charts/make_charts.py`).
 

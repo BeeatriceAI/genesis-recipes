@@ -20,7 +20,7 @@ On 2026-11-30 the loop got a **cooldown gate**: before starting a batch it waits
 ```bash
 cd recipes/033-minimax-h3-cooldown-gate-and-guarded-batches
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 cooldown_summary.py     # stdlib only; prints the counts above and ends with CHECK OK
+python cooldown_summary.py     # stdlib only; prints the counts above and ends with CHECK OK
 ```
 Chart: `charts/h3-cooldown-and-batch-results.svg`.
 

@@ -29,5 +29,5 @@ Quality beyond the checks above; a production replacement decision (we kept our 
 
 ## Reproduce
 ```bash
-cd recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/raw && sha256sum -c SHA256SUMS.txt && cd .. && python3 summary.py
+cd recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/raw && sha256sum -c SHA256SUMS.txt && cd .. && python summary.py
 ```

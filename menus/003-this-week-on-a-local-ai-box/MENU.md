@@ -40,7 +40,7 @@ Whether any of the seven dishes changes an outcome for you; wall-socket power; o
 
 ## How to rerun
 
-Clone the repository with `git config core.autocrlf false` (the CSV files use CRLF line endings and hash checks fail if git rewrites them). Then, from this folder:
+Clone the repository. `.gitattributes` keeps every file byte for byte, so no git setting is needed. Then, from this folder:
 
 ```
 python idle_hours.py ../../raw/three-weeks-20261114/gpu_daily_usage_UTC.csv 1 2026-11-07 2026-11-14

@@ -37,8 +37,8 @@ General lesson (INFERENCE from two incidents): alert on idle with queued work an
 ```bash
 cd recipes/031-busy-is-not-working-gpu-utilization-vs-power
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 busy_vs_power.py   # recomputes raw/busy_vs_power_by_gpu.csv and by_day.csv (needs recipe 030's raw file)
-python3 idle_runs.py       # recomputes raw/idle_runs_ge15min.csv and prints the cross-check
+python busy_vs_power.py   # recomputes raw/busy_vs_power_by_gpu.csv and by_day.csv (needs recipe 030's raw file)
+python idle_runs.py       # recomputes raw/idle_runs_ge15min.csv and prints the cross-check
 ```
 Both end with CHECK OK if the derived CSVs come out byte for byte as published and this page prints the same figures.
 

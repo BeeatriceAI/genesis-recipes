@@ -24,5 +24,5 @@ Output quality. With the recipe flags the lettering-OCR check still returned emp
 
 ## Reproduce
 ```bash
-cd recipes/038-inkling-2-mini-vllm-sm120-engine-check/raw && sha256sum -c SHA256SUMS.txt && cd .. && python3 summary.py
+cd recipes/038-inkling-2-mini-vllm-sm120-engine-check/raw && sha256sum -c SHA256SUMS.txt && cd .. && python summary.py
 ```

@@ -27,7 +27,7 @@ When a temperature moves, check in this order: (1) the like-for-like power slice
 ```bash
 cd recipes/032-same-load-temperature-step-and-what-we-cannot-claim
 (cd raw && sha256sum -c SHA256SUMS.txt)
-python3 load_step_hourly.py    # recomputes both files in raw/ (needs recipe 030's raw file); ends with CHECK OK
+python load_step_hourly.py    # recomputes both files in raw/ (needs recipe 030's raw file); ends with CHECK OK
 ```
 Chart: `charts/same-load-temperature-by-day.svg`. Days with few 290 W minutes (n columns in the daily file) are noisy.
 
