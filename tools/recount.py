@@ -66,12 +66,14 @@ def main(argv):
     for line in lines:
         if line.startswith(("MISMATCH", "MISSING", "UNLISTED", "NOTHING CHECKED")):
             print("       " + line)
+    if any(line.startswith("UNLISTED") for line in lines):
+        print("       An UNLISTED file is not one of ours. If you made it, move it out of this folder and run the command again.")
     print("files  " + next((x for x in lines if " files OK" in x), "the hash check printed no result"))
     recipes = len({n for n, _ in todo})
     if failed or p.returncode:
         print("RECOUNT FAILED: %s" % ", ".join(sorted(set(failed)) + (["the hash check"] if p.returncode else [])))
         return 1
-    print("RECOUNT OK: %d script%s in %d recipe%s agreed with the page, and every listed file matches its SHA-256"
+    print("RECOUNT OK: %d script%s in %d recipe%s: the checked figures agree with the page, and every listed file matches its SHA-256"
           % (len(todo), "s" * (len(todo) != 1), recipes, "s" * (recipes != 1)))
     return 0
 

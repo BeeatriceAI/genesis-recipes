@@ -47,7 +47,7 @@ class Recount(unittest.TestCase):
         code, said = self.recount()
         self.assertEqual(code, 0, said)
         self.assertIn("033  cooldown_summary.py    CHECK OK", said)
-        self.assertIn("RECOUNT OK: 1 script in 1 recipe agreed with the page", said.splitlines()[-1])
+        self.assertIn("RECOUNT OK: 1 script in 1 recipe: the checked figures agree with the page", said.splitlines()[-1])
 
     def test_one_changed_raw_value_fails_and_names_the_recipe(self):
         path = os.path.join(self.root, "recipes", R033, "raw", "h3-loop-batches.csv")
