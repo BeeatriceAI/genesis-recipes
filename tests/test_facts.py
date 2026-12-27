@@ -45,7 +45,10 @@ class FrontPage(unittest.TestCase):
                 methods += len(re.findall(r"(?m)^    def test_\w+\(self", page.read()))
         self.assertEqual(f["tests"], methods)
         with open(os.path.join(ROOT, "CORRECTIONS.md"), encoding="utf-8") as page:
-            self.assertEqual(f["corrections"], page.read().count("- **We said:**"))
+            text = page.read()
+        self.assertEqual(f["corrections"], text.count("- **We said:**"))
+        without = len(re.findall(r"\*\*Recount:\*\* (?:not possible|nothing to recount)", text))
+        self.assertEqual(f["with a command"], f["corrections"] - without)
         with open(os.path.join(ROOT, ".github", "workflows", "verify.yml"), encoding="utf-8") as page:
             flow = page.read()
         self.assertIn("--fail-under=%d" % f["floor"], flow)
@@ -56,12 +59,18 @@ class FrontPage(unittest.TestCase):
         p = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "verify_all.py"), ROOT], stdout=subprocess.PIPE, encoding="utf-8")
         self.assertIn(", %d files OK, 0 mismatched, 0 missing" % f["hashed"], p.stdout)
         with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as page:
-            self.assertIn("## %s - %s" % tuple(f["release"].rstrip(")").split(" (")), page.read())
+            self.assertIn("## %s - %s" % tuple(f["release"].split(" on ")), page.read())
 
     def test_the_recount_table_names_every_recipe_that_has_a_script(self):
         scripted = sorted({n for n, _ in recount.scripts()})
-        self.assertEqual(re.findall(r"`python tools/recount.py (\d{3})`", facts.recount_block()), scripted)
-        self.assertEqual(facts.facts()["with scripts"], len(scripted))
+        f = facts.facts()
+        block = facts.recount_block(f)
+        self.assertEqual(re.findall(r"(?m)^\| \[(\d{3}) ", block), scripted)
+        self.assertEqual(f["with scripts"], len(scripted))
+        there = {os.path.basename(os.path.dirname(p))[:3] for p in glob.glob(os.path.join(ROOT, "recipes", "*", "RECIPE.md"))}
+        self.assertEqual(sorted(scripted + f["no script"] + f["only reported"]), sorted(there))     # every write-up in one of the three
+        for word, numbers in (("no script yet", f["no script"]), ("REPORTED only", f["only reported"])):
+            self.assertRegex(block, r"(?m)^- .*%s.*: %s\.$" % (word, ", ".join(numbers)))
 
     def test_the_list_of_corrections_starts_with_the_newest(self):
         lines = facts.corrections_block().splitlines()
@@ -116,7 +125,7 @@ class StaleOrBroken(unittest.TestCase):
         self.assertEqual(run("--check")[0], 1)
 
     def test_a_missing_marker_is_an_error_and_not_a_pass(self):
-        self.readme(lambda page: page.replace("<!-- facts:end -->", ""))
+        self.readme(lambda page: page.replace("<!-- /facts -->", ""))
         code, said = run("--check")
         self.assertEqual(code, 2)
         self.assertIn("must hold each of these lines once", said)

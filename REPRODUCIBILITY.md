@@ -1,16 +1,16 @@
 # Reproducibility, recipe by recipe
 
-Which parts of each recipe are measured, which are transcribed, which raw files exist and whether code is published. Written 2026-12-14 from the repository tree and the README labels; summary updated 2026-12-22. Read it with `REPRODUCE.md`.
+Which parts of each recipe are measured, which are transcribed, which raw files exist and whether code is published. Written 2026-12-14 from the repository tree and the README labels; summary updated 2026-12-27. Read it with `REPRODUCE.md`.
 
-Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a transcribed receipt or a note; the log behind it is not published. **Raw files** = data files in the recipe's `raw/` folder or the shared `raw/` folders (not counting README and hash files). **Hashes** = a `SHA256SUMS.txt` covers them. **Code** = scripts that recompute the numbers are published.
+Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a transcribed receipt or a note; the log behind it is not published. **Raw files** = data files in the recipe's `raw/` folder or the shared `raw/` folders (not counting README and hash files). **Hashes** = a `SHA256SUMS.txt` covers them. **Code** = scripts that count the numbers again are published.
 
 | Recipe | Label | Raw files | Hashes | Code | What you can and cannot check |
 |---|---|---|---|---|---|
-| [001](recipes/001-qwen-image-2512/RECIPE.md) | MEASURED | 3 | yes | none | job counts and seconds against the shared job-timing CSV; quality notes are not checkable |
-| [002](recipes/002-qwen-image-edit-2511/RECIPE.md) | MEASURED | 1 | yes | none | same; quality notes are small samples |
-| [003](recipes/003-flux2-klein-4b/RECIPE.md) | MEASURED | 2 | yes | none | same |
-| [004](recipes/004-z-image/RECIPE.md) | MEASURED | 2 | yes | none | same |
-| [005](recipes/005-moss-image-sft/RECIPE.md) | MEASURED | 1 | yes | none | same |
+| [001](recipes/001-qwen-image-2512/RECIPE.md) | MEASURED | 3 | yes | timings.py | jobs, medians and ranges, steps, precision, counts of clean images; quality notes are not checkable |
+| [002](recipes/002-qwen-image-edit-2511/RECIPE.md) | MEASURED | 1 | yes | timings.py | jobs, medians and ranges, steps, precision; quality notes are small samples |
+| [003](recipes/003-flux2-klein-4b/RECIPE.md) | MEASURED | 2 | yes | timings.py | jobs, medians and ranges, resident workers, counts of clean images; quality notes are small samples |
+| [004](recipes/004-z-image/RECIPE.md) | MEASURED | 2 | yes | timings.py | jobs, medians and ranges, resident workers, counts of clean images; quality notes are small samples |
+| [005](recipes/005-moss-image-sft/RECIPE.md) | MEASURED | 1 | yes | timings.py | jobs, medians and ranges, steps, precision; quality notes are small samples |
 | [006](recipes/006-text-model-serving-stats/RECIPE.md) | MEASURED | 9 | yes | none | counters and percentiles from the published files; percentiles are estimates |
 | [007](recipes/007-qwen38-27b-fp8-262k-mtp2-kvfp8/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
 | [008](recipes/008-vllm-thermal-governor-four-sample-debounce/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
@@ -20,7 +20,7 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [013](recipes/013-wan21-1p3b-video-lease-job/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
 | [014](recipes/014-longcat-avatar-seedvr2-one-card/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
 | [015](recipes/015-kv-offload-ram-nvme-and-sleep-mode/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
-| [016](recipes/016-image-models-seconds-per-image-one-card/RECIPE.md) | MEASURED | 2 | yes | none | seconds per image against the CSV (253 jobs); receipts are transcribed |
+| [016](recipes/016-image-models-seconds-per-image-one-card/RECIPE.md) | MEASURED | 2 | yes | timings.py | jobs, medians, ranges and load times (253 jobs); receipts are transcribed |
 | [017](recipes/017-agent-hard-length-limits-need-external-check/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
 | [018](recipes/018-glm-5-3-flash-two-card-window/RECIPE.md) | MEASURED | 14 | yes | none | server-log excerpt and five timed jobs; one evening |
 | [019](recipes/019-lipsync-qc-forced-alignment-lip-landmarks/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
@@ -45,16 +45,16 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [039](recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md) | MEASURED | 3 | yes | summary.py | three requests per cell, fixed run order; perplexity and task scores rest on unpublished text |
-| [040](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | MEASURED | 7 | yes | summary.py | one run per model per text task; five trials per safety scenario; task texts are private and omitted |
-| [041](recipes/041-model-league-round-two-and-clip-check/RECIPE.md) | MEASURED | 6 | yes | summary.py | one run per model; 12-clip check with one prompt; task texts and clips are private and omitted |
+| [040](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | MEASURED | 8 | yes | summary.py | one run per model per text task; five trials per safety scenario; task texts are private; every flagged call is published |
+| [041](recipes/041-model-league-round-two-and-clip-check/RECIPE.md) | MEASURED | 7 | yes | summary.py | one run per model; 12-clip check with one prompt; task texts and clips are private; every flagged call is published |
 
 ## Summary
 
-41 numbered recipe folders: 40 write-ups and 1 withdrawal note. Of the 40, 35 are about running models or the machine and 5 about agent and publishing checks. 25 carry at least one MEASURED figure, 15 are REPORTED only, and 12 have a recompute script.
+41 numbered recipe folders: 40 write-ups and 1 withdrawal note. Of the 40, 35 are about running models or the machine and 5 about agent and publishing checks. 25 carry at least one MEASURED figure, 15 are REPORTED only, and 18 have a recount script.
 
 - Recipes with a published raw file for every MEASURED number: 001 to 006, 016, 018, 020, 023 to 026, 030 to 041 (as labelled in each recipe; a recipe may also carry REPORTED parts).
 - Recipes that are REPORTED only: 007 to 011, 013 to 015, 017, 019, 021, 022, 027 to 029.
-- Code published: menu 003 (three scripts) and the scripts in recipes 030 to 041 (each checks its page against `raw/`; `REPRODUCE.md` says what they do not cover). No code is published for recipes 001 to 029; their serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
+- Code published: menu 003 (three scripts) and the scripts in recipes 001 to 005, 016 and 030 to 041 (each checks its page against `raw/`; `REPRODUCE.md` says what they do not cover). MEASURED recipes with raw rows and no script: 006, 018, 020 and 023 to 026. For recipes 001 to 029 the serving modules, governors, lints and QC tools stay unpublished. That is the largest reproducibility gap in this repository.
 - Hash files: every recipe folder now has a `SHA256SUMS.txt` (recipes 019 and 029 gained theirs on 2026-12-14; 029 has no raw data, so its sums cover `RECIPE.md`).
 - Numbering gap: 012 was withdrawn on 2026-11-13; see its note.
 

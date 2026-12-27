@@ -10,7 +10,7 @@
 **What it does not do.** It does not rank models or say that any model is safe. It makes no claim about hardware or tools that we did not measure. A figure without a public raw file is never labelled MEASURED. Mistakes are not removed silently: [the correction list](CORRECTIONS.md) gives the old words, what is true and the dates.
 
 <!-- facts: written by tools/facts.py, do not edit by hand -->
-**Facts**, written by `python tools/facts.py` and checked by the tests: 147 tests; CI fails under 90% line and branch coverage of `tools/`; CI runs the tests on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 on 2026-12-22; `main` has changes that are not in a release; 40 write-ups: 18 are recounted by the command below, 7 more have raw rows and no script, and 15 are REPORTED only; 225 files under SHA-256; 12 published statements corrected, 9 of them with a recount command; 8 defects of our own checks listed, each held by a test.
+**Facts**, written by `python tools/facts.py` and checked by the tests: 147 tests; CI fails under 90% line and branch coverage of `tools/`; CI runs the tests on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 on 2026-12-22; `main` has changes that are not in a release; 40 write-ups: 18 are recounted by the command below, 7 more have raw rows and no script, and 15 are REPORTED only; 225 files under SHA-256; 12 published statements corrected, 9 of them with a recount command; 9 defects of our own checks listed, each held by a test.
 <!-- /facts -->
 
 ## Try it: one command, nothing to install

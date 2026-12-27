@@ -12,8 +12,8 @@ Where each fact comes from:
 - corrections, lessons: the entries of CORRECTIONS.md and the rows of LESSONS.md
 - tests: what `unittest` collects in `tests/`
 - coverage floor, systems and Python versions: `.github/workflows/verify.yml`
-- last release: the newest version heading of CHANGELOG.md
-The table lists every recipe that has a script, with the column "What you can and cannot check" of REPRODUCIBILITY.md.
+- last release: the newest version heading of CHANGELOG.md; `main` is ahead of it if the heading "Unreleased" has entries
+The table lists every recipe that has a script, and under it the recipes that have none, with the column "What you can and cannot check" of REPRODUCIBILITY.md.
 The list of corrections holds the newest headings of CORRECTIONS.md. The example table is printed by the script of recipe 039.
 
 It states what is in the files. It does not run the tests or measure coverage; CI does that."""
@@ -24,7 +24,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MARKS = {name: ("<!-- %s:begin (python tools/facts.py --write) -->" % name, "<!-- %s:end -->" % name)
+MARKS = {name: ("<!-- %s: written by tools/facts.py, do not edit by hand -->" % name, "<!-- /%s -->" % name)
          for name in ("facts", "corrections", "recount", "example")}
 NEWEST = 5
 SYSTEMS = (("ubuntu", "Linux"), ("windows", "Windows"), ("macos", "macOS"))
@@ -84,32 +84,33 @@ def facts():
     scripted = [n for n, d in written.items() if glob.glob(os.path.join(d, "*.py"))]
     checks = re.search(r"(?m)^\| Agent and publishing checks \| ([^|]+) \|", read("README.md"))
     checks = len(checks.group(1).split(",")) if checks else 0
-    release = re.search(r"(?m)^## (\d+\.\d+\.\d+) - (\d{4}-\d{2}-\d{2})", read("CHANGELOG.md"))
+    log = read("CHANGELOG.md")
+    release = re.search(r"(?m)^## (\d+\.\d+\.\d+) - (\d{4}-\d{2}-\d{2})", log)
     floor = re.search(r"--fail-under=(\d+)", read(".github", "workflows", "verify.yml"))
     return {
+        "no script": sorted(set(measured) - set(scripted)), "only reported": sorted(set(written) - set(measured)),
         "folders": folders, "write-ups": len(written), "withdrawal": folders - len(written),
         "about models or the machine": len(written) - checks, "about checks": checks,
         "measured": len(measured), "reported only": len(written) - len(measured), "with scripts": len(scripted),
         "scripts": sum(len(glob.glob(os.path.join(written[n], "*.py"))) for n in scripted),
         "hashed": hashed(), "tests": tests(), "floor": int(floor.group(1)), "platforms": platforms(),
-        "release": "%s (%s)" % release.groups(),
+        "release": "%s on %s" % release.groups(),
+        "ahead": bool(re.search(r"(?m)^- ", log[log.index("## Unreleased"):release.start()])) if "## Unreleased" in log else False,
         "corrections": len(re.findall(r"(?m)^## `", read("CORRECTIONS.md"))),
+        "with a command": len(re.findall(r"(?m)^- \*\*Recount:\*\* `python ", read("CORRECTIONS.md"))),
         "lessons": len(re.findall(r"(?m)^\| `", read("LESSONS.md"))),
     }
 
 
 def facts_block(f):
-    return "\n".join([
-        "**Facts**, written by [`tools/facts.py`](tools/facts.py) and checked in CI: "
-        "%(write-ups)d write-ups, %(with scripts)d of them with a recount script (%(scripts)d scripts); %(hashed)d files under SHA-256; "
-        "[%(corrections)d corrections](CORRECTIONS.md) and [%(lessons)d lessons with a test](LESSONS.md); %(tests)d tests; "
-        "coverage of `tools/` at least %(floor)d%% (CI fails below, and each run shows the measured figure); CI on %(platforms)s; last release %(release)s." % f,
-        "",
-        "%(folders)d numbered recipe folders: %(write-ups)d write-ups and %(withdrawal)d withdrawal note. "
-        "Of the %(write-ups)d, %(about models or the machine)d are about running models or the machine and "
-        "%(about checks)d about agent and publishing checks. %(measured)d carry at least one MEASURED figure, "
-        "%(reported only)d are REPORTED only, and %(with scripts)d have a recompute script." % f,
-    ])
+    return (
+        "**Facts**, written by `python tools/facts.py` and checked by the tests: %(tests)d tests; "
+        "CI fails under %(floor)d%% line and branch coverage of `tools/`; CI runs the tests on %(platforms)s; last release %(release)s; " % f
+        + ("`main` has changes that are not in a release; " if f["ahead"] else "")
+        + "%(write-ups)d write-ups: %(with scripts)d are recounted by the command below, " % f
+        + "%d more have raw rows and no script, and %d are REPORTED only; " % (len(f["no script"]), len(f["only reported"]))
+        + "%(hashed)d files under SHA-256; %(corrections)d published statements corrected, %(with a command)d of them with a recount command; "
+          "%(lessons)d defects of our own checks listed, each held by a test." % f)
 
 
 def title(folder):
@@ -120,15 +121,16 @@ def title(folder):
     return re.split(r": | \(", head)[0]
 
 
-def recount_block():
+def recount_block(f):
     written, _ = recipes()
     table = reproducibility()
-    lines = ["| Recipe | Recount it | What you can and cannot check |", "|---|---|---|"]
+    lines = ["| Recipe | What you can and cannot check |", "|---|---|"]
     for n, folder in sorted(written.items()):
         if glob.glob(os.path.join(folder, "*.py")):
             rel = os.path.relpath(folder, ROOT).replace(os.sep, "/")
-            lines.append("| [%s %s](%s/RECIPE.md) | `python tools/recount.py %s` | %s |" % (n, title(folder), rel, n, table[n][2]))
-    return "\n".join(lines)
+            lines.append("| [%s %s](%s/RECIPE.md) | %s |" % (n, title(folder), rel, table[n][2]))
+    return "\n".join(lines + ["", "- Raw rows and no script yet, so you count by hand: %s." % ", ".join(f["no script"]),
+                              "- REPORTED only, so nothing can be recounted: %s." % ", ".join(f["only reported"])])
 
 
 def corrections_block():
@@ -149,7 +151,8 @@ def example_block():
 
 
 def blocks():
-    return {"facts": facts_block(facts()), "corrections": corrections_block(), "recount": recount_block(), "example": example_block()}
+    f = facts()
+    return {"facts": facts_block(f), "corrections": corrections_block(), "recount": recount_block(f), "example": example_block()}
 
 
 def put(page, name, text):
