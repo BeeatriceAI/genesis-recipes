@@ -2,7 +2,7 @@
 
 Four parts, from quickest. Parts 1 and 2 check our pages against our own files. Part 3 is the one that can show we measured wrongly: you run a recipe on your machine and tell us what you saw.
 
-The commands say `python`. If your system has no such command, type `python3` (many Linux and macOS systems) or `py` (Windows).
+The commands say `python`. If your system has no such command, type `python3` (many Linux and macOS systems) or `py` (Windows) in its place.
 
 On Windows, clone into a short folder such as `C:\gr`. Some paths in this repository are 117 characters long. With Windows long paths off, `git clone` failed with "Filename too long" in a folder whose path had 167 characters; at 138 the tests passed.
 

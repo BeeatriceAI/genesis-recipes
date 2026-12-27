@@ -118,6 +118,22 @@ class Lessons(unittest.TestCase):
             with self.subTest(row["id"]):
                 self.assertIsNone(problem(row))
 
+    def test_every_table_row_is_read(self):
+        """A row with a missing cell must not drop out unseen."""
+        with open(PAGE, encoding="utf-8") as f:
+            self.assertEqual(sum(x.startswith("|") for x in f) - 2, len(rows()))
+
+    def test_a_wrong_row_is_not_proven(self):
+        good = next(r for r in rows() if r["id"] == "unlisted-file-passes")
+        for change, why in (({"says": "no such text"}, "another reason"), ({"says": " "}, "no expected message"),
+                            ({"test": good["test"] + "_gone"}, "did not run"),
+                            ({"test": "test_verify_all.T.test_good_folder_passes"}, "old files the test passed"),
+                            ({"commit": "0" * 40}, "not in the history"), ({"day": "2026-12-01"}, "the page says 2026-12-01"), ({"file": "LICENSE"}, "did not change")):
+            with self.subTest(why):
+                self.assertIn(why, str(problem(dict(good, **change))))
+
+
+class OwnHistory(unittest.TestCase):
     def test_a_download_unpacked_inside_another_repository_has_no_history_of_its_own(self):
         """Else every row fails there with "not in the history", although nothing is wrong with the download."""
         with tempfile.TemporaryDirectory() as top:
@@ -132,20 +148,6 @@ class Lessons(unittest.TestCase):
             inside = os.path.join(top, "genesis-recipes-main")
             os.makedirs(inside)
             self.assertFalse(own_history(inside))
-
-    def test_every_table_row_is_read(self):
-        """A row with a missing cell must not drop out unseen."""
-        with open(PAGE, encoding="utf-8") as f:
-            self.assertEqual(sum(x.startswith("|") for x in f) - 2, len(rows()))
-
-    def test_a_wrong_row_is_not_proven(self):
-        good = next(r for r in rows() if r["id"] == "unlisted-file-passes")
-        for change, why in (({"says": "no such text"}, "another reason"), ({"says": " "}, "no expected message"),
-                            ({"test": good["test"] + "_gone"}, "did not run"),
-                            ({"test": "test_verify_all.T.test_good_folder_passes"}, "old files the test passed"),
-                            ({"commit": "0" * 40}, "not in the history"), ({"day": "2026-12-01"}, "the page says 2026-12-01"), ({"file": "LICENSE"}, "did not change")):
-            with self.subTest(why):
-                self.assertIn(why, str(problem(dict(good, **change))))
 
 
 if __name__ == "__main__":

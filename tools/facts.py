@@ -103,7 +103,7 @@ def facts_block(f):
         "**Facts**, written by [`tools/facts.py`](tools/facts.py) and checked in CI: "
         "%(write-ups)d write-ups, %(with scripts)d of them with a recount script (%(scripts)d scripts); %(hashed)d files under SHA-256; "
         "[%(corrections)d corrections](CORRECTIONS.md) and [%(lessons)d lessons with a test](LESSONS.md); %(tests)d tests; "
-        "coverage of `tools/` at least %(floor)d%%; CI on %(platforms)s; last release %(release)s." % f,
+        "coverage of `tools/` at least %(floor)d%% (CI fails below, and each run shows the measured figure); CI on %(platforms)s; last release %(release)s." % f,
         "",
         "%(folders)d numbered recipe folders: %(write-ups)d write-ups and %(withdrawal)d withdrawal note. "
         "Of the %(write-ups)d, %(about models or the machine)d are about running models or the machine and "

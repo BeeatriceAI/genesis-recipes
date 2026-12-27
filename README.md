@@ -20,15 +20,15 @@ cd genesis-recipes
 python tools/recount.py
 ```
 
-- If your system has no `python` command, type `python3` (many Linux and macOS systems) or `py` (Windows).
+- If your system has no `python` command, type `python3` (many Linux and macOS systems) or `py` (Windows) in its place, here and in every command on these pages.
 - On Windows, clone into a short folder such as `C:\gr`. Some paths in this repository are 117 characters long.
 
 Each line names one recipe script and ends with `CHECK OK`. The last line starts with `RECOUNT OK`. On one Windows PC it took 5 and 7 seconds in two runs (2026-12-27, Python 3.14).
 
-What it did: each script read the raw files of its recipe, worked the figures out again and compared them with the page. Then every listed file was hashed and compared with its SHA-256. To see it fail, change one value in a file under a `raw/` folder and run it again; `git checkout .` puts the file back.
+What it did: each script read the raw files of its recipe, worked the figures out again and compared them with the page. Then every listed file was hashed and compared with its SHA-256. To see it fail, change one value in a file under a `raw/` folder, for example a speed in `recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/raw/speed-rows.csv`, and run it again. `git checkout .` puts the files back; it discards every change you made in the clone.
 
 <!-- facts:begin (python tools/facts.py --write) -->
-**Facts**, written by [`tools/facts.py`](tools/facts.py) and checked in CI: 40 write-ups, 12 of them with a recount script (13 scripts); 207 files under SHA-256; [11 corrections](CORRECTIONS.md) and [7 lessons with a test](LESSONS.md); 132 tests; coverage of `tools/` at least 90%; CI on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 (2026-12-22).
+**Facts**, written by [`tools/facts.py`](tools/facts.py) and checked in CI: 40 write-ups, 12 of them with a recount script (13 scripts); 207 files under SHA-256; [11 corrections](CORRECTIONS.md) and [7 lessons with a test](LESSONS.md); 132 tests; coverage of `tools/` at least 90% (CI fails below, and each run shows the measured figure); CI on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 (2026-12-22).
 
 41 numbered recipe folders: 40 write-ups and 1 withdrawal note. Of the 40, 35 are about running models or the machine and 5 about agent and publishing checks. 25 carry at least one MEASURED figure, 15 are REPORTED only, and 12 have a recompute script.
 <!-- facts:end -->
@@ -39,12 +39,12 @@ What it did: each script read the raw files of its recipe, worked the figures ou
 - Many cells are one run, so they have no spread. Each recipe says how many runs a figure rests on.
 - Write-ups labelled REPORTED only cannot be recounted here. The facts above count them.
 - The recount shows that a page agrees with its raw files. It does not show that a raw file is a complete log or that the measurement was right. A matching hash shows only that a file is unchanged since publication.
-- A recount script compares what its author told it to compare. [`REPRODUCE.md`](REPRODUCE.md) says what each one leaves out.
+- A recount script checks only the figures that are written into it. [`REPRODUCE.md`](REPRODUCE.md), part 2, says what the scripts leave out.
 - The model comparisons (recipes 040 and 041) use a private task suite, so nobody outside the studio can rerun the text scores. Their safety probes are small, home-made and use simulated tools. They are an indication, not a safety evaluation.
 - Most write-ups publish no serving code. [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) says, recipe by recipe, what can be checked.
-- Several recipes and all four menus are drafts.
+- Several recipes are drafts, and so are all four menus (write-ups about several models working together on one job).
 - Never tested: a second machine, macOS, and repeats for most cells. CI runs on Linux and Windows.
-- As of 2026-12-27 nobody outside the studio has reviewed the code or reported repeating a recipe.
+- As of 2026-12-27 nobody outside the studio has reviewed the code or reported repeating a recipe. The [issue list](https://github.com/BeeatriceAI/genesis-recipes/issues?q=is%3Aissue) is public.
 
 ## Corrections
 
