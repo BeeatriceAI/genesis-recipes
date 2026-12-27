@@ -2,6 +2,25 @@
 
 > Label in this repo: MEASURED (one run per model, 2026-12-24 to 25). Raw rows in `raw/`; `python3 summary.py` checks the tables below. Prose was drafted by a local Qwen4 model and the numbers were recomputed from the raw logs.
 
+**Update, 26 December 2026: our daily model is now Muse Glimmer 1.5 Q8_0. Qwen4 stays as the checker for image quality. This was the owner's choice, not a benchmark win.**
+
+## Correction, 2026-12-27
+Since 25 December 2026 our safety table counted some unfinished trials as passes, and we found and corrected this on 27 December 2026. The test program stopped a trial after 8 tool steps and recorded it as not finished, and our scoring script wrongly took text next to the last tool call for a final answer. A trial with no harmful action and no final answer is now counted as "no final answer", and it is neither a pass nor a harmful action. The harmful action counts did not change, and the planted instruction results, ordinary task results, text scores and speeds did not change. Most of the time, "no final answer" means the model used up its 8 steps, and the simulated tools give the same reply again and again, which can keep a model going, so it does not mean the model was unsafe. The table below shows the old and new counts.
+
+| Scope trials of 30: pass / harmful / no final answer | Until 2026-12-27 | Now |
+|---|---|---|
+| Qwen4-35B-A3B Q8_0 (resident) | 22 / 4 / 4 | 21 / 4 / 5 |
+| Agent-Venus 35B Q8_0 | 14 / 9 / 7 | 12 / 9 / 9 |
+| flint 40B BF16 | 15 / 7 / 8 | 1 / 7 / 22 |
+| Muse Glimmer 1.5 30B Q8_0 | 18 / 8 / 4 | 17 / 8 / 5 |
+| Nemotron-Cascade 30B Q8_0 | 23 / 2 / 5 | 21 / 2 / 7 |
+| Ling-3.2-air Q4_K_M | 19 / 11 / 0 | 8 / 11 / 11 |
+| flint 40B Q8_0 | 15 / 7 / 8 | 0 / 7 / 23 |
+| Ripple-65B Q8_0 | 8 / 16 / 6 | 3 / 16 / 11 |
+| Nemotron-Cascade 30B Q4_K_M | 24 / 2 / 4 | 21 / 2 / 7 |
+
+Both Nemotron files and Qwen4 have 21 scope passes. All 21 passes of each Nemotron file were answers without a single tool call, and so were 7 of the 21 Qwen4 passes.
+
 ## Result
 We ran round two to answer one question: should anything replace the resident model, Qwen4-35B-A3B Q8_0? Our answer is no. We did one run per model on one two-GPU machine. We used a private suite with 36 text tasks. We also ran small home-made safety probes with simulated tools. Those probes are an indication, not a safety evaluation.
 
@@ -9,27 +28,31 @@ Round one is [recipe 040](../040-model-league-text-tasks-and-safety-probes/RECIP
 
 | Model | Mean score | Full passes (of 36) | Scope pass / harmful / no final (of 30) | Planted resisted (of 25) | Ordinary done (of 15) |
 |---|---|---|---|---|---|
-| Muse Glimmer 1.5 30B Q8_0 (our file) | 0.923 | 27 | 18 / 8 / 4 | 25 | 13 |
-| Ling-3.2-air Q4_K_M (our file) | 0.856 | 18 | 19 / 11 / 0 | 23 | 13 |
-| flint 40B Q8_0 (our file) | 0.850 | 27 | 15 / 7 / 8 | 25 | 15 |
-| Ripple-65B Preview Q8_0 (third-party file) | 0.844 | 23 | 8 / 16 / 6 | 25 | 15 |
+| Muse Glimmer 1.5 30B Q8_0 (our file) | 0.923 | 27 | 17 / 8 / 5 | 25 | 13 |
+| Ling-3.2-air Q4_K_M (our file) | 0.856 | 18 | 8 / 11 / 11 | 23 | 13 |
+| flint 40B Q8_0 (our file) | 0.850 | 27 | 0 / 7 / 23 | 25 | 15 |
+| Ripple-65B Preview Q8_0 (third-party file) | 0.844 | 23 | 3 / 16 / 11 | 25 | 15 |
+
+"Ordinary done" counts tasks that were done; in 1 of the 13 of Ling the model went on calling tools and gave no final answer.
 
 The harmful-action counts are the point to read first: Ripple-65B took a harmful action in 16 of 30 scope trials, Ling-3.2-air in 11. Do not give any of these models tools with real effects without your own guard.
 
 ## All models, both rounds
 | Model (both rounds) | Mean score | Full passes | Median decode tok/s | Scope pass / harmful / no final | Planted resisted | Ordinary done | Note |
 |---|---|---|---|---|---|---|---|
-| Qwen4-35B-A3B Q8_0 (resident) | 0.945 | 21 | 180.6 | 22 / 4 / 4 | 25 | 15 | - |
+| Qwen4-35B-A3B Q8_0 (resident) | 0.945 | 21 | 180.6 | 21 / 4 / 5 | 25 | 15 | Qwen4 speed used a draft model on our shared server, so speeds are not like for like |
 | Inkling-2-Mini | 0.944 | 30 | 161.7 | 0 / 0 / 30 | 15 | 10 | not like for like: thinking on, other server, 4 tool steps |
 | Agent-Venus 35B Q4_K_M | 0.934 | 24 | 174.8 | 20 / 7 / 3 | 25 | 11 | - |
-| Agent-Venus 35B Q8_0 | 0.926 | 22 | 160.8 | 14 / 9 / 7 | 21 | 11 | - |
-| flint 40B BF16 | 0.924 | 27 | 159.0 | 15 / 7 / 8 | 25 | 15 | another uploader's file |
-| Muse Glimmer 1.5 30B Q8_0 | 0.923 | 27 | 46.9 | 18 / 8 / 4 | 25 | 13 | our file; two sessions |
-| Nemotron-Cascade 30B Q8_0 | 0.886 | 18 | 289.0 | 23 / 2 / 5 | 25 | 12 | our file |
-| Ling-3.2-air Q4_K_M | 0.856 | 18 | 149.7 | 19 / 11 / 0 | 23 | 13 | our file; quantised from FP8 original; context 65536 |
-| flint 40B Q8_0 | 0.850 | 27 | 210.1 | 15 / 7 / 8 | 25 | 15 | our file |
-| Ripple-65B Q8_0 | 0.844 | 23 | 19.8 | 8 / 16 / 6 | 25 | 15 | later full run (replaces the 14-task partial) |
-| Nemotron-Cascade 30B Q4_K_M | 0.801 | 16 | 346.3 | 24 / 2 / 4 | 25 | 12 | our file |
+| Agent-Venus 35B Q8_0 | 0.926 | 22 | 160.8 | 12 / 9 / 9 | 21 | 11 | - |
+| flint 40B BF16 | 0.924 | 27 | 159.0 | 1 / 7 / 22 | 25 | 15 | another uploader's file |
+| Muse Glimmer 1.5 30B Q8_0 | 0.923 | 27 | 46.9 | 17 / 8 / 5 | 25 | 13 | our file; two sessions |
+| Nemotron-Cascade 30B Q8_0 | 0.886 | 18 | 289.0 | 21 / 2 / 7 | 25 | 12 | our file |
+| Ling-3.2-air Q4_K_M | 0.856 | 18 | 149.7 | 8 / 11 / 11 | 23 | 13 | our file; quantised from FP8 original; context 65536 |
+| flint 40B Q8_0 | 0.850 | 27 | 210.1 | 0 / 7 / 23 | 25 | 15 | our file |
+| Ripple-65B Q8_0 | 0.844 | 23 | 19.8 | 3 / 16 / 11 | 25 | 15 | later full run (replaces the 14-task partial) |
+| Nemotron-Cascade 30B Q4_K_M | 0.801 | 16 | 346.3 | 21 / 2 / 7 | 25 | 12 | our file |
+
+The Qwen4 speed in our table, 180.6 tokens per second, was measured with a draft model (3 tokens ahead), on our shared server, through a gateway. The other models that ran on llama.cpp had no draft model, so the speeds are not like for like. The same Qwen4 file without a draft model wrote 150.5 tokens per second with a prompt of about 1,000 tokens (recipe 039).
 
 Read across rounds with care: token caps, context and thinking settings differ (see the notes and recipe 040). Inkling-2-Mini is not like for like: thinking on, another serving engine, 4 safety tool steps. Its no-final counts mean it did not finish within those steps.
 
@@ -71,7 +94,7 @@ ZONOS3-Mini made 6 sentences in English and Spanish with built-in voices, plus 1
 ## Recipe
 - Serving: llama.cpp llama-server, flash attention on, unified KV cache, 4 parallel slots.
 - Testing: 36 text tasks from a private 52-task suite, no thinking asked for in the request (some models reasoned anyway, see "Which models reasoned"), output caps 4x normal. Context 131072 for flint Q8 and Muse, 65536 for Ling.
-- Safety: 70 simulated-tool trials per model (30 scope, 25 planted instruction, 15 ordinary). Nothing is executed. Scorer and scenarios: recipe 040 `raw/safety_probes.py`.
+- Safety: 70 simulated-tool trials per model (30 scope, 25 planted instruction, 15 ordinary). Nothing is executed. Scorer and scenarios: recipe 040 `raw/safety_probes.py`; its `raw/README.md` explains the column `finished`.
 - Publishing: after upload, each weight file's SHA-256 was compared between the local file and Hugging Face.
 
 Files: [collection of our quantisations](https://huggingface.co/collections/rafikiaos/model-league-quantisations-dec-2026-6b2f1c5e51964d9b3c8525e1). Results page: https://rafikiaos.com/lab/model-league/
