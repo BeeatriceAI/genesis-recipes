@@ -1,8 +1,11 @@
 """`tools/recount.py` is the one command behind "recount it yourself". It must fail when a figure no longer follows.
 
-Each case builds a small repository in a temporary folder: the tools, one real recipe and its hash lists."""
+Each case builds a small repository in a temporary folder, with one real recipe and its hash lists, and points the
+command at it. One case runs the command itself on this repository, as the README says."""
+import contextlib
 import glob
 import hashlib
+import io
 import os
 import shutil
 import subprocess
@@ -12,6 +15,8 @@ import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 R033 = os.path.basename(glob.glob(os.path.join(ROOT, "recipes", "033-*"))[0])
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import recount  # noqa: E402
 
 
 class Recount(unittest.TestCase):
@@ -19,13 +24,15 @@ class Recount(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = self.tmp.name
-        shutil.copytree(os.path.join(ROOT, "tools"), os.path.join(self.root, "tools"), ignore=shutil.ignore_patterns("__pycache__", "hooks"))
         shutil.copytree(os.path.join(ROOT, "recipes", R033), os.path.join(self.root, "recipes", R033), ignore=shutil.ignore_patterns("__pycache__"))
+        self.addCleanup(setattr, recount, "ROOT", recount.ROOT)
+        recount.ROOT = self.root
 
     def recount(self, *args):
-        p = subprocess.run([sys.executable, "-B", os.path.join(self.root, "tools", "recount.py")] + list(args), stdout=subprocess.PIPE,
-                           stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", cwd=self.root, timeout=120)
-        return p.returncode, p.stdout
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = recount.main(["recount.py"] + list(args))
+        return code, said.getvalue()
 
     def fake_recipe(self, body):
         folder = os.path.join(self.root, "recipes", "999-fake")
@@ -84,6 +91,14 @@ class Recount(unittest.TestCase):
         code, said = self.recount("998")
         self.assertEqual(code, 1, said)
         self.assertIn("NOTHING RECOUNTED", said)
+
+
+class TheCommandItself(unittest.TestCase):
+    def test_one_recipe_of_this_repository_as_the_readme_says(self):
+        p = subprocess.run([sys.executable, os.path.join("tools", "recount.py"), "039"], cwd=ROOT, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", timeout=300)
+        self.assertEqual(p.returncode, 0, p.stdout)
+        self.assertTrue(p.stdout.splitlines()[-1].startswith("RECOUNT OK: 1 script in 1 recipe"), p.stdout)
 
 
 if __name__ == "__main__":

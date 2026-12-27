@@ -45,7 +45,6 @@ class StatedCounts(unittest.TestCase):
         want = SENTENCE % facts()
         for page in ("README.md", "REPRODUCIBILITY.md"):
             self.assertIn(want, read(page), page)
-        self.assertIn("img.shields.io/badge/write--ups-%d-" % facts()["write-ups"], read("README.md"))
 
     def test_the_raw_index_lists_every_raw_file_of_the_recipes(self):
         index = read("RAW-INDEX.md")

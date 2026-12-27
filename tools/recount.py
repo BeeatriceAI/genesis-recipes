@@ -17,7 +17,8 @@ import subprocess
 import sys
 import time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 
 
 def scripts(only=None):
@@ -59,7 +60,7 @@ def main(argv):
             print("       " + line)
         if not agreed:
             failed.append(number)
-    p = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "verify_all.py"), ROOT], stdout=subprocess.PIPE,
+    p = subprocess.run([sys.executable, "-B", os.path.join(HERE, "verify_all.py"), ROOT], stdout=subprocess.PIPE,
                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
     lines = p.stdout.splitlines()
     for line in lines:
