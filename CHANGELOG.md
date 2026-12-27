@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- Added `tools/recount.py`: one command runs every recipe script and then the hash check, and ends with RECOUNT OK or RECOUNT FAILED. CI runs this command in place of its own loop.
+- Added `CORRECTIONS.md`: eleven published statements that were wrong, each with the words that stood on the page, what is true, both dates and a recount command. `tests/test_corrections.py` proves the quotes and the dates from the git history and counts the table of old and new trial counts again.
+- Corrected recipe 041: it said that none of the other llama.cpp models had a draft model. Our run notes say so for round one only; for the four round-two runs they do not record the setting. No figure changed.
+- `LESSONS.md` now gives the day of each fix, and its test compares that day with the commit.
+- Added `tools/facts.py`: the facts line, the list of the newest corrections, the recount table and the example table of the README are written from the files. CI fails if the README is stale. The write-ups badge is gone; the facts line holds the count.
+- Added `tools/probe_counts.py` and part 3 of `REPRODUCE.md`: how to run the safety probes of recipe 040 on your own model server, count the result the way our tables do, and report it. The replication form asks for the commit, the command and the verdict.
+- README: what the repository is, who it is for and what it refuses to do come first, then one command, the limits and the corrections. The commit-email section moved to `CONTRIBUTING.md`. The first command now says `python`, because `python3` does not exist on a plain Windows install.
+- Added `HOW-THIS-IS-MADE.md`: who does what, what is checked and by what, and what is not checked.
+- Fixed two stale lines: `docs/INDEX.md` said recipes 001 to 035 and three menus, and `docs/RULES.md` still asked for `core.autocrlf false`. `REPRODUCE.md` said that recipes 007 to 022 cannot be recomputed; that holds for the REPORTED-only ones, which it now names.
 - Added `VERIFY.md`: what `tools/verify_all.py` refuses, each row run by `tests/test_verify_table.py`.
 - Changed: `tools/verify_all.py` looked for unlisted files only in `recipes/`, `menus/`, `raw/` and `charts/`. A new data file elsewhere, for example `docs/new.csv`, passed. It is now UNLISTED too; `VERIFY.md` names the file endings and what is still not looked at. A data file named like a hash list, for example `SHA256SUMS.csv`, no longer passes either.
 - Corrected recipe 041: it said that thinking was "switched off in the request". The request did ask for that, but flint and Muse reasoned in 36 of 36 answers and Ripple-65B in 30 of 36. Recipe 040 had named flint but not Ripple-65B (11 of 14). Both pages, 039 and 028 now show how many answers held reasoning, with the counts in `raw/thinking.csv`; in 039 and 028 it was none. Recipe 017 says that it was not recorded. No score or speed changed.

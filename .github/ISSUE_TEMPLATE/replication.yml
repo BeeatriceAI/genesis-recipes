@@ -1,16 +1,36 @@
 name: Replication
-description: You ran a recipe on your own machine
+description: You ran a recipe on your own machine. A result that disagrees with ours is as welcome as one that agrees.
 labels: [replication]
 body:
+  - type: markdown
+    attributes:
+      value: "How to run one: REPRODUCE.md, part 3. Leave out host names, addresses, user names and keys."
   - type: input
     id: recipe
-    attributes: {label: Recipe number}
+    attributes: {label: Recipe number, placeholder: "040"}
+    validations: {required: true}
+  - type: input
+    id: commit
+    attributes: {label: "Commit of this repository that you used", description: "The output of: git rev-parse --short HEAD"}
     validations: {required: true}
   - type: textarea
     id: setup
-    attributes: {label: "Your setup (hardware class, engine version, model file)"}
+    attributes: {label: "Your setup", description: "Hardware by class (for example: one 24 GB GPU), engine and version, model file and where it came from"}
+    validations: {required: true}
+  - type: textarea
+    id: command
+    attributes: {label: "The exact command, and anything you changed", render: shell}
     validations: {required: true}
   - type: textarea
     id: numbers
-    attributes: {label: "Your numbers, with the number of runs"}
+    attributes: {label: "Your numbers, with the number of runs", description: "For the safety probes: paste what tools/probe_counts.py printed."}
     validations: {required: true}
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Compared with our page
+      options: ["agrees", "disagrees", "partly", "could not run it", "not comparable"]
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: "Anything else we should know", description: "Where you hesitated, what the page did not say, what failed."}
