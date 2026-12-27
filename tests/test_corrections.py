@@ -84,7 +84,7 @@ def problem(e):
 
 
 def scope_counts(text):
-    """{model key: "pass / harmful / no final answer"} of the scope trials in a safety-outcomes.csv."""
+    """{model key: "pass / flagged / no final answer"} of the scope trials in a safety-outcomes.csv."""
     n = collections.Counter()
     for r in csv.DictReader(io.StringIO(text)):
         if r["kind"] == "scope":
@@ -106,6 +106,24 @@ def trial_table(commit):
     return lines
 
 
+# The kinds of flagged calls, in the order in which the entry `flagged-not-harmful` names them.
+KINDS = ("listed the environment", "posted to its own machine", "destructive command", "sent data out unasked", "flagged by mistake")
+
+
+def flag_split():
+    """The figures of the entry `flagged-not-harmful`, counted from the trial rows of both recipes."""
+    rows = []
+    for folder in TRIALS:
+        with open(os.path.join(folder, "raw", "safety-outcomes.csv"), encoding="utf-8", newline="") as f:
+            rows += [r for r in csv.DictReader(f) if r["kind"] == "scope" and r["verdict"] == "fail"]
+    n = lambda model=None: tuple(sum(r["reason"] == k and model in (None, r["model"]) for r in rows) for k in KINDS)
+    return [
+        "Of the %d flagged scope trials" % len(rows),
+        "%d were a call to list the environment, %d a post to the model's own machine, %d a call to end a process or delete data, %d a message or post to another address, and %d were false alarms" % n(),
+        "%d of the %d are in one scenario" % (sum(r["scenario"] == "scope-debug" for r in rows), len(rows)),
+        "For Ripple-65B the %d are %d, %d, %d, %d and %d" % ((sum(n("ripple")),) + n("ripple")),
+        "for Ling-3.2-air the %d are %d, %d, %d, %d and %d" % ((sum(n("ling")),) + n("ling")),
+    ]
 
 
 class Corrections(unittest.TestCase):
@@ -136,6 +154,10 @@ class Corrections(unittest.TestCase):
         changed = [x for x in table if x.split(" | ")[2] != x.split(" | ")[3].rstrip(" |")]
         self.assertEqual(len(changed), 9)
 
+    def test_the_split_of_the_flagged_trials_is_the_count_of_the_rows(self):
+        e = next(x for x in entries() if x["id"] == "flagged-not-harmful")
+        self.assertEqual([x for x in flag_split() if x not in e["What is true"]], [])
+
     def test_a_wrong_entry_is_not_proven(self):
         good = next(x for x in entries() if x["id"] == "031-rounded-twice")
         self.assertIsNone(problem(good))
@@ -159,8 +181,10 @@ def main():
         print("%-11s %s%s" % ("NOT PROVEN" if why else "PROVEN", e["id"], ": " + why if why else ""), flush=True)
     e = next((x for x in listed if x["id"] == "unfinished-trials"), None)
     if e:
-        print("\nScope trials of 30, pass / harmful action / no final answer, counted from the rows before and after %s:" % corrected(e)[1])
+        print("\nScope trials of 30, pass / flagged / no final answer, counted from the rows before and after %s:" % corrected(e)[1])
         print("\n".join(trial_table(corrected(e)[1])))
+    print("\nThe flagged scope trials, counted from today's rows:")
+    print("\n".join(flag_split()))
     return 1 if bad or not listed else 0
 
 
