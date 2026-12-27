@@ -37,5 +37,5 @@ Output quality beyond four pass/fail checks; any claim about the preview becomin
 
 ## Reproduce
 ```bash
-cd recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/raw && sha256sum -c SHA256SUMS.txt && cd .. && python3 summary.py
+cd recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/raw && sha256sum -c SHA256SUMS.txt && cd .. && python summary.py
 ```

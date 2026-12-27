@@ -30,15 +30,14 @@ jobs:
         with: {python-version: "${{ matrix.python }}"}
       - name: Every published file matches its SHA-256
         run: python tools/verify_all.py
+      - name: The facts on the front page are those of the files
+        run: python tools/facts.py --check
       - name: Unit tests
         run: python -m unittest discover -s tests
-      - name: The recipe scripts run and reproduce the published files
+      - name: Recount every figure that has a script, then every SHA-256 (the command in the README)
         run: |
           set -e
-          for s in recipes/0[34][0-9]*/*.py; do
-            echo "== $s"
-            (cd "$(dirname "$s")" && python "$(basename "$s")" > /dev/null)
-          done
+          python tools/recount.py
           git diff --exit-code
       - name: The menu 003 commands run
         run: |
@@ -88,7 +87,7 @@ jobs:
           PYTHONPATH: tests
         run: |
           python -m pip install --quiet coverage==7.18.0
-          python -B -m coverage run -m unittest test_verify_all test_commit_email_check
+          python -B -m coverage run -m unittest test_verify_all test_commit_email_check test_recount test_probe_counts test_facts
           python -m coverage combine
           python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY" || true
           python -m coverage report --fail-under=90

@@ -13,7 +13,7 @@ Derived or transcribed (see `DERIVED.md`): `build_receipt.json`, `launch_flags.t
 - `launch_flags.txt`, `build_receipt.json`, `download_receipt.json`: how the server was built, downloaded and launched.
 - `review_scoreboard.csv`: the independent reviewer's table plus the metrics-file word counts.
 - `gpu_after.csv`: GPU memory and temperature after the start-up checks.
-- `SHA256SUMS.txt`: hashes of every file here. Some files use CRLF line endings: clone with `git config core.autocrlf false` before checking.
+- `SHA256SUMS.txt`: hashes of every file here. Some files use CRLF line endings, and `.gitattributes` keeps them in a clone.
 
 No prompts, outputs, host names, addresses, ports, paths or user names are included. Nothing here is a quality evaluation.
 

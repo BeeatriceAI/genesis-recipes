@@ -1,6 +1,6 @@
 # Recipe 039: Qwen4-35B-A3B in five quantizations: GPU memory, writing speed and reading speed
 
-> Label in this repo: MEASURED (one machine, one session on 2026-12-05, 3 requests per cell). Raw rows in `raw/`; `python3 summary.py --markdown` prints the table below.
+> Label in this repo: MEASURED (one machine, one session on 2026-12-05, 3 requests per cell). Raw rows in `raw/`; `python summary.py --markdown` prints the table below.
 
 ![GPU memory, writing speed and prompt reading speed of five builds, relative to Q8_0](memory-and-speed.png)
 
@@ -63,6 +63,6 @@ This is the nearest standard command, not the one we ran (ours went through the 
 
 ## Verify
 ```bash
-python3 summary.py --markdown
+python summary.py --markdown
 cd raw && sha256sum -c SHA256SUMS.txt
 ```

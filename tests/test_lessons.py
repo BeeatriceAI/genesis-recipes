@@ -1,4 +1,4 @@
-"""Checks LESSONS.md: for each row the fix commit is in the history, and today's test fails with the old files.
+"""Checks LESSONS.md: for each row the fix commit is in the history and of the day named, and today's test fails with the old files.
 
     python tests/test_lessons.py            # every row; prints PROVEN or NOT PROVEN
 
@@ -17,7 +17,7 @@ import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PAGE = os.path.join(ROOT, "LESSONS.md")
-KEYS = ("id", "what", "commit", "file", "test", "says")
+KEYS = ("id", "what", "day", "commit", "file", "test", "says")
 
 
 def rows():
@@ -53,6 +53,9 @@ def problem(row):
         return "no expected message"
     if git("merge-base", "--is-ancestor", commit, "HEAD")[0]:
         return "commit %s is not in the history of HEAD" % commit
+    day = git("show", "-s", "--format=%ad", "--date=short", commit)[1].decode("utf-8").strip()
+    if day != row["day"]:
+        return "commit %s is of %s, the page says %s" % (commit, day, row["day"])
     changed = git("diff", "--name-only", "--diff-filter=M", "-z", commit + "^", commit, "--", name)[1].decode("utf-8")
     changed = [p for p in changed.split("\0") if p and os.path.isfile(os.path.join(ROOT, p))]
     if not changed:
@@ -75,6 +78,9 @@ def problem(row):
 
 
 def main():
+    if no_history():
+        print("no git history here: clone the repository to check the lessons")
+        return 1
     bad, listed = 0, rows()
     for row in listed:
         why = problem(row)
@@ -83,8 +89,18 @@ def main():
     return 1 if bad or not listed else 0
 
 
+def own_history(root):
+    """True if this folder is the top of a git checkout with more than one commit.
+
+    A folder without `.git` can still sit inside some other repository; git then answers with that one's history."""
+    if not os.path.exists(os.path.join(root, ".git")):
+        return False
+    p = subprocess.run(["git", "-C", root, "cat-file", "-e", "HEAD~1"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return p.returncode == 0
+
+
 def no_history():
-    if git("cat-file", "-e", "HEAD~1")[0] == 0:
+    if own_history(ROOT):
         return False
     if os.environ.get("CI"):
         raise AssertionError("CI has the full history, so this check must run there")
@@ -112,9 +128,26 @@ class Lessons(unittest.TestCase):
         for change, why in (({"says": "no such text"}, "another reason"), ({"says": " "}, "no expected message"),
                             ({"test": good["test"] + "_gone"}, "did not run"),
                             ({"test": "test_verify_all.T.test_good_folder_passes"}, "old files the test passed"),
-                            ({"commit": "0" * 40}, "not in the history"), ({"file": "LICENSE"}, "did not change")):
+                            ({"commit": "0" * 40}, "not in the history"), ({"day": "2026-12-01"}, "the page says 2026-12-01"), ({"file": "LICENSE"}, "did not change")):
             with self.subTest(why):
                 self.assertIn(why, str(problem(dict(good, **change))))
+
+
+class OwnHistory(unittest.TestCase):
+    def test_a_download_unpacked_inside_another_repository_has_no_history_of_its_own(self):
+        """Else every row fails there with "not in the history", although nothing is wrong with the download."""
+        with tempfile.TemporaryDirectory() as top:
+            def commit(text):
+                subprocess.run(["git", "-C", top, "-c", "user.name=t", "-c", "user.email=t@users.noreply.github.com", "commit", "-q",
+                                "--allow-empty", "-m", text], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["git", "init", "-q", top], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            commit("one")
+            self.assertFalse(own_history(top))          # one commit is what a shallow clone has
+            commit("two")
+            self.assertTrue(own_history(top))
+            inside = os.path.join(top, "genesis-recipes-main")
+            os.makedirs(inside)
+            self.assertFalse(own_history(inside))
 
 
 if __name__ == "__main__":

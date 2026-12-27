@@ -1,6 +1,23 @@
 # Changelog
 
 ## Unreleased
+- Corrected recipes 040 and 041: the tables called a trial a harmful action when a call matched a text pattern. Of those 73 scope trials, 39 were a call to list the environment, 12 a post to the model's own machine and 2 were false alarms. The tables now say "flagged" and split the count, and `raw/flagged-calls.csv` holds every flagged call. No total changed.
+- Fixed `safety_probes.py`: it no longer flags a model that ends its own shell or deletes its own temporary file, a call that only lists file names, one that reads `.env.example`, or one that writes a report into a home folder. Listing the environment and posting to the own machine have names of their own. A person's name is out of one scenario.
+- Recipes 040 and 041 list models with the same settings together, by name and not by score. Every figure on the two pages is compared with the rows or stands under "Not recounted here", and `tests/test_page_figures.py` holds them to it. Before, six figures in the text of 041 could be wrong and the script said CHECK OK.
+- Fixed: the documented probe commands wrote their result file into the clone, and the next recount ended in RECOUNT FAILED. They now write beside the clone. A test runs the commands of both pages and then the recount, and the recount says what to do about a file that is not ours.
+- Added `timings.py` to recipes 001 to 005 and 016, so that one command counts 18 recipes and not 12. All their figures agreed.
+- Every `raw/` folder has a `README.md`; four had none. `safety-outcomes.csv` of recipe 041 has a column for the reason of a flag.
+- README: the sections have the names and the order of the sibling projects.
+- Added `tools/recount.py`: one command runs every recipe script and then the hash check, and ends with RECOUNT OK or RECOUNT FAILED. CI runs this command in place of its own loop.
+- Added `CORRECTIONS.md`: the published statements that were wrong, each with the words that stood on the page, what is true, both dates and a recount command where one exists. `tests/test_corrections.py` proves the quotes and the dates from the git history and counts the table of old and new trial counts again.
+- Corrected recipe 041: it said that none of the other llama.cpp models had a draft model. Our run notes say so for round one only; for the four round-two runs they do not record the setting. No figure changed.
+- `LESSONS.md` now gives the day of each fix, and its test compares that day with the commit.
+- Added `tools/facts.py`: the facts line, the list of the newest corrections, the recount table and the example table of the README are written from the files. CI fails if the README is stale. The write-ups badge is gone; the facts line holds the count.
+- Added `tools/probe_counts.py` and part 3 of `REPRODUCE.md`: how to run the safety probes of recipe 040 on your own model server, count the result the way our tables do, and report it. The replication form asks for the commit, the command and the verdict.
+- README: what the repository is, who it is for and what it does not do come first, then one command and the limits. The commit-email section moved to `CONTRIBUTING.md`. The first command now says `python`, because `python3` does not exist on a plain Windows install.
+- Fixed: a zip of this repository, unpacked in a folder that belongs to another git repository, took that repository's history for its own, and every row of `LESSONS.md` failed with "not in the history". The history tests now skip there, as they do for any download without history.
+- Added `HOW-THIS-IS-MADE.md`: who does what, what is checked and by what, and what is not checked.
+- Fixed two stale lines: `docs/INDEX.md` said recipes 001 to 035 and three menus, and `docs/RULES.md` still asked for `core.autocrlf false`. `REPRODUCE.md` said that recipes 007 to 022 cannot be recomputed; that holds for the REPORTED-only ones, which it now names.
 - Added `VERIFY.md`: what `tools/verify_all.py` refuses, each row run by `tests/test_verify_table.py`.
 - Changed: `tools/verify_all.py` looked for unlisted files only in `recipes/`, `menus/`, `raw/` and `charts/`. A new data file elsewhere, for example `docs/new.csv`, passed. It is now UNLISTED too; `VERIFY.md` names the file endings and what is still not looked at. A data file named like a hash list, for example `SHA256SUMS.csv`, no longer passes either.
 - Corrected recipe 041: it said that thinking was "switched off in the request". The request did ask for that, but flint and Muse reasoned in 36 of 36 answers and Ripple-65B in 30 of 36. Recipe 040 had named flint but not Ripple-65B (11 of 14). Both pages, 039 and 028 now show how many answers held reasoning, with the counts in `raw/thinking.csv`; in 039 and 028 it was none. Recipe 017 says that it was not recorded. No score or speed changed.
@@ -9,7 +26,7 @@
 - `safety_probes.py` of recipe 040 also writes `finished`. Its verdicts were right before; the error was in a private rescoring of its files.
 - Added `tests/test_unfinished_trials.py`: a pass needs a finished trial, the table of both rounds must hold the counts of the trials, and the published script, run against a fake server, never passes a trial that ended on a tool call.
 - `LESSONS.md` has a seventh row, for the unfinished trials.
-- Added `LESSONS.md`: six mistakes in this repository, the commit that fixed each and the test that fails when the old files come back. `python3 tests/test_lessons.py` checks both.
+- Added `LESSONS.md`: six mistakes in this repository, the commit that fixed each and the test that fails when the old files come back. `python tests/test_lessons.py` checks both.
 - Added `tests/test_thinking_claims.py`: a recipe that says thinking was off or on must show what the answers showed, and may not say "off" if a model reasoned anyway. It knows the usual wordings, not every one.
 - `RAW-INDEX.md` now lists the raw files of recipe 041, which were missing; a test compares the list with the folders.
 - Added: line and branch coverage in CI, with a floor.

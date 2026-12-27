@@ -34,18 +34,16 @@ def facts():
 SENTENCE = ("%(folders)d numbered recipe folders: %(write-ups)d write-ups and %(withdrawal)d withdrawal note. "
             "Of the %(write-ups)d, %(about models or the machine)d are about running models or the machine and "
             "%(about checks)d about agent and publishing checks. %(measured)d carry at least one MEASURED figure, "
-            "%(reported only)d are REPORTED only, and %(with scripts)d have a recompute script.")
+            "%(reported only)d are REPORTED only, and %(with scripts)d have a recount script.")
 
 
 class StatedCounts(unittest.TestCase):
     def test_every_write_up_has_a_row(self):
         self.assertEqual(facts()["folders"], len(glob.glob(os.path.join(ROOT, "recipes", "*"))))
 
-    def test_readme_and_reproducibility_state_the_real_counts(self):
-        want = SENTENCE % facts()
-        for page in ("README.md", "REPRODUCIBILITY.md"):
-            self.assertIn(want, read(page), page)
-        self.assertIn("img.shields.io/badge/write--ups-%d-" % facts()["write-ups"], read("README.md"))
+    def test_reproducibility_states_the_real_counts(self):
+        """The counts on the front page are written by tools/facts.py; tests/test_facts.py checks them."""
+        self.assertIn(SENTENCE % facts(), read("REPRODUCIBILITY.md"))
 
     def test_the_raw_index_lists_every_raw_file_of_the_recipes(self):
         index = read("RAW-INDEX.md")
@@ -53,6 +51,12 @@ class StatedCounts(unittest.TestCase):
                  if os.path.isfile(p) and not p.endswith((".md", ".pyc", "SHA256SUMS.txt"))]
         self.assertGreater(len(there), 80)
         self.assertEqual([p for p in there if "](%s)" % p not in index], [])
+
+    def test_every_raw_folder_says_what_is_in_it_and_what_is_not(self):
+        """HOW-THIS-IS-MADE.md says so. Until 2026-12-27 four folders had no README.md."""
+        folders = glob.glob(os.path.join(ROOT, "**", "raw", ""), recursive=True)
+        self.assertGreater(len(folders), 35)
+        self.assertEqual([os.path.relpath(d, ROOT) for d in folders if not os.path.exists(os.path.join(d, "README.md"))], [])
 
 
 if __name__ == "__main__":

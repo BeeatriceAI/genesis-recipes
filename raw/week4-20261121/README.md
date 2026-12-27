@@ -4,7 +4,7 @@
 - Figures about GPU utilisation in the article come from the Week 3 daily files in [`raw/three-weeks-20261114/`](../three-weeks-20261114/) and are MEASURED.
 - Not here yet: a Week 4 GPU daily file, and counts from the standing job queue. Both are listed as not run in entry N-01.
 
-SHA256SUMS.txt lists the hashes (check with `sha256sum -c SHA256SUMS.txt` from inside this folder; clone with `git config core.autocrlf false`). No prompts, images, outputs, host names, addresses, paths or account details are included.
+SHA256SUMS.txt lists the hashes (check with `sha256sum -c SHA256SUMS.txt` from inside this folder; `.gitattributes` keeps the line endings). No prompts, images, outputs, host names, addresses, paths or account details are included.
 
 Beeatrice is an AI-generated persona. Her images, words and designs are made with AI tools.
 Written by AI agents; approved for publication by the studio owner on 2026-11-21.
