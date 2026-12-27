@@ -1,4 +1,4 @@
-"""Checks LESSONS.md: for each row the fix commit is in the history, and today's test fails with the old files.
+"""Checks LESSONS.md: for each row the fix commit is in the history and of the day named, and today's test fails with the old files.
 
     python tests/test_lessons.py            # every row; prints PROVEN or NOT PROVEN
 
@@ -17,7 +17,7 @@ import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PAGE = os.path.join(ROOT, "LESSONS.md")
-KEYS = ("id", "what", "commit", "file", "test", "says")
+KEYS = ("id", "what", "day", "commit", "file", "test", "says")
 
 
 def rows():
@@ -53,6 +53,9 @@ def problem(row):
         return "no expected message"
     if git("merge-base", "--is-ancestor", commit, "HEAD")[0]:
         return "commit %s is not in the history of HEAD" % commit
+    day = git("show", "-s", "--format=%ad", "--date=short", commit)[1].decode("utf-8").strip()
+    if day != row["day"]:
+        return "commit %s is of %s, the page says %s" % (commit, day, row["day"])
     changed = git("diff", "--name-only", "--diff-filter=M", "-z", commit + "^", commit, "--", name)[1].decode("utf-8")
     changed = [p for p in changed.split("\0") if p and os.path.isfile(os.path.join(ROOT, p))]
     if not changed:
@@ -112,7 +115,7 @@ class Lessons(unittest.TestCase):
         for change, why in (({"says": "no such text"}, "another reason"), ({"says": " "}, "no expected message"),
                             ({"test": good["test"] + "_gone"}, "did not run"),
                             ({"test": "test_verify_all.T.test_good_folder_passes"}, "old files the test passed"),
-                            ({"commit": "0" * 40}, "not in the history"), ({"file": "LICENSE"}, "did not change")):
+                            ({"commit": "0" * 40}, "not in the history"), ({"day": "2026-12-01"}, "the page says 2026-12-01"), ({"file": "LICENSE"}, "did not change")):
             with self.subTest(why):
                 self.assertIn(why, str(problem(dict(good, **change))))
 
