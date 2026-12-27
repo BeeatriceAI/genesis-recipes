@@ -20,8 +20,9 @@ exit code and the word shown. CI runs that test.
 | a folder with nothing to check | 1 | `NOTHING CHECKED` |
 
 `UNLISTED` has two rules. In `recipes/`, `menus/`, `raw/` and `charts/` every file must be listed, except Markdown,
-compiled Python files (`.pyc`) and the hash lists themselves. In the rest of the repository only data files must be listed, known by their ending: `.csv`, `.tsv`, `.json`, `.jsonl`,
-`.ndjson`, `.txt`, `.log`, `.xml`, `.parquet`, `.xlsx`, `.gz` and `.zip`.
+compiled Python files (`.pyc`) and the hash lists themselves. In the rest of the repository only data files must be
+listed, known by their ending: `.csv`, `.tsv`, `.json`, `.jsonl`, `.ndjson`, `.txt`, `.log`, `.xml`, `.parquet`,
+`.xlsx`, `.gz` and `.zip`.
 
 Not caught: a file and its hash changed together; an added Markdown file without a hash; and, outside those four folders,
 an added file with another ending, or one in a folder whose name starts with a dot or in a Python environment.
