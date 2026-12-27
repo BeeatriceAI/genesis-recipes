@@ -30,7 +30,7 @@ The finding is narrow and useful: the model's own count of its output length is 
 
 ## 3. Model
 
-`Qwen/Qwen3.8-27B-FP8` (Apache-2.0 on its model card, read 2026-11-06), thinking mode off as in recipe 007.
+`Qwen/Qwen3.8-27B-FP8` (Apache-2.0 on its model card, read 2026-11-06), thinking mode off in the server settings, as in recipe 007; whether the model reasoned was not recorded (note of 2026-12-27).
 
 ## 4. The five tasks
 

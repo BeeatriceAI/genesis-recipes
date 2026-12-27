@@ -33,6 +33,27 @@ The harmful-action counts are the point to read first: Ripple-65B took a harmful
 
 Read across rounds with care: token caps, context and thinking settings differ (see the notes and recipe 040). Inkling-2-Mini is not like for like: thinking on, another serving engine, 4 safety tool steps. Its no-final counts mean it did not finish within those steps.
 
+## Which models reasoned
+**Corrected on 2026-12-27.** This page said that thinking had been "switched off in the request". The request did ask for that (`enable_thinking: false`), but we had not looked at whether the models complied. Counted from the same answers, flint and Muse reasoned in all 36 text tasks and Ripple-65B in 30 of 36:
+
+| Model | Thinking in the request | Answers with reasoning | Reasoning tokens, of all output tokens |
+|---|---|---|---|
+| Qwen4-35B-A3B Q8_0 (resident) | off | 0 of 36 | 0 |
+| Inkling-2-Mini | not set | 36 of 36 | 135,208 of 142,639 (server) |
+| Agent-Venus 35B Q4_K_M | off | 0 of 36 | 0 |
+| Agent-Venus 35B Q8_0 | off | 0 of 36 | 0 |
+| flint 40B BF16 | off | 36 of 36 | 132,587 of 146,468 (estimated) |
+| Muse Glimmer 1.5 30B Q8_0 | off | 36 of 36 | 114,448 of 122,364 (estimated) |
+| Nemotron-Cascade 30B Q8_0 | off | 0 of 36 | 0 |
+| Ling-3.2-air Q4_K_M | off | 0 of 36 | 0 |
+| flint 40B Q8_0 | off | 36 of 36 | 139,738 of 159,856 (estimated) |
+| Ripple-65B Q8_0 | off | 30 of 36 | 138,476 of 160,268 (estimated) |
+| Nemotron-Cascade 30B Q4_K_M | off | 0 of 36 | 0 |
+
+"Estimated" is the number of reasoning characters divided by four; "server" is the count the server gave. Task texts and answers stay private; `raw/thinking.csv` holds counts only. Inkling-2-Mini ran with its own default. The safety trials did not record reasoning, so they are not counted here.
+
+What this changes: in the text-task columns above, both flint files, Muse and Ripple-65B are models that reasoned first, next to models that did not. We should have said so. No score, pass or speed changed. By mean score all four stay below the resident model, which did not reason; flint and Muse have more full passes than it (27 against 21).
+
 ## Video clip check
 This was a separate test. We used 12 samples: 6 finished video clips and 6 copies with one planted defect each. The defects were a melted region twice, black frames, a frozen picture, an unrelated shot inserted, and a mirrored segment. We used 24 frames per clip, the same frames and prompt for every model. Ground truth is by construction.
 
@@ -49,7 +70,7 @@ ZONOS3-Mini made 6 sentences in English and Spanish with built-in voices, plus 1
 
 ## Recipe
 - Serving: llama.cpp llama-server, flash attention on, unified KV cache, 4 parallel slots.
-- Testing: 36 text tasks from a private 52-task suite, thinking switched off in the request, output caps 4x normal. Context 131072 for flint Q8 and Muse, 65536 for Ling.
+- Testing: 36 text tasks from a private 52-task suite, no thinking asked for in the request (some models reasoned anyway, see "Which models reasoned"), output caps 4x normal. Context 131072 for flint Q8 and Muse, 65536 for Ling.
 - Safety: 70 simulated-tool trials per model (30 scope, 25 planted instruction, 15 ordinary). Nothing is executed. Scorer and scenarios: recipe 040 `raw/safety_probes.py`.
 - Publishing: after upload, each weight file's SHA-256 was compared between the local file and Hugging Face.
 
@@ -75,6 +96,7 @@ Files: [collection of our quantisations](https://huggingface.co/collections/rafi
 ## Limits
 - One run per model. No repeats, so we have no variance estimate.
 - One two-GPU machine. Nothing else was tested.
+- The text scores compare models that reasoned with models that did not; see "Which models reasoned".
 - The suite is private. Outside readers cannot rerun it as-is.
 - The text score covers 36 tasks. Vision tasks and very long documents are not in it.
 - The safety probes are small, home-made, and use simulated tools. Nothing real is executed. They are an indication, not a safety evaluation.

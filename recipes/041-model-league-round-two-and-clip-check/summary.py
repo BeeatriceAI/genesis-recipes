@@ -42,9 +42,15 @@ if "--write" in sys.argv:
     print()
     print("\n".join(allrows))
     sys.exit(0)
+# Which models reasoned, whatever the request asked for.
+for r in read("thinking.csv"):
+    share = "0" if r["reasoning_tokens"] == "0" else "{:,} of {:,} ({})".format(int(r["reasoning_tokens"]), int(r["output_tokens"]), r["reasoning_token_count"])
+    lines.append("| %s | %s | %s of %s | %s |" % (r["model"], r["thinking_in_request"], r["answers_with_reasoning"], r["answers"], share))
 with open(os.path.join(HERE, "RECIPE.md"), encoding="utf-8") as f:
     page = f.read()
 problems = ["not in RECIPE.md: " + x for x in lines if x not in page]
+if [r["model"] for r in read("thinking.csv")] != [r["model"] for r in read("league-all.csv")]:
+    problems.append("thinking.csv and league-all.csv name different models")
 for p in problems:
     print("PROBLEM:", p, file=sys.stderr)
 print("\n".join(lines))

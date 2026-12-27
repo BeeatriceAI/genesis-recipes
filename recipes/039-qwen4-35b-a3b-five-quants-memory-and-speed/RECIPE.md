@@ -33,9 +33,21 @@ Median of 3 requests, [lowest-highest]. "Writing" is decode, "reading" is prompt
 | Hardware | one 96 GB workstation-class GPU, idle, exclusive; model files on NVMe SSD |
 | Engine | llama.cpp commit `1579b02545274244eb159d204218d8dfab37baf0`, CUDA build |
 | Server flags | `--n-gpu-layers all --flash-attn on --parallel 1 --threads 8 -c 131072 -ctk q8_0 -ctv q8_0 --jinja` |
-| Requests | one at a time, 256 output tokens, prompt cache off and a unique first line, thinking off, temperature 0.7 |
+| Requests | one at a time, 256 output tokens, prompt cache off and a unique first line, temperature 0.7; no thinking asked for (see below) |
 | Files | Q8_0 from ggml-org; the other four are ours, no importance matrix: [Hugging Face](https://huggingface.co/rafikiaos/Qwen4-35B-A3B-GGUF-noimatrix) |
 | Speed source | the server's own timings, per request |
+
+**Note of 2026-12-27.** The table above said "thinking off". The speed rows did not record whether the model reasoned, so that was the setting and not something we saw. The quality runs of the same five files, 36 tasks in three passes, did record it, and there no answer held reasoning:
+
+| Model | Thinking in the request | Answers with reasoning | Reasoning tokens, of all output tokens |
+|---|---|---|---|
+| Q8_0 (ggml-org) | off | 0 of 108 | 0 |
+| Q6_K | off | 0 of 108 | 0 |
+| Q5_K_M | off | 0 of 108 | 0 |
+| Q4_K_M | off | 0 of 108 | 0 |
+| IQ4_XS | off | 0 of 108 | 0 |
+
+The counts are in `raw/thinking.csv`; the tasks and answers are private.
 
 ## What this does not show
 - Other GPUs, CPU offload, several users at once, speculative decoding, or prompts longer than 28,347 tokens (the tier is called `32k` in the raw file; the real prompts were 28,338 to 28,347 tokens).
