@@ -86,8 +86,14 @@ def main():
     return 1 if bad or not listed else 0
 
 
+def own_history(root):
+    """True if this folder has a git history of more than one commit."""
+    p = subprocess.run(["git", "-C", root, "cat-file", "-e", "HEAD~1"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return p.returncode == 0
+
+
 def no_history():
-    if git("cat-file", "-e", "HEAD~1")[0] == 0:
+    if own_history(ROOT):
         return False
     if os.environ.get("CI"):
         raise AssertionError("CI has the full history, so this check must run there")
@@ -104,6 +110,21 @@ class Lessons(unittest.TestCase):
         for row in rows():
             with self.subTest(row["id"]):
                 self.assertIsNone(problem(row))
+
+    def test_a_download_unpacked_inside_another_repository_has_no_history_of_its_own(self):
+        """Else every row fails there with "not in the history", although nothing is wrong with the download."""
+        with tempfile.TemporaryDirectory() as top:
+            def commit(text):
+                subprocess.run(["git", "-C", top, "-c", "user.name=t", "-c", "user.email=t@users.noreply.github.com", "commit", "-q",
+                                "--allow-empty", "-m", text], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["git", "init", "-q", top], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            commit("one")
+            self.assertFalse(own_history(top))          # one commit is what a shallow clone has
+            commit("two")
+            self.assertTrue(own_history(top))
+            inside = os.path.join(top, "genesis-recipes-main")
+            os.makedirs(inside)
+            self.assertFalse(own_history(inside))
 
     def test_every_table_row_is_read(self):
         """A row with a missing cell must not drop out unseen."""
