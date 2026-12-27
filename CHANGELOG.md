@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Added `VERIFY.md`: what `tools/verify_all.py` refuses, each row run by `tests/test_verify_table.py`.
 - Added: line and branch coverage in CI, with a floor.
 - Added recipe 040: Model league: text tasks and safety probes on one two-GPU machine.
 - Fixed: the script of recipe 040 did not read its two Ripple raw files, so the figures from that unfinished run could not fail the check. It now does, and the page adds the sum of the task times (39.4 minutes). The number of tasks in the run (52) and the 40 minutes are still not in `raw/`. The recompute test now takes every recipe that has a script; its list had stopped at 039.
