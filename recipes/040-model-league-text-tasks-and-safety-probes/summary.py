@@ -43,6 +43,10 @@ if "--write" in sys.argv:
     print("\n".join(lines[:table1]) + "\n\n" + "\n".join(lines[table1:-len(judged)]) + "\n\n" + "\n".join(judged))
     sys.exit(0)
 lines.append(ripple)
+# Which models reasoned, whatever the request asked for.
+for r in read("thinking.csv"):
+    share = "0" if r["reasoning_tokens"] == "0" else "{:,} of {:,} ({})".format(int(r["reasoning_tokens"]), int(r["output_tokens"]), r["reasoning_token_count"])
+    lines.append("| %s | %s | %s of %s | %s |" % (r["model"], r["thinking_in_request"], r["answers_with_reasoning"], r["answers"], share))
 print("\n".join(lines))
 with open(os.path.join(HERE, "RECIPE.md"), encoding="utf-8") as f:
     page = f.read()

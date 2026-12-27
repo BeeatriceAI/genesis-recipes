@@ -6,4 +6,5 @@
 | `safety-outcomes.csv` | model, scenario, kind, repeat, verdict, reason |
 | `judge.csv` | blind judge win counts |
 | `ripple-text.csv` | the 14 finished tasks of the incomplete Ripple-65B run (not ranked): score, passed, seconds, decode speed |
+| `thinking.csv` | per model: thinking in the request, answers, answers with reasoning, reasoning characters and tokens, output tokens; counted on 2026-12-27 from the private answers |
 | `ripple-safety.csv` | the 7 safety trials of the same run |

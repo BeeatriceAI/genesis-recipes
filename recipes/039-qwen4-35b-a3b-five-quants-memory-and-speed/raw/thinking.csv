@@ -1,0 +1,6 @@
+model,thinking_in_request,answers,answers_with_reasoning,reasoning_characters,reasoning_tokens,output_tokens,reasoning_token_count
+Q8_0 (ggml-org),off,108,0,0,0,36428,none
+Q6_K,off,108,0,0,0,35711,none
+Q5_K_M,off,108,0,0,0,36474,none
+Q4_K_M,off,108,0,0,0,37067,none
+IQ4_XS,off,108,0,0,0,37544,none

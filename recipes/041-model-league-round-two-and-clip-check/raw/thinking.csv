@@ -1,0 +1,12 @@
+model,thinking_in_request,answers,answers_with_reasoning,reasoning_characters,reasoning_tokens,output_tokens,reasoning_token_count
+Qwen4-35B-A3B Q8_0 (resident),off,36,0,0,0,11998,none
+Inkling-2-Mini,not set,36,36,442769,135208,142639,server
+Agent-Venus 35B Q4_K_M,off,36,0,0,0,11392,none
+Agent-Venus 35B Q8_0,off,36,0,0,0,10656,none
+flint 40B BF16,off,36,36,530403,132587,146468,estimated
+Muse Glimmer 1.5 30B Q8_0,off,36,36,457829,114448,122364,estimated
+Nemotron-Cascade 30B Q8_0,off,36,0,0,0,9049,none
+Ling-3.2-air Q4_K_M,off,36,0,0,0,11475,none
+flint 40B Q8_0,off,36,36,559003,139738,159856,estimated
+Ripple-65B Q8_0,off,36,30,553947,138476,160268,estimated
+Nemotron-Cascade 30B Q4_K_M,off,36,0,0,0,14980,none

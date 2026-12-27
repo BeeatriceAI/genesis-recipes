@@ -32,7 +32,7 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [025](recipes/025-local-full-video-watch-qc-served-open-weight-model/RECIPE.md) | MEASURED | 2 | yes | none | per-window receipt is raw; script not published |
 | [026](recipes/026-our-own-fp8-weights-minimax-h3/RECIPE.md) | MEASURED+REPORTED | 2 | yes | none | 20-job suite CSV is raw; 77 GB vs 154 GB figure is REPORTED |
 | [027](recipes/027-buyer-path-checkout-probe/RECIPE.md) | REPORTED | 1 | yes | none | transcribed receipts only (`receipts.public.json`); settings can be read, numbers cannot be recomputed |
-| [028](recipes/028-qwen4-35b-a3b-llamacpp/RECIPE.md) | REPORTED | 3 | yes | none | tables in RESULTS and `raw/results.json`; run notes not replayed on a clean machine |
+| [028](recipes/028-qwen4-35b-a3b-llamacpp/RECIPE.md) | REPORTED | 4 | yes | none | tables in RESULTS and `raw/results.json`; run notes not replayed on a clean machine |
 | [029](recipes/029-data-owner-audit/RECIPE.md) | REPORTED | 0 | yes | none | process note about one incident; no data files exist; the RECIPE.md hash is in `SHA256SUMS.txt` |
 | 012 | withdrawn | 0 | yes (NOTE.md) | none | withdrawn, see `recipes/012-withdrawn/NOTE.md` |
 | [030](recipes/030-two-card-workstation-thermal-30-days/RECIPE.md) | MEASURED | 5 | yes | thermal_summary.py | minute series, daily table and alert counts; policy lines and fan-probe are REPORTED |
@@ -44,8 +44,8 @@ Legend: **MEASURED** = recomputable from files here. **REPORTED** = from a trans
 | [036](recipes/036-mistral5-nano-95b-a7b-mxfp4-one-card-sm120/RECIPE.md) | MEASURED / REPORTED | 5 | yes | summary.py, serve_nano.sh (command only) | one sample per cell; model text omitted from raw files; memory figures are REPORTED from a log not published |
 | [037](recipes/037-qwen4-35b-a3b-nvfp4-vllm-sm120/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
 | [038](recipes/038-inkling-2-mini-vllm-sm120-engine-check/RECIPE.md) | MEASURED | 2 | yes | summary.py | one sample per cell; model text omitted from raw files; engine check, quality checks unfinished |
-| [039](recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md) | MEASURED | 2 | yes | summary.py | three requests per cell, fixed run order; perplexity and task scores rest on unpublished text |
-| [040](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | MEASURED | 6 | yes | summary.py | one run per model per text task; five trials per safety scenario; task texts are private and omitted |
+| [039](recipes/039-qwen4-35b-a3b-five-quants-memory-and-speed/RECIPE.md) | MEASURED | 3 | yes | summary.py | three requests per cell, fixed run order; perplexity and task scores rest on unpublished text |
+| [040](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | MEASURED | 7 | yes | summary.py | one run per model per text task; five trials per safety scenario; task texts are private and omitted |
 | [041](recipes/041-model-league-round-two-and-clip-check/RECIPE.md) | MEASURED | 6 | yes | summary.py | one run per model; 12-clip check with one prompt; task texts and clips are private and omitted |
 
 ## Summary

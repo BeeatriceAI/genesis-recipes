@@ -17,6 +17,15 @@ Qwen4 rows: model files on SSD, token caps at 3x the initial plan. The Qwen 3.8 
 | Qwen4, effort low | 0.975 | 40 of 49 | 2 | 2.9 | 22.2 | 198.5 | 59575 | 0 | 6f07a393d6721556, 5596f0ccc33d1d02 |
 | Qwen4, effort high | 0.956 | 38 of 49 | 1 | 4.6 | 30.3 | 204.0 | 91418 | 1 | 4399d6321f374826, 5596f0ccc33d1d02 |
 
+Note of 2026-12-27: "thinking off" and "effort off" name the setting that was sent. We went back to the two private receipts of those rows and counted whether the models kept to it. They did:
+
+| Model | Thinking in the request | Answers with reasoning | Reasoning tokens, of all output tokens |
+|---|---|---|---|
+| Qwen 3.8 27B FP8 | off | 0 of 49 | 0 |
+| Qwen4, effort off | off | 0 of 49 | 0 |
+
+The counts are also in `raw/thinking.csv`.
+
 ## Quality by category (same runs)
 
 The 13-still vision check's expected answers came from the Qwen 3.8 side's own earlier outputs (plus shot-list text), which favors Qwen 3.8; no human confirmation yet.

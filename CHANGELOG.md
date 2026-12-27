@@ -3,6 +3,10 @@
 ## Unreleased
 - Added `VERIFY.md`: what `tools/verify_all.py` refuses, each row run by `tests/test_verify_table.py`.
 - Changed: `tools/verify_all.py` looked for unlisted files only in `recipes/`, `menus/`, `raw/` and `charts/`. A new data file elsewhere, for example `docs/new.csv`, passed. It is now UNLISTED too; `VERIFY.md` names the file endings and what is still not looked at. A data file named like a hash list, for example `SHA256SUMS.csv`, no longer passes either.
+- Corrected recipe 041: it said that thinking was "switched off in the request". The request did ask for that, but flint and Muse reasoned in 36 of 36 answers and Ripple-65B in 30 of 36. Recipe 040 had named flint but not Ripple-65B (11 of 14). Both pages, 039 and 028 now show how many answers held reasoning, with the counts in `raw/thinking.csv`; in 039 and 028 it was none. Recipe 017 says that it was not recorded. No score or speed changed.
+- Added `LESSONS.md`: six mistakes in this repository, the commit that fixed each and the test that fails when the old files come back. `python3 tests/test_lessons.py` checks both.
+- Added `tests/test_thinking_claims.py`: a recipe that says thinking was off or on must show what the answers showed, and may not say "off" if a model reasoned anyway. It knows the usual wordings, not every one.
+- `RAW-INDEX.md` now lists the raw files of recipe 041, which were missing; a test compares the list with the folders.
 - Added: line and branch coverage in CI, with a floor.
 - Added recipe 040: Model league: text tasks and safety probes on one two-GPU machine.
 - Fixed: the script of recipe 040 did not read its two Ripple raw files, so the figures from that unfinished run could not fail the check. It now does, and the page adds the sum of the task times (39.4 minutes). The number of tasks in the run (52) and the 40 minutes are still not in `raw/`. The recompute test now takes every recipe that has a script; its list had stopped at 039.

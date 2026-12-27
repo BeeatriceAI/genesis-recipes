@@ -1,0 +1,3 @@
+model,thinking_in_request,answers,answers_with_reasoning,reasoning_characters,reasoning_tokens,output_tokens,reasoning_token_count
+Qwen 3.8 27B FP8,off,49,0,0,0,11785,none
+"Qwen4, effort off",off,49,0,0,0,13797,none

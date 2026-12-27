@@ -50,6 +50,10 @@ lines = table + ["| %s | %s |" % (name, " | ".join("%+.1f%%" % ((v[b] / v["q8_0"
 long = [int(r["prompt_tokens"]) for r in speed if r["prompt_tier"] == "32k"]
 lines.append("the real prompts were {:,} to {:,} tokens".format(min(long), max(long)))
 lines.append("(%s windows of 512 tokens)" % "/".join(sorted({r["perplexity_windows"] for r in load})))
+# Which models reasoned, whatever the request asked for.
+for r in read("thinking.csv"):
+    share = "0" if r["reasoning_tokens"] == "0" else "{:,} of {:,} ({})".format(int(r["reasoning_tokens"]), int(r["output_tokens"]), r["reasoning_token_count"])
+    lines.append("| %s | %s | %s of %s | %s |" % (r["model"], r["thinking_in_request"], r["answers_with_reasoning"], r["answers"], share))
 with open(os.path.join(RAW, "..", "RECIPE.md"), encoding="utf-8") as f:
     page = f.read()
 problems = ["not in RECIPE.md: " + x for x in lines if x not in page]

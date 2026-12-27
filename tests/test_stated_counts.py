@@ -47,6 +47,13 @@ class StatedCounts(unittest.TestCase):
             self.assertIn(want, read(page), page)
         self.assertIn("img.shields.io/badge/write--ups-%d-" % facts()["write-ups"], read("README.md"))
 
+    def test_the_raw_index_lists_every_raw_file_of_the_recipes(self):
+        index = read("RAW-INDEX.md")
+        there = [os.path.relpath(p, ROOT).replace(os.sep, "/") for p in glob.glob(os.path.join(ROOT, "recipes", "*", "raw", "**", "*"), recursive=True)
+                 if os.path.isfile(p) and not p.endswith((".md", ".pyc", "SHA256SUMS.txt"))]
+        self.assertGreater(len(there), 80)
+        self.assertEqual([p for p in there if "](%s)" % p not in index], [])
+
 
 if __name__ == "__main__":
     unittest.main()
