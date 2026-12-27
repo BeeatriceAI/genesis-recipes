@@ -110,7 +110,7 @@ The documentation starts at [`docs/INDEX.md`](docs/INDEX.md).
 | See which results have raw files and calculation scripts | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) |
 | Report an error or contribute a result | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | Inspect the seven SVG charts and their source files | [`charts/`](charts/README.md) |
-| Check every `SHA256SUMS` file in a local copy | [`tools/verify_all.py`](tools/verify_all.py) |
+| Check every `SHA256SUMS` file in a local copy | [`tools/verify_all.py`](tools/verify_all.py) (what it refuses: [`VERIFY.md`](VERIFY.md)) |
 | Understand the evidence labels and how small samples are identified | [`docs/RULES.md`](docs/RULES.md) |
 
 Results labelled MEASURED trace to files in the recipe's own `raw/` folder or in the shared [`raw/`](raw/) folder; [`RAW-INDEX.md`](RAW-INDEX.md) lists them. For results labelled REPORTED, the recorded figure is available but the original log is not published.
