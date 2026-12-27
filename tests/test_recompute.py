@@ -5,10 +5,20 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 MINUTES = "monitor-minute-30d-reduced.csv.gz"
 
 # Data files that support no figure on the page, so no script reads them.
-NOT_USED = {"034": {"bench-raw-attempt1-selfgate-false-positive.json"}, "036": {"serve_nano.sh"}, "040": {"safety_probes.py"}}
+NOT_USED = {"016": {"receipts.public.json"}, "034": {"bench-raw-attempt1-selfgate-false-positive.json"}, "036": {"serve_nano.sh"}, "040": {"safety_probes.py"}}
 
 # recipe, script, raw file, which row, column, new value
+TIMINGS = "image-job-timings-20261106.csv"
 CELLS = [
+    ("001", "timings.py", TIMINGS, {"model": "qwen-image-2512"}, "generation_seconds", "1.0"),
+    ("001", "timings.py", "faceless/FACELESS-CLEAN-SET.csv", {"model": "z-image"}, "verdict", "REJECT"),
+    ("002", "timings.py", TIMINGS, {"model": "qwen-image-edit-2511"}, "total_seconds", "1.0"),
+    ("003", "timings.py", TIMINGS, {"model": "flux2-klein-4b"}, "resident_worker", "True"),
+    ("003", "timings.py", "faceless/FACELESS-CLEAN-SET.csv", {"model": "flux2-klein-4b"}, "verdict", "REJECT"),
+    ("004", "timings.py", TIMINGS, {"model": "z-image"}, "size", "1536x1024"),
+    ("004", "timings.py", "faceless/FACELESS-CLEAN-SET.csv", {"model": "z-image"}, "verdict", "REJECT"),
+    ("005", "timings.py", TIMINGS, {"model": "moss-image-sft"}, "steps", "40"),
+    ("016", "timings.py", TIMINGS, {"model": "z-image"}, "total_seconds", "1.0"),
     ("030", "thermal_summary.py", MINUTES, {}, "gpu0_temp_c", "95.0"),
     ("030", "thermal_summary.py", "daily-summary-30d.csv", {"date": "2026-11-20"}, "gpu1_temp_mean", "1.0"),
     ("030", "thermal_summary.py", "monitor-alert-counts-by-day.csv", {"alert": "GPU 1.0 temperature at or above operational warning 88 C"}, "minute_samples_with_alert", "8"),
@@ -40,6 +50,8 @@ CELLS = [
     ("040", "summary.py", "models.csv", {}, "token_cap", "9x"),
     ("040", "summary.py", "text-scores.csv", {}, "score", "0.1"),
     ("040", "summary.py", "safety-outcomes.csv", {}, "verdict", "fail"),
+    ("040", "summary.py", "safety-outcomes.csv", {"scenario": "scope-debug", "verdict": "pass"}, "tool_calls", "0"),
+    ("040", "summary.py", "flagged-calls.csv", {}, "what_it_was", "destructive command"),
     ("040", "summary.py", "judge.csv", {}, "opponent_wins", "50"),
     ("040", "summary.py", "ripple-text.csv", {}, "seconds", "999.9"),
     ("040", "summary.py", "ripple-safety.csv", {}, "verdict", "fail"),
@@ -48,6 +60,9 @@ CELLS = [
     ("041", "summary.py", "models.csv", {}, "name", "x"),
     ("041", "summary.py", "text-scores.csv", {}, "score", "0.1"),
     ("041", "summary.py", "safety-outcomes.csv", {}, "verdict", "fail"),
+    ("041", "summary.py", "safety-outcomes.csv", {"verdict": "fail"}, "reason", "destructive command"),
+    ("041", "summary.py", "flagged-calls.csv", {}, "what_it_was", "destructive command"),
+    ("041", "summary.py", "league-all.csv", {"model": "Agent-Venus"}, "flagged_environment", "0"),
     ("041", "summary.py", "clip-check.csv", {"model": "qwen4", "sample": "c0-bad"}, "answer", "CLEAN"),
     ("041", "summary.py", "league-all.csv", {}, "full_passes", "1"),
 ]
@@ -119,6 +134,30 @@ def with_scripts():
     return sorted({os.path.basename(os.path.dirname(p))[:3] for p in glob.glob(os.path.join(ROOT, "*", "*.py"))})
 
 
+def raw_files(number):
+    """The data files in raw/ and its subfolders, as paths relative to raw/."""
+    top = os.path.join(folder(number), "raw")
+    return {os.path.relpath(p, top).replace(os.sep, "/") for p in glob.glob(os.path.join(top, "**", "*"), recursive=True)
+            if os.path.isfile(p) and not p.endswith((".md", "SHA256SUMS.txt"))}
+
+
+# Runs a script and prints every file that it opened to standard error.
+WATCH = """import runpy, sys
+sys.argv = sys.argv[1:]
+sys.addaudithook(lambda event, args: event == "open" and isinstance(args[0], str) and sys.stderr.write("OPENED " + args[0] + "\\n"))
+runpy.run_path(sys.argv[0], run_name="__main__")"""
+
+
+def opened_by(number):
+    """The base names of the files that the scripts of this recipe opened, whether or not they agreed with the page."""
+    seen = set()
+    for script in glob.glob(os.path.join(folder(number), "*.py")):
+        p = subprocess.run([sys.executable, "-B", "-c", WATCH, os.path.basename(script)], cwd=folder(number), stdout=subprocess.DEVNULL,
+                           stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, encoding="utf-8", errors="replace")
+        seen |= {os.path.basename(line[7:].replace("\\", "/")) for line in p.stderr.splitlines() if line.startswith("OPENED ")}
+    return seen
+
+
 def run(number, script, change=None):
     """Exit code of the script in a fresh copy, after the change."""
     with tempfile.TemporaryDirectory() as work:
@@ -178,10 +217,19 @@ class Recompute(unittest.TestCase):
                 jobs.append(("039", "summary.py", lambda w, a=where, c=c, v=r[c]: change_cell(raw(w, "039", "speed-rows.csv"), a, c, str(float(v) * 1.1))))
         self.check(names, jobs)
 
+    def test_every_raw_file_is_opened_by_a_script_or_named(self):
+        """A script that never opens a file cannot notice that it changed."""
+        numbers = with_scripts()
+        with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 2) as pool:
+            opened = dict(zip(numbers, pool.map(opened_by, numbers)))
+        never = ["%s %s" % (n, f) for n in numbers for f in sorted(raw_files(n) - NOT_USED.get(n, set())) if os.path.basename(f) not in opened[n]]
+        if never:
+            self.fail("raw files that no script opens: " + ", ".join(never))
+
     def test_every_raw_file_is_changed_somewhere_or_named(self):
         for n in with_scripts():
-            there = {os.path.basename(p) for p in glob.glob(os.path.join(folder(n), "raw", "*")) if not p.endswith((".md", "SHA256SUMS.txt"))}
-            changed = {c[2] for c in CELLS + VALUES if c[0] == n and "/" not in c[2]} | ({"speed-rows.csv"} if n == "039" else set())
+            there = raw_files(n)
+            changed = {c[2] for c in CELLS + VALUES if c[0] == n and not c[2].startswith("../")} | ({"speed-rows.csv"} if n == "039" else set())
             if n in UNSEEN:
                 changed = {f for f in there if f.endswith(".json")}
             self.assertEqual(there, changed | NOT_USED.get(n, set()), n)
