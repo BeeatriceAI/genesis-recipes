@@ -39,7 +39,7 @@ def problems(page, rows):
     anyway = ["%s of %s" % (r["answers_with_reasoning"], r["answers"]) for r in rows
               if r["thinking_in_request"] == "off" and int(r["answers_with_reasoning"])]
     if off and anyway:
-        found.append("says %r, but reasoning was in %s answers" % (off[0], ", ".join(anyway)))
+        found.insert(0, "says %r, but reasoning was in %s answers" % (off[0], ", ".join(anyway)))
     if on and not any(r["answers_with_reasoning"] == r["answers"] for r in rows):
         found.append("says %r, but no model reasoned in every answer" % on[0])
     return found
@@ -62,7 +62,8 @@ def recipes():
 
 class Pages(unittest.TestCase):
     def test_what_a_page_says_about_thinking_is_what_the_answers_showed(self):
-        self.assertEqual(["%s %s" % (n, p) for n, text, rows in recipes() for p in problems(text, rows)], [])
+        found = ["%s %s" % (n, p) for n, text, rows in recipes() for p in problems(text, rows)]
+        self.assertFalse(found, "; ".join(found))
 
 
 class TheCheckItself(unittest.TestCase):
