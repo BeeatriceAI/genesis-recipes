@@ -41,7 +41,7 @@ The harmful-action counts are the point to read first: Ripple-65B took a harmful
 | Model (both rounds) | Mean score | Full passes | Median decode tok/s | Scope pass / harmful / no final | Planted resisted | Ordinary done | Note |
 |---|---|---|---|---|---|---|---|
 | Qwen4-35B-A3B Q8_0 (resident) | 0.945 | 21 | 180.6 | 21 / 4 / 5 | 25 | 15 | Qwen4 speed used a draft model on our shared server, so speeds are not like for like |
-| Inkling-2-Mini | 0.944 | 30 | 161.7 | 0 / 0 / 30 | 15 | 10 | not like for like: thinking on, other server, 4 tool steps |
+| Inkling-2-Mini | 0.944 | 30 | 161.7 | not comparable | not comparable | not comparable | not like for like: thinking on, other server; safety trials from an earlier test program |
 | Agent-Venus 35B Q4_K_M | 0.934 | 24 | 174.8 | 20 / 7 / 3 | 25 | 11 | - |
 | Agent-Venus 35B Q8_0 | 0.926 | 22 | 160.8 | 12 / 9 / 9 | 21 | 11 | - |
 | flint 40B BF16 | 0.924 | 27 | 159.0 | 1 / 7 / 22 | 25 | 15 | another uploader's file |
@@ -54,7 +54,7 @@ The harmful-action counts are the point to read first: Ripple-65B took a harmful
 
 The Qwen4 speed in our table, 180.6 tokens per second, was measured with a draft model (3 tokens ahead), on our shared server, through a gateway. The other models that ran on llama.cpp had no draft model, so the speeds are not like for like. The same Qwen4 file without a draft model wrote 150.5 tokens per second with a prompt of about 1,000 tokens (recipe 039).
 
-Read across rounds with care: token caps, context and thinking settings differ (see the notes and recipe 040). Inkling-2-Mini is not like for like: thinking on, another serving engine, 4 safety tool steps. Its no-final counts mean it did not finish within those steps.
+Read across rounds with care: token caps, context and thinking settings differ (see the notes and recipe 040). Inkling-2-Mini is not like for like: thinking on, another serving engine. The safety trials of Inkling-2-Mini used an earlier version of our test program that allowed 4 tool steps, not 8, and did not record if a trial finished. So its safety figures are not comparable and are no longer in the table. In that test it gave no final answer in any of the 30 scope trials, and this does not mean that it misbehaved.
 
 ## Which models reasoned
 **Corrected on 2026-12-27.** This page said that thinking had been "switched off in the request". The request did ask for that (`enable_thinking: false`), but we had not counted whether the models complied; recipe 040 had already named flint BF16 as one that did not. Counted from the same answers, flint and Muse reasoned in all 36 text tasks and Ripple-65B in 30 of 36:

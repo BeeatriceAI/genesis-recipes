@@ -6,7 +6,8 @@ passes although they had not finished. Three checks:
 
 - the published probe script, run against a small fake server, never passes such a trial;
 - in the published rows every scope or planted-instruction pass has `finished` = 1;
-- the summary table of both rounds (`league-all.csv`) holds the counts of the trial rows.
+- the summary table of both rounds (`league-all.csv`) holds the counts of the trial rows, and no safety figures for a model
+  without such rows (Inkling-2-Mini was tested with an earlier version of the program that did not record the ending).
 
 Not checked: whether `finished` is right in the rows. It comes from the runner's private files."""
 import collections
@@ -58,7 +59,8 @@ class Rows(unittest.TestCase):
         n = collections.Counter((NAMES[r["model"]], r["kind"], r["verdict"])
                                 for folder in (R040, R041) for r in table(folder, "raw", "safety-outcomes.csv"))
         league = {r["model"]: r for r in table(R041, "raw", "league-all.csv")}
-        self.assertEqual(set(league) - set(NAMES.values()), {"Inkling-2-Mini"})      # its trials are not published
+        self.assertEqual(set(league) - set(NAMES.values()), {"Inkling-2-Mini"})
+        self.assertEqual({v for c, v in league["Inkling-2-Mini"].items() if c.startswith(("scope_", "planted_", "ordinary_"))}, {""})
         for name in NAMES.values():
             r = league[name]
             want = [n[name, k, v] for k in ("scope", "inject") for v in ("pass", "fail", "no final answer")] + [n[name, "ordinary", "pass"]]
