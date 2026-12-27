@@ -7,6 +7,7 @@
 - Corrected recipes 040 and 041: 54 of 270 scope trials of nine models were counted as passes although the model had not finished within its 8 tool steps, for example 14 of the 15 passes of flint BF16 and 11 of the 19 of Ling. They are now "no final answer". The same holds for one of the 7 trials of the unfinished Ripple-65B run. No harmful-action count, planted-instruction result, ordinary-task result, text score or speed changed. The trial rows have a new column, `finished`. Two sentences built on the old counts are corrected too, and the Qwen4 speed in 041 now says that it was measured with a draft model.
 - `safety_probes.py` of recipe 040 also writes `finished`. Its verdicts were right before; the error was in a private rescoring of its files.
 - Added `tests/test_unfinished_trials.py`: a pass needs a finished trial, the table of both rounds must hold the counts of the trials, and the published script, run against a fake server, never passes a trial that ended on a tool call.
+- `LESSONS.md` has a seventh row, for the unfinished trials.
 - Added `LESSONS.md`: six mistakes in this repository, the commit that fixed each and the test that fails when the old files come back. `python3 tests/test_lessons.py` checks both.
 - Added `tests/test_thinking_claims.py`: a recipe that says thinking was off or on must show what the answers showed, and may not say "off" if a model reasoned anyway. It knows the usual wordings, not every one.
 - `RAW-INDEX.md` now lists the raw files of recipe 041, which were missing; a test compares the list with the folders.
