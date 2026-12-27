@@ -24,8 +24,9 @@ def run(*args):
     with contextlib.redirect_stdout(said):
         try:
             code = facts.main(["facts.py"] + list(args))
-        except SystemExit as stop:
-            code, _ = 2, print(stop)
+        except SystemExit as stop:               # facts.py stops with a sentence when the files do not fit
+            print(stop)
+            code = 2
     return code, said.getvalue()
 
 
