@@ -3,7 +3,7 @@
 Usage (from the repository root): python3 tools/verify_all.py [folder]
 Each line is `<sha256>  <path relative to the sums file>`. Files are hashed as raw bytes, so line endings matter:
 `.gitattributes` switches off git's conversion (the CSV files use CRLF in places).
-Every non-Markdown file under recipes/, menus/, raw/ and charts/ must also be listed in some sums file (UNLISTED otherwise),
+Every file under recipes/, menus/, raw/ and charts/ must also be listed in some sums file, except .md and .pyc (UNLISTED otherwise),
 and so must every data file (see DATA) in the rest of the repository, except in dot folders and Python environments.
 Exit code 0 only if at least one file was checked, every listed file exists and matches, and no data file is unlisted.
 This cannot detect someone who changes a file and its hash together, and Markdown added without a hash is not reported. Folders with no sums file are listed at the end (info only)."""
@@ -35,13 +35,11 @@ for d, dirs, files in os.walk(root):
 unlisted = 0
 for d, dirs, files in os.walk(root):
     top = os.path.relpath(d, root).split(os.sep)[0]
-    if top in FOLDERS:
-        dirs[:] = [x for x in dirs if x != '__pycache__']
-    else:
-        dirs[:] = [x for x in dirs if x != '__pycache__' and x[0] != '.' and not os.path.exists(os.path.join(d, x, 'pyvenv.cfg'))]
+    if top not in FOLDERS:
+        dirs[:] = [x for x in dirs if x[0] != '.' and not os.path.exists(os.path.join(d, x, 'pyvenv.cfg'))]
     for f in sorted(files):
         p = os.path.join(d, f)
-        wanted = not f.lower().endswith('.md') if top in FOLDERS else f.lower().endswith(DATA)
+        wanted = not f.lower().endswith(('.md', '.pyc')) if top in FOLDERS else f.lower().endswith(DATA)
         if wanted and not is_sums(f) and os.path.normpath(p) not in listed:
             print('UNLISTED', p); unlisted += 1
 print(f'{nfiles} sums files, {ok} files OK, {bad} mismatched, {missing} missing')
