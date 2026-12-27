@@ -21,6 +21,8 @@ import subprocess
 import sys
 import unittest
 
+from test_lessons import no_history         # a zip download or a shallow clone has none
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PAGE = os.path.join(ROOT, "CORRECTIONS.md")
 FIELDS = ("Where", "Said from", "Corrected", "We said", "What is true", "Recount", "Held by")
@@ -104,12 +106,6 @@ def trial_table(commit):
     return lines
 
 
-def no_history():
-    if git("cat-file", "-e", "HEAD~1")[0] == 0:
-        return False
-    if os.environ.get("CI"):
-        raise AssertionError("CI has the full history, so this check must run there")
-    return True                              # a zip download or a shallow clone
 
 
 class Corrections(unittest.TestCase):

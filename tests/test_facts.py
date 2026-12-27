@@ -78,8 +78,10 @@ class StaleOrBroken(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = os.path.join(self.tmp.name, "copy")
-        tracked = subprocess.run(["git", "-C", ROOT, "ls-files", "-z", "--cached", "--others", "--exclude-standard"], stdout=subprocess.PIPE)
-        names = tracked.stdout.decode("utf-8").split("\0") if tracked.returncode == 0 else []
+        names = []
+        if os.path.exists(os.path.join(ROOT, ".git")):
+            tracked = subprocess.run(["git", "-C", ROOT, "ls-files", "-z", "--cached", "--others", "--exclude-standard"], stdout=subprocess.PIPE)
+            names = tracked.stdout.decode("utf-8").split("\0") if tracked.returncode == 0 else []
         if not names:                         # a zip download: take every file
             names = [os.path.relpath(os.path.join(d, f), ROOT) for d, _, files in os.walk(ROOT) for f in files if "__pycache__" not in d]
         for path in names:

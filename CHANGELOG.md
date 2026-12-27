@@ -8,6 +8,7 @@
 - Added `tools/facts.py`: the facts line, the list of the newest corrections, the recount table and the example table of the README are written from the files. CI fails if the README is stale. The write-ups badge is gone; the facts line holds the count.
 - Added `tools/probe_counts.py` and part 3 of `REPRODUCE.md`: how to run the safety probes of recipe 040 on your own model server, count the result the way our tables do, and report it. The replication form asks for the commit, the command and the verdict.
 - README: what the repository is, who it is for and what it refuses to do come first, then one command, the limits and the corrections. The commit-email section moved to `CONTRIBUTING.md`. The first command now says `python`, because `python3` does not exist on a plain Windows install.
+- Fixed: a zip of this repository, unpacked in a folder that belongs to another git repository, took that repository's history for its own, and every row of `LESSONS.md` failed with "not in the history". The history tests now skip there, as they do for any download without history.
 - Added `HOW-THIS-IS-MADE.md`: who does what, what is checked and by what, and what is not checked.
 - Fixed two stale lines: `docs/INDEX.md` said recipes 001 to 035 and three menus, and `docs/RULES.md` still asked for `core.autocrlf false`. `REPRODUCE.md` said that recipes 007 to 022 cannot be recomputed; that holds for the REPORTED-only ones, which it now names.
 - Added `VERIFY.md`: what `tools/verify_all.py` refuses, each row run by `tests/test_verify_table.py`.

@@ -78,6 +78,9 @@ def problem(row):
 
 
 def main():
+    if no_history():
+        print("no git history here: clone the repository to check the lessons")
+        return 1
     bad, listed = 0, rows()
     for row in listed:
         why = problem(row)
@@ -87,7 +90,11 @@ def main():
 
 
 def own_history(root):
-    """True if this folder has a git history of more than one commit."""
+    """True if this folder is the top of a git checkout with more than one commit.
+
+    A folder without `.git` can still sit inside some other repository; git then answers with that one's history."""
+    if not os.path.exists(os.path.join(root, ".git")):
+        return False
     p = subprocess.run(["git", "-C", root, "cat-file", "-e", "HEAD~1"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return p.returncode == 0
 

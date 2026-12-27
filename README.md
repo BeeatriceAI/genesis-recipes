@@ -23,12 +23,12 @@ python tools/recount.py
 - If your system has no `python` command, type `python3` (many Linux and macOS systems) or `py` (Windows).
 - On Windows, clone into a short folder such as `C:\gr`. Some paths in this repository are 117 characters long.
 
-Each line names one recipe script and ends with `CHECK OK`. The last line starts with `RECOUNT OK`. On one Windows PC this took 5 seconds (2026-12-27, Python 3.14).
+Each line names one recipe script and ends with `CHECK OK`. The last line starts with `RECOUNT OK`. On one Windows PC it took 5 and 7 seconds in two runs (2026-12-27, Python 3.14).
 
-What it did: each script read the raw files of its recipe, worked the figures out again and compared them with the page. Then every listed file was hashed and compared with its SHA-256. To see it fail, change one value in a file under a `raw/` folder and run it again.
+What it did: each script read the raw files of its recipe, worked the figures out again and compared them with the page. Then every listed file was hashed and compared with its SHA-256. To see it fail, change one value in a file under a `raw/` folder and run it again; `git checkout .` puts the file back.
 
 <!-- facts:begin (python tools/facts.py --write) -->
-**Facts**, written by [`tools/facts.py`](tools/facts.py) and checked in CI: 40 write-ups, 12 of them with a recount script (13 scripts); 207 files under SHA-256; [11 corrections](CORRECTIONS.md) and [7 lessons with a test](LESSONS.md); 131 tests; coverage of `tools/` at least 90%; CI on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 (2026-12-22).
+**Facts**, written by [`tools/facts.py`](tools/facts.py) and checked in CI: 40 write-ups, 12 of them with a recount script (13 scripts); 207 files under SHA-256; [11 corrections](CORRECTIONS.md) and [7 lessons with a test](LESSONS.md); 132 tests; coverage of `tools/` at least 90%; CI on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 (2026-12-22).
 
 41 numbered recipe folders: 40 write-ups and 1 withdrawal note. Of the 40, 35 are about running models or the machine and 5 about agent and publishing checks. 25 carry at least one MEASURED figure, 15 are REPORTED only, and 12 have a recompute script.
 <!-- facts:end -->
