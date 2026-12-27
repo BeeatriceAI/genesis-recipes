@@ -20,6 +20,8 @@ CASES = {
     "a CSV file that no sums file lists, in `raw/`": lambda d: put(d, "raw/new.csv", DATA),
     "the same file in `docs/`, or at the top of the repository": [lambda d: put(d, "docs/new.csv", DATA),
                                                                   lambda d: put(d, "new.csv", DATA)],
+    "the same file in a `__pycache__` folder": [lambda d: put(d, "raw/__pycache__/new.csv", DATA),
+                                                 lambda d: put(d, "docs/__pycache__/new.csv", DATA)],
     "a CSV file with a name like `SHA256SUMS.csv`": lambda d: put(d, "raw/SHA256SUMS.csv", DATA),
     "a script that no sums file lists, in `recipes/`": lambda d: put(d, "recipes/001-x/new.py", b"pass\n"),
     "a script that no sums file lists, in `tools/`": lambda d: put(d, "tools/new.py", b"pass\n"),
