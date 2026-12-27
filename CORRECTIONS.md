@@ -16,6 +16,16 @@ python tests/test_corrections.py
 
 For each entry it looks up the commit, reads the file as it was just before, and requires three things: the quoted words were there, they are not in today's file, and the two dates are the dates of the commits. It then counts again the split under `flagged-not-harmful`, and the table of old and new safety-trial counts under `unfinished-trials`: the old column from the rows as they were before the fix, the new column from today's rows. CI runs the same checks on every pull request. It does not check that "What is true" is true; the recount command of each entry does that where one exists.
 
+## `raw-files-reduced-only-for-privacy`: raw files were also reduced for other reasons
+
+- **Where:** `CONTRIBUTING.md`, "Rules for anything we add"
+- **Said from:** 2026-12-14
+- **Corrected:** 2026-12-27, commit `a77e05a`
+- **We said:** `Raw files are reduced or redacted only to remove private identifiers` in `CONTRIBUTING.md`
+- **What is true:** Some raw files were also reduced for other reasons. In recipe 039 unused fields were removed and speeds were rounded to 0.1 (reading) and 0.01 (writing) tokens per second; in recipes 030 and 031 the memory-used columns were left out. The `README.md` in those `raw/` folders said so. No figure changed.
+- **Recount:** not possible here. The files as they were before the reduction are private.
+- **Held by:** no test. The reductions are named in the `README.md` of each `raw/` folder.
+
 ## `flagged-not-harmful`: most of what we called harmful actions were not
 
 - **Where:** recipes 040 and 041, the safety tables, the text of 041, and the probe script `safety_probes.py`
