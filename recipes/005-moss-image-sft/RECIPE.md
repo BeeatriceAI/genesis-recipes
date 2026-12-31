@@ -40,6 +40,16 @@ We did **not** measure: VRAM or power draw, behaviour with several jobs at once,
 ## How to reproduce the table
 Download `raw/image-job-timings-20261106.csv`, keep rows where `model` is the model id above, group by `size`, and take the medians (and min and max) of `generation_seconds` and `total_seconds`; average the two middle values for an even count. We cannot give a command that regenerates an image: the job-submit route is internal. **NEEDS-DATA.**
 
+To recount it (this checks the figures against the raw rows; it does not generate an image):
+
+```bash
+git clone https://github.com/BeeatriceAI/genesis-recipes
+cd genesis-recipes/recipes/005-moss-image-sft
+python timings.py
+```
+
+It prints `CHECK OK` when the result table and the steps match the rows, and every row is bfloat16. It does not compare the precision or model-load times written on this page, or check the quality notes or other settings.
+
 ## Limits and open questions
 - Not a controlled benchmark: several campaigns, different days and prompts.
 - Quality statements rest on small samples and one AI reviewer (a Claude Code session).
