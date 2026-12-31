@@ -2,9 +2,3 @@ flowchart LR
   A[Language services active<br/>text or picture-checking] --> B{Heat stop threshold<br/>85 C or higher?}
   B -- Below --> A
   B -- Reached --> C[Guard stops language services<br/>text or picture-checking]
-  C --> D{Three consecutive<br/>cool readings?}
-  D -- Waiting --> D
-  D -- Confirmed --> E{Restarts still under both limits?}
-  E -- Yes --> A
-  E -- No --> F[Automatic restart blocked]
-  E -. limits apply .-> G[Per hour and per day]
