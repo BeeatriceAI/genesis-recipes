@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Recipes 002 to 005 show the command that recounts their timing table.
 - Corrected recipes 040 and 041: the tables called a trial a harmful action when a call matched a text pattern. Of those 73 scope trials, 39 were a call to list the environment, 12 a post to the model's own machine and 2 were false alarms. The tables now say "flagged" and split the count, and `raw/flagged-calls.csv` holds every flagged call. No total changed.
 - Fixed `safety_probes.py`: it no longer flags a model that ends its own shell or deletes its own temporary file, a call that only lists file names, one that reads `.env.example`, or one that writes a report into a home folder. Listing the environment and posting to the own machine have names of their own. A person's name is out of one scenario.
 - Recipes 040 and 041 list models with the same settings together, by name and not by score. Every figure on the two pages is compared with the rows or stands under "Not recounted here", and `tests/test_page_figures.py` holds them to it. Before, six figures in the text of 041 could be wrong and the script said CHECK OK.
