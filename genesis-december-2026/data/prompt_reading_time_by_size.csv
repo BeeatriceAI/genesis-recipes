@@ -1,0 +1,12 @@
+model,fresh_prompt_tokens,requests,median_s,p90_s
+Qwen4 35B (all jobs),up to 500,4852,0.119,0.156
+Qwen4 35B (all jobs),"501 to 4,000",2648,0.316,0.78
+Qwen4 35B (all jobs),"4,001 to 16,000",1466,2.145,9.879
+Qwen4 35B (all jobs),"over 16,000",1377,10.519,67.763
+Muse 1.5 30B (daily text),up to 500,2497,0.143,0.207
+Muse 1.5 30B (daily text),"501 to 4,000",1835,0.541,1.336
+Muse 1.5 30B (daily text),"4,001 to 16,000",1218,3.294,17.346
+Muse 1.5 30B (daily text),"over 16,000",1213,15.695,30.535
+Qwen4 35B (pictures only),up to 500,178,0.039,0.149
+Qwen4 35B (pictures only),"501 to 4,000",1907,0.43,0.633
+MiMo 9B (processor only),up to 500,126,0.975,1.101

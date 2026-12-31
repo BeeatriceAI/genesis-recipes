@@ -1,0 +1,5 @@
+model,replies_100_tokens_or_more,p10_tok_s,median_tok_s,p90_tok_s
+Qwen4 35B (all jobs),8913,63.8,183.0,218.1
+Muse 1.5 30B (daily text),6333,47.7,97.6,127.8
+Qwen4 35B (pictures only),1574,59.4,157.7,165.8
+MiMo 9B (processor only),133,18.4,20.7,21.6

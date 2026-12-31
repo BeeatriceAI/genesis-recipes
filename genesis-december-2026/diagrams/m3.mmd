@@ -1,0 +1,14 @@
+flowchart LR
+  R[Requests for text<br/>Request router] --> L[GPU for language<br/>Muse 1.5 30B for daily text<br/>from Dec 26]
+  P[Picture reviews] --> Q[Qwen4 35B<br/>only for pictures]
+  S[Main processor<br/>small MiMo 9B model<br/>when enabled]
+  J[Image and video work] --> G[GPU for images and video<br/>image jobs, MiniMax H3, Wan 2.2]
+  V[Server machine]
+  M[Monitor<br/>monitors GPUs and machine each minute]
+  B[Second recorder<br/>confirms the machine stays up]
+  H[Heat safety guard<br/>stops text or picture-checking services for heat]
+  L ~~~ S
+  Q ~~~ M
+  G ~~~ H
+  S ~~~ V
+  M ~~~ B
