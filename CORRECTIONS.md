@@ -16,6 +16,16 @@ python tests/test_corrections.py
 
 For each entry it looks up the commit, reads the file as it was just before, and requires three things: the quoted words were there, they are not in today's file, and the two dates are the dates of the commits. It then counts again the split under `flagged-not-harmful`, and the table of old and new safety-trial counts under `unfinished-trials`: the old column from the rows as they were before the fix, the new column from today's rows. CI runs the same checks on every pull request. It does not check that "What is true" is true; the recount command of each entry does that where one exists.
 
+## `heat-stops-one-missed`: one heat stop was missing from the December 2026 data
+
+- **Where:** the heat-stop table, the timeline diagram and the title in the chart script of `genesis-december-2026`
+- **Said from:** 2026-12-31
+- **Corrected:** 2026-12-31, commit `f958399`
+- **We said:** `Dec 27 : Six heat stops` in `genesis-december-2026/diagrams/m2.mmd`
+- **What is true:** From Dec 21, 15:27 to the cutoff on Dec 31, 04:03 ET, the guard made 16 heat stops, not 15, and seven of them on Dec 27, not six. The first count used the log of a watchdog that looks about once a minute. It missed the stop at 17:15 on Dec 27 (processor 93.1 C, language GPU 43 C) and one of the two services stopped at 17:12. The guard's own log has both. Stops after the cutoff, at 04:06 and 05:27 on Dec 31, are not in the table.
+- **Recount:** not possible here. The server logs are private; the corrected rows are in `genesis-december-2026/data/heat_stops_ET.csv`.
+- **Held by:** no test in this repository. A check in our private files compares the table with the guard's log.
+
 ## `raw-files-reduced-only-for-privacy`: raw files were also reduced for other reasons
 
 - **Where:** `CONTRIBUTING.md`, "Rules for anything we add"

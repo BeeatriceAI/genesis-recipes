@@ -36,7 +36,7 @@ def util(upto=None):
     return f
 save(daily(),'m1.png'); save(util(),'m6.png')
 H=rows('heat_stops_ET.csv')
-f,a=fig('15 guard stops: processor heat reached the threshold','Dec 21 to Dec 31, 2026 (ET). Guard stopped language services (text or picture-checking).')
+f,a=fig('16 guard stops: processor heat reached the threshold','Dec 21 to Dec 31, 2026 (ET). Guard stopped language services (text or picture-checking).')
 x=range(len(H))
 for i,r in enumerate(H): a.plot([i,i],[float(r['gpu0_c']),float(r['cpu_c'])],color=GRID,lw=4,zorder=1)
 a.scatter(x,[float(r['cpu_c']) for r in H],s=170,color=C[1],label='Main processor',zorder=3)
