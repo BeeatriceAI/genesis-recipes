@@ -73,7 +73,7 @@ Never tested: a second machine, macOS, and repeats for most cells. As of 2026-12
 | [040 Model league](recipes/040-model-league-text-tasks-and-safety-probes/RECIPE.md) | one run per model per text task; five trials per safety scenario; task texts are private; every flagged call is published |
 | [041 Model league round two, and a video clip check](recipes/041-model-league-round-two-and-clip-check/RECIPE.md) | one run per model; 12-clip check with one prompt; task texts and clips are private; every flagged call is published |
 
-- Compared with their SHA-256 in the same run: 225 files.
+- Compared with their SHA-256 in the same run: 238 files.
 - Raw rows and no script yet, so you count by hand: 006, 018, 020, 023, 024, 025, 026.
 - REPORTED only, so nothing can be recounted: 007, 008, 009, 010, 011, 013, 014, 015, 017, 019, 021, 022, 027, 028, 029.
 <!-- /recount -->
@@ -143,6 +143,12 @@ Check the label before you rely on a figure.
 A recipe describes how one model or one check was run. A menu describes how several models work together on a job. Recipe 012 was withdrawn; see [the note](recipes/012-withdrawn/NOTE.md).
 
 Every recipe with its label: [`docs/RECIPES.md`](docs/RECIPES.md). A short note on each: [`docs/RECIPE-NOTES.md`](docs/RECIPE-NOTES.md). Menus: [`docs/MENUS.md`](docs/MENUS.md). Seven charts and the script that draws them: [`charts/`](charts/README.md).
+
+## Genesis, December 2026
+
+Genesis is my home AI server. This write-up covers Dec 4 to Dec 31, 2026, ET, using server logs and recorded changes. It documents model transitions, finished renders, GPU utilization, restarts, monitoring gaps, and unresolved processor heat. Render totals measure completion, not quality, approval, or publication. Machine uptime and text-model health checks are reported separately. Prompt reading time excludes queueing, network time, and hidden reasoning. Writing-speed observations come from different workloads and settings, so they do not establish a Muse-versus-Qwen4 ranking. The account also records changed guard behavior, queue holds, compression settings, and remaining work. Missing timing logs, an unknown GPU fault cause, and absent cooling comparisons limit the conclusions. Earlier public promises retain their documented status without assuming completion.
+
+https://rafikiaos.com/lab/genesis-december-2026/
 
 ## How this is made
 

@@ -1,0 +1,7 @@
+model,images_finished
+qwen-image-2512,4532
+qwen-image-edit-2511,3174
+flux2-klein-4b,255
+z-image,245
+flux3-klein-distilled,137
+moss-image-sft,93

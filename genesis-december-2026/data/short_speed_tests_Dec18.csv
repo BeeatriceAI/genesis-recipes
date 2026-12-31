@@ -1,0 +1,7 @@
+setup,total_tok_s_1_user,total_tok_s_4_users,total_tok_s_16_users
+"Qwen4 35B, 8-bit, production engine (shared GPU)",129.0,348.8,349.1
+"Qwen4 35B, 4-bit, second engine, run 1",171.9,607.2,1592.7
+"Qwen4 35B, 4-bit, second engine, run 2",165.5,574.5,1568.5
+Mistral 5 Nano 95B preview,101.7,307.7,849.6
+"Inkling 2 Mini, run 1 (wrong flags)",162.2,452.8,969.7
+"Inkling 2 Mini, run 2",162.2,461.5,1200.0
