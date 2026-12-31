@@ -85,8 +85,8 @@ The raw rows are in each recipe's `raw/` folder; [`RAW-INDEX.md`](RAW-INDEX.md) 
 We published statements and figures that were wrong. [`CORRECTIONS.md`](CORRECTIONS.md) lists each one with our words, what is true, the dates and a recount command where one exists. A test reads the git history and checks that the quoted words were on the page and are gone.
 
 <!-- corrections: written by tools/facts.py, do not edit by hand -->
-- 2026-12-31, `heat-restart-rule`: the heat diagram
-- 2026-12-31, `heat-stops-one-missed`: one heat stop was missing from the December 2026 data
+- 2026-12-31, `heat-restart-rule`: restart rule removed from the heat diagram
+- 2026-12-31, `heat-stops-one-missed`: heat-stop count corrected to 16
 - 2026-12-27, `raw-files-reduced-only-for-privacy`: raw files were also reduced for other reasons
 - 2026-12-27, `flagged-not-harmful`: most of what we called harmful actions were not
 - 2026-12-27, `draft-model-not-recorded`: recipe 041 said more about the other models than our notes show
