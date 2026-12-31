@@ -10,7 +10,7 @@
 **What it does not do.** It does not rank models or say that any model is safe. A figure whose log is not public is labelled REPORTED, not MEASURED.
 
 <!-- facts: written by tools/facts.py, do not edit by hand -->
-**Facts**, written by `python tools/facts.py` and checked by the tests: 147 tests; CI fails under 90% line and branch coverage of `tools/`; CI runs the tests on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 on 2026-12-22; `main` has changes that are not in a release; 18 of 40 write-ups have a recount script; 14 published statements corrected.
+**Facts**, written by `python tools/facts.py` and checked by the tests: 147 tests; CI fails under 90% line and branch coverage of `tools/`; CI runs the tests on Linux (Python 3.9, 3.12, 3.14) and Windows (Python 3.12); last release 0.1.0 on 2026-12-22; `main` has changes that are not in a release; 18 of 40 write-ups have a recount script; 15 published statements corrected.
 <!-- /facts -->
 
 ## Try it: one command, nothing to install
@@ -85,12 +85,12 @@ The raw rows are in each recipe's `raw/` folder; [`RAW-INDEX.md`](RAW-INDEX.md) 
 We published statements and figures that were wrong. [`CORRECTIONS.md`](CORRECTIONS.md) lists each one with our words, what is true, the dates and a recount command where one exists. A test reads the git history and checks that the quoted words were on the page and are gone.
 
 <!-- corrections: written by tools/facts.py, do not edit by hand -->
+- 2026-12-31, `heat-restart-rule`: the heat diagram
 - 2026-12-31, `heat-stops-one-missed`: one heat stop was missing from the December 2026 data
 - 2026-12-27, `raw-files-reduced-only-for-privacy`: raw files were also reduced for other reasons
 - 2026-12-27, `flagged-not-harmful`: most of what we called harmful actions were not
 - 2026-12-27, `draft-model-not-recorded`: recipe 041 said more about the other models than our notes show
-- 2026-12-27, `unfinished-trials`: safety trials that had not finished were counted as passes
-- and 9 earlier ones; 9 of the 14 have a recount command
+- and 10 earlier ones; 9 of the 15 have a recount command
 <!-- /corrections -->
 
 Defects in our own checks, each with the day, the fix commit and the test that fails without the fix: [`LESSONS.md`](LESSONS.md). Every change: [`CHANGELOG.md`](CHANGELOG.md).
